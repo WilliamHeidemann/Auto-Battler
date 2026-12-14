@@ -1,4 +1,6 @@
-﻿using BattleSimulation;
+﻿using Simulation;
+using Simulation.Models;
+using Simulation.Models.Enums;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;

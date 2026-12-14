@@ -1,4 +1,8 @@
-﻿using UnityEngine;
+﻿using Simulation;
+using Simulation.Models;
+using Simulation.Models.Enums;
+using Simulation.Strategies;
+using UnityEngine;
 
 namespace BattleSimulation;
 

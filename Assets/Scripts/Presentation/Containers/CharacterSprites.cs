@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
-using BattleSimulation;
+using Simulation;
+using Simulation.Core;
+using Simulation.Models.Enums;
 using UnityEngine;
 
 namespace Presentation.Containers;

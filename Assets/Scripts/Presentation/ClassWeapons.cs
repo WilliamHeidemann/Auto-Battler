@@ -1,5 +1,6 @@
 ﻿using System;
-using BattleSimulation;
+using Simulation;
+using Simulation.Models.Enums;
 
 namespace Presentation;
 

@@ -1,4 +1,5 @@
-﻿using BattleSimulation;
+﻿using Simulation;
+using Simulation.Models;
 using UnityEngine;
 
 namespace Presentation.Recipes;
