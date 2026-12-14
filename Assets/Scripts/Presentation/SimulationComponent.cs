@@ -1,7 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using BattleSimulation;
+using Presentation.Containers;
+using Presentation.Recipes;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Presentation;
 
@@ -9,23 +13,82 @@ public class SimulationComponent : MonoBehaviour
 {
     private Simulation _simulation;
 
-    [SerializeField] private UnitPresentation _unit1;
-    [SerializeField] private UnitPresentation _unit2;
+    [SerializeField] private CharacterSprites _characterSprites;
+    [SerializeField] private WeaponRecipe[] _weaponRecipes;
+    [SerializeField] private UnitPresentation _unitPresentation;
 
     private void Awake()
     {
-        Unit weakMelee = UnitFactory.CreateWeakMelee(Alignment.Evil, new Vector2(2, 2));
-        Unit strongMelee = UnitFactory.CreateStrongMelee(Alignment.Good, new Vector2(-2, -2));
-        _unit1.Unit = weakMelee;
-        _unit2.Unit = strongMelee;
-
-        List<Unit> units =
-        [
-            weakMelee,
-            strongMelee
-        ];
+        List<Unit> units = GoodUnits().Concat(EvilUnits()).ToList();
         Context context = new(units);
         _simulation = new Simulation(context);
+        
+        foreach (Unit unit in units)
+        {
+            UnitPresentation unitPresentation = Instantiate(_unitPresentation, unit.Position, Quaternion.identity);
+            unitPresentation.Unit = unit;
+            unitPresentation.SetSprite(_characterSprites.Get(unit.Class), unit.Alignment);
+        }
+    }
+
+    private List<Unit> GoodUnits()
+    {
+        Class[] characters =
+        [
+            Class.Warrior,
+            Class.Warrior,
+            Class.Warrior,
+            Class.Hunter,
+            Class.Rogue
+        ];
+
+        return Units(characters, Alignment.Good);
+    }
+
+    private List<Unit> EvilUnits()
+    {
+        Class[] characters =
+        [
+            Class.Rogue,
+            Class.Rogue,
+            Class.Warrior,
+            Class.Hunter,
+            Class.Hunter
+        ];
+
+        return Units(characters, Alignment.Evil);
+    }
+
+    private List<Unit> Units(IEnumerable<Class> characterTypes, Alignment alignment)
+    {
+        return characterTypes.Select(c =>
+        {
+            Weapon weapon = GetWeapon(c);
+
+            float startingX = alignment switch
+            {
+                Alignment.Good => Random.Range(-10f, -4f),
+                Alignment.Evil => Random.Range(4f, 10f),
+                _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, null)
+            };
+            
+            return new Unit(
+                health: 100,
+                alignment: alignment,
+                position: new Vector2(startingX, Random.Range(-4f, 3f)),
+                moveSpeed: Random.Range(2f, 5f),
+                actStrategy: new WeaponStrategy(weapon),
+                @class: c);
+        }).ToList();
+    }
+
+    private Weapon GetWeapon(Class @class)
+    {
+        return _weaponRecipes
+            .Where(w => w.WeaponType == ClassWeapons.Get(@class))
+            .ToList()
+            .RandomElement()
+            .Create();
     }
 
     private void Update()

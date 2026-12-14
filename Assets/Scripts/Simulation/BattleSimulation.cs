@@ -38,13 +38,20 @@ public enum Alignment
     Evil
 }
 
-public class Unit(int health, Alignment alignment, Vector2 position, float moveSpeed, IActStrategy actStrategy)
+public class Unit(
+    int health,
+    Alignment alignment,
+    Vector2 position,
+    float moveSpeed,
+    IActStrategy actStrategy,
+    Class @class)
 {
     public int Health { get; private set; } = health;
     public Alignment Alignment { get; init; } = alignment;
     public Vector2 Position { get; private set; } = position;
     public float MoveSpeed { get; init; } = moveSpeed;
     public IActStrategy ActStrategy { get; init; } = actStrategy;
+    public Class Class { get; init; } = @class;
 
     public void ChangePosition(Vector2 delta)
     {
@@ -57,16 +64,23 @@ public class Unit(int health, Alignment alignment, Vector2 position, float moveS
     }
 }
 
-public class Sword(float timeBetweenAttacks, float damage, float range)
+public enum Class
+{
+    Warrior,
+    Rogue,
+    Hunter
+}
+
+public class Weapon(float timeBetweenAttacks, float damage, float range)
 {
     public float TimeBetweenAttacks { get; } = timeBetweenAttacks;
     public float Damage { get; } = damage;
     public float Range { get; } = range;
 }
 
-public class MeleeCombat(Sword sword) : IActStrategy
+public class WeaponStrategy(Weapon weapon) : IActStrategy
 {
-    public Sword Sword { get; } = sword;
+    public Weapon Weapon { get; } = weapon;
     public float TimeOfLastAttack { get; private set; } = 0;
 
     public void Act(Unit self, Context context)
@@ -78,20 +92,24 @@ public class MeleeCombat(Sword sword) : IActStrategy
             return;
         }
 
-        self.Move(closest.Position, context.DeltaTime);
-
-        if (CanAttack(self, closest, context))
+        if (InAttackRange(self, closest))
         {
-            closest.ChangeHealth(-(int)Sword.Damage);
-            TimeOfLastAttack = context.Time;
+            if (CanAttack(context))
+            {
+                closest.ChangeHealth(-(int)Weapon.Damage);
+                TimeOfLastAttack = context.Time;
+            }
+        }
+        else
+        {
+            self.Move(closest.Position, context.DeltaTime);
         }
     }
 
-    private bool CanAttack(Unit self, Unit target, Context context)
-    {
-        return self.DistanceTo(target).magnitude <= Sword.Range &&
-               TimeOfLastAttack + Sword.TimeBetweenAttacks <= context.Time;
-    }
+    private bool CanAttack(Context context) => TimeOfLastAttack + Weapon.TimeBetweenAttacks <= context.Time;
+
+    private bool InAttackRange(Unit self, Unit target) =>
+        self.DistanceTo(target).magnitude <= Weapon.Range;
 }
 
 public static class Util
@@ -99,7 +117,7 @@ public static class Util
     extension(Unit unit)
     {
         [CanBeNull]
-        public Unit Closest(List<Unit> units)
+        public Unit Closest(IEnumerable<Unit> units)
         {
             return units.MinBy(u => Vector2.SqrMagnitude(unit.Position - u.Position));
         }

@@ -8,7 +8,8 @@ namespace Presentation
     public class UnitPresentation : MonoBehaviour
     {
         [SerializeField] private PanelRenderer _healthBarPanelRenderer;
-
+        [SerializeField] private SpriteRenderer _spriteRenderer;
+        
         private Unit _unit;
         private int _startingHealth;
         private VisualElement _healthBarFill;
@@ -21,6 +22,12 @@ namespace Presentation
                 _unit = value;
                 _startingHealth = value.Health;
             }
+        }
+
+        public void SetSprite(Sprite sprite, Alignment alignment)
+        {
+            _spriteRenderer.sprite = sprite;
+            _spriteRenderer.flipX = alignment == Alignment.Evil;
         }
 
         private void OnEnable()

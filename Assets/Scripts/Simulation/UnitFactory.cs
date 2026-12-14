@@ -9,15 +9,16 @@ public static class UnitFactory
         Vector2 position,
         float moveSpeed = 3f)
     {
-        Sword sword = new(timeBetweenAttacks: 1.4f, damage: 10f, range: 1.5f);
-        MeleeCombat strategy = new(sword);
+        Weapon weapon = new(timeBetweenAttacks: .6f, damage: 3f, range: 1.5f);
+        WeaponStrategy strategy = new(weapon);
 
         return new Unit(
             health: 40,
             alignment: alignment,
             position: position,
             moveSpeed: moveSpeed,
-            actStrategy: strategy);
+            actStrategy: strategy,
+            @class: Class.Warrior);
     }
 
     public static Unit CreateStrongMelee(
@@ -25,14 +26,15 @@ public static class UnitFactory
         Vector2 position,
         float moveSpeed = 4.5f)
     {
-        Sword sword = new(timeBetweenAttacks: 0.75f, damage: 35f, range: 2.2f);
-        MeleeCombat strategy = new(sword);
+        Weapon weapon = new(timeBetweenAttacks: 2f, damage: 10f, range: 2.2f);
+        WeaponStrategy strategy = new(weapon);
 
         return new Unit(
             health: 150,
             alignment: alignment,
             position: position,
             moveSpeed: moveSpeed,
-            actStrategy: strategy);
+            actStrategy: strategy,
+            @class: Class.Warrior);
     }
 }
