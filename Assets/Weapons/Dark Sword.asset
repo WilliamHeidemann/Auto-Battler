@@ -15,6 +15,6 @@ MonoBehaviour:
   _icon: {fileID: -3263115151072602333, guid: b441a1e5e5822cf45a8f0f6eb064cf40, type: 3}
   _damage: 8
   _range: 2
-  _timeBetweenAttacks: 0.9
+  _timeBetweenAttacks: 2.8
   _weaponType: 1
   _rarity: 0

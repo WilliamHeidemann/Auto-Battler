@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Sharp Dagger
   m_EditorClassIdentifier: Presentation::Presentation.Recipes.WeaponRecipe
   _icon: {fileID: 2120953167195963617, guid: f7934cc8786f2a447a517c132378f677, type: 3}
-  _damage: 2.6
+  _damage: 2.9
   _range: 1
-  _timeBetweenAttacks: 0.4
+  _timeBetweenAttacks: 0.9
+  _weaponType: 0
   _rarity: 0
