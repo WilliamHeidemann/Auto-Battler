@@ -1,8 +1,6 @@
-﻿using Simulation;
-using Simulation.Models;
+﻿using Simulation.Models;
 using Simulation.Models.Enums;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Presentation
@@ -11,17 +9,16 @@ namespace Presentation
     {
         [SerializeField] private PanelRenderer _healthBarPanelRenderer;
         [SerializeField] private SpriteRenderer _spriteRenderer;
-        
-        private Unit _unit;
+
         private int _startingHealth;
         private VisualElement _healthBarFill;
 
         public Unit Unit
         {
-            get => _unit;
+            get;
             set
             {
-                _unit = value;
+                field = value;
                 _startingHealth = value.Health;
             }
         }
@@ -45,27 +42,16 @@ namespace Presentation
 
         private void OnHealthBarReloaded(PanelRenderer renderer, VisualElement root, int version)
         {
-            if (root == null)
-            {
-                _healthBarFill = null;
-                return;
-            }
-
             _healthBarFill = root.Q<VisualElement>("Green");
             if (_healthBarFill == null)
+            {
                 Debug.LogError("Health bar is missing its Green element.", this);
+            }
         }
 
         private void Update()
         {
             transform.position = Unit.Position;
-            
-            if (Keyboard.current.spaceKey.wasPressedThisFrame)
-            {
-                Unit.ChangeHealth(-75);
-                Debug.Log(Unit.Health);
-            }
-
             if (Unit.Health <= 0) gameObject.SetActive(false);
         }
 

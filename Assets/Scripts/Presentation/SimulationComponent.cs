@@ -4,6 +4,7 @@ using System.Linq;
 using Presentation.Containers;
 using Presentation.Recipes;
 using Simulation;
+using Simulation.Abilities;
 using Simulation.Core;
 using Simulation.Models;
 using Simulation.Models.Enums;
@@ -75,14 +76,18 @@ public class SimulationComponent : MonoBehaviour
                 Alignment.Evil => Random.Range(4f, 10f),
                 _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, null)
             };
-            
-            return new Unit(
+
+            Unit unit = new(
                 health: 100,
                 alignment: alignment,
                 position: new Vector2(startingX, Random.Range(-4f, 3f)),
                 moveSpeed: Random.Range(2f, 5f),
                 actStrategy: new WeaponStrategy(weapon),
                 @class: c);
+
+            unit.Abilities.Add(new WeaponHit(weapon));
+            
+            return unit;
         }).ToList();
     }
 

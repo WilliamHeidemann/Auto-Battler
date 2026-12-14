@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Simulation.Abilities;
 using Simulation.Models;
 
 namespace Simulation.Strategies;
@@ -7,7 +8,6 @@ namespace Simulation.Strategies;
 public class WeaponStrategy(Weapon weapon) : IActStrategy
 {
     public Weapon Weapon { get; } = weapon;
-    public float TimeOfLastAttack { get; private set; } = 0;
 
     public void Act(Unit self, Context context)
     {
@@ -18,22 +18,19 @@ public class WeaponStrategy(Weapon weapon) : IActStrategy
             return;
         }
 
-        if (InAttackRange(self, closest))
-        {
-            if (CanAttack(context))
-            {
-                closest.ChangeHealth(-(int)Weapon.Damage);
-                TimeOfLastAttack = context.Time;
-            }
-        }
-        else
+        if (!self.InRange(closest, Weapon.Range))
         {
             self.Move(closest.Position, context.DeltaTime);
         }
+
+        foreach (ICooldownAbility ability in self.Abilities)
+        {
+            ability.Cooldown.Update(context.DeltaTime);
+            if (ability.IsReady(self, closest, out IReadyAbility readyAbility))
+            {
+                readyAbility.Activate();
+                ability.Cooldown.Reset();
+            }
+        }
     }
-
-    private bool CanAttack(Context context) => TimeOfLastAttack + Weapon.TimeBetweenAttacks <= context.Time;
-
-    private bool InAttackRange(Unit self, Unit target) =>
-        self.DistanceTo(target).magnitude <= Weapon.Range;
 }

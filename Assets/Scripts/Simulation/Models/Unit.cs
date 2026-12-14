@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
+using Simulation.Abilities;
 using Simulation.Models.Enums;
 using Simulation.Strategies;
 using UnityEngine;
@@ -16,11 +17,12 @@ public class Unit(
     Class @class)
 {
     public int Health { get; private set; } = health;
-    public Alignment Alignment { get; init; } = alignment;
+    public Alignment Alignment { get; } = alignment;
     public Vector2 Position { get; private set; } = position;
-    public float MoveSpeed { get; init; } = moveSpeed;
-    public IActStrategy ActStrategy { get; init; } = actStrategy;
-    public Class Class { get; init; } = @class;
+    public float MoveSpeed { get; } = moveSpeed;
+    public IActStrategy ActStrategy { get; } = actStrategy;
+    public Class Class { get; } = @class;
+    public List<ICooldownAbility> Abilities { get; } = [];
 
     public void ChangePosition(Vector2 delta)
     {
@@ -41,6 +43,11 @@ public class Unit(
     public Vector2 DistanceTo(Unit other)
     {
         return other.Position - Position;
+    }
+
+    public bool InRange(Unit target, float range)
+    {
+        return DistanceTo(target).magnitude <= range;
     }
 
     public void Move(Vector2 target, float deltaTime)
