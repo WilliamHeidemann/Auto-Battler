@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" authoring-id="2123958746">
+    <ui:Template name="Ability" src="project://database/Assets/UI%20Toolkit/Ability.uxml?fileID=9197481963319205126&amp;guid=a02476cb6a32708489f6824154560f47&amp;type=3#Ability"/>
+    <ui:Template name="Health Bar" src="project://database/Assets/UI%20Toolkit/Health%20Bar.uxml?fileID=9197481963319205126&amp;guid=81333646699cf4e4999a5fb1c33d91b3&amp;type=3#Health Bar"/>
+    <ui:VisualElement style="align-self: center;">
+        <ui:VisualElement>
+            <ui:Instance template="Ability"/>
+            <ui:Instance template="Health Bar" style="height: 20px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
