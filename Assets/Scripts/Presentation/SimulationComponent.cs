@@ -30,7 +30,8 @@ public class SimulationComponent : MonoBehaviour
 
     [SerializeField] private CharacterSprites _characterSprites;
     [SerializeField] private CreatureSprites _creatureSprites;
-    [SerializeField] private WeaponRecipe[] _weaponRecipes;
+    // [SerializeField] private WeaponRecipe[] _weaponRecipes;
+    [SerializeField] private WeaponContainer _weaponContainer;
     [SerializeField] private WeaponRecipe _creatureWeapon;
     [SerializeField] private HealRecipe _healRecipe;
     [SerializeField] private UnitPresentation _unitPresentation;
@@ -61,7 +62,9 @@ public class SimulationComponent : MonoBehaviour
                 _ => new FindNearestEnemy()
             };
 
-            Weapon weapon = GetWeapon(c);
+            WeaponRecipe weaponRecipe = _weaponContainer.Get(ClassWeapons.Get(c)).ToList().RandomElement();
+            Weapon weapon = weaponRecipe.Create();
+            
             IAbility ability = c switch
             {
                 Class.Healer => _healRecipe.Create(),
@@ -73,7 +76,7 @@ public class SimulationComponent : MonoBehaviour
                 position: new Vector2(Random.Range(-10f, -4f), Random.Range(-4f, 3f)),
                 ability, targetStrategy);
 
-            Present(unit, _characterSprites.Get(c), _weaponRecipes.First(w => w.WeaponType == ClassWeapons.Get(c)).Icon);
+            Present(unit, _characterSprites.Get(c), weaponRecipe.Icon);
             return unit;
         }).ToList();
     }
@@ -94,15 +97,6 @@ public class SimulationComponent : MonoBehaviour
         presentation.SetSprite(sprite, unit.Alignment);
         presentation.WeaponIcon = icon;
         _presentations.Add(unit, presentation);
-    }
-
-    private Weapon GetWeapon(Class @class)
-    {
-        return _weaponRecipes
-            .Where(w => w.WeaponType == ClassWeapons.Get(@class))
-            .ToList()
-            .RandomElement()
-            .Create();
     }
 
     private void Update()
