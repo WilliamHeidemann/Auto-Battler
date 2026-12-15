@@ -12,7 +12,6 @@ namespace Domain.Models;
 public class Unit(
     Alignment alignment,
     Vector2 position,
-    Class @class,
     IAbility ability,
     ITargetStrategy targetStrategy)
 {
@@ -20,7 +19,6 @@ public class Unit(
     public Alignment Alignment { get; } = alignment;
     public Vector2 Position { get; private set; } = position;
     public float MoveSpeed { get; } = 3f + Random.Range(-1f, 1f);
-    public Class Class { get; } = @class;
     public IAbility Ability { get; } = ability;
     public ITargetStrategy TargetStrategy { get; } = targetStrategy;
 

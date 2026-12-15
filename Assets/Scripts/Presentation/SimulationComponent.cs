@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Domain;
@@ -15,28 +15,31 @@ using Random = UnityEngine.Random;
 
 namespace Presentation;
 
+[Serializable]
+public class Encounter
+{
+    [SerializeField] private CreatureType[] _creatures;
+
+    public CreatureType[] Creatures => _creatures;
+}
+
 public class SimulationComponent : MonoBehaviour
 {
-    private Simulation _simulation;
+    private WaveSimulation _simulation;
+    private readonly Dictionary<Unit, UnitPresentation> _presentations = new();
 
     [SerializeField] private CharacterSprites _characterSprites;
+    [SerializeField] private CreatureSprites _creatureSprites;
     [SerializeField] private WeaponRecipe[] _weaponRecipes;
+    [SerializeField] private WeaponRecipe _creatureWeapon;
     [SerializeField] private HealRecipe _healRecipe;
     [SerializeField] private UnitPresentation _unitPresentation;
+    [SerializeField] private Encounter[] _encounters;
 
     private void Awake()
     {
-        List<Unit> units = GoodUnits().Concat(EvilUnits()).ToList();
-        Context context = new(units);
-        _simulation = new Simulation(context);
-
-        foreach (Unit unit in units)
-        {
-            UnitPresentation unitPresentation = Instantiate(_unitPresentation, unit.Position, Quaternion.identity);
-            unitPresentation.Unit = unit;
-            unitPresentation.SetSprite(_characterSprites.Get(unit.Class), unit.Alignment);
-            unitPresentation.WeaponIcon = _weaponRecipes.First(w => w.WeaponType == ClassWeapons.Get(unit.Class)).Icon;
-        }
+        List<Unit> goodUnits = GoodUnits();
+        _simulation = new WaveSimulation(goodUnits, _encounters.Select(encounter => encounter.Creatures).ToArray(), CreateCreature);
     }
 
     private List<Unit> GoodUnits()
@@ -50,34 +53,8 @@ public class SimulationComponent : MonoBehaviour
             Class.Rogue
         ];
 
-        return Units(characters, Alignment.Good);
-    }
-
-    private List<Unit> EvilUnits()
-    {
-        Class[] characters =
-        [
-            Class.Healer,
-            Class.Rogue,
-            Class.Warrior,
-            Class.Hunter,
-            Class.Hunter
-        ];
-
-        return Units(characters, Alignment.Evil);
-    }
-
-    private List<Unit> Units(IEnumerable<Class> characterTypes, Alignment alignment)
-    {
-        return characterTypes.Select(c =>
+        return characters.Select(c =>
         {
-            float startingX = alignment switch
-            {
-                Alignment.Good => Random.Range(-10f, -4f),
-                Alignment.Evil => Random.Range(4f, 10f),
-                _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, null)
-            };
-
             ITargetStrategy targetStrategy = c switch
             {
                 Class.Healer => new FindLowestHealthAlly(),
@@ -85,7 +62,6 @@ public class SimulationComponent : MonoBehaviour
             };
 
             Weapon weapon = GetWeapon(c);
-
             IAbility ability = c switch
             {
                 Class.Healer => _healRecipe.Create(),
@@ -93,13 +69,31 @@ public class SimulationComponent : MonoBehaviour
             };
 
             Unit unit = new(
-                alignment: alignment,
-                position: new Vector2(startingX, Random.Range(-4f, 3f)),
-                @class: c,
+                alignment: Alignment.Good,
+                position: new Vector2(Random.Range(-10f, -4f), Random.Range(-4f, 3f)),
                 ability, targetStrategy);
 
+            Present(unit, _characterSprites.Get(c), _weaponRecipes.First(w => w.WeaponType == ClassWeapons.Get(c)).Icon);
             return unit;
         }).ToList();
+    }
+
+    private Unit CreateCreature(CreatureType creatureType)
+    {
+        Unit unit = CreatureUnit.Create(
+            new Vector2(Random.Range(4f, 10f), Random.Range(-4f, 3f)),
+            _creatureWeapon.Create());
+        Present(unit, _creatureSprites.Get(creatureType), _creatureWeapon.Icon);
+        return unit;
+    }
+
+    private void Present(Unit unit, Sprite sprite, Sprite icon)
+    {
+        UnitPresentation presentation = Instantiate(_unitPresentation, unit.Position, Quaternion.identity);
+        presentation.Unit = unit;
+        presentation.SetSprite(sprite, unit.Alignment);
+        presentation.WeaponIcon = icon;
+        _presentations.Add(unit, presentation);
     }
 
     private Weapon GetWeapon(Class @class)
@@ -113,13 +107,18 @@ public class SimulationComponent : MonoBehaviour
 
     private void Update()
     {
-        if (_simulation.IsOver)
+        if (_simulation.Outcome != WaveOutcome.InProgress) return;
+
+        _simulation.Update(Time.deltaTime);
+        foreach (Unit dead in _presentations.Keys.Where(unit => unit.Health.IsDead).ToList())
         {
-            Debug.Log("Simulation Over");
+            Destroy(_presentations[dead].gameObject);
+            _presentations.Remove(dead);
         }
-        else
+
+        if (_simulation.Outcome != WaveOutcome.InProgress)
         {
-            _simulation.Update(Time.deltaTime);
+            Debug.Log(_simulation.Outcome == WaveOutcome.Victory ? "All waves defeated!" : "All good units defeated.");
         }
     }
 }

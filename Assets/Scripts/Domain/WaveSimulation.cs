@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Domain.Models;
+using Domain.Models.Enums;
+
+namespace Domain;
+
+public enum WaveOutcome
+{
+    InProgress,
+    Victory,
+    Defeat
+}
+
+public class WaveSimulation
+{
+    public int EncounterCount { get; }
+
+    private readonly CreatureType[][] _encounters;
+    private readonly Func<CreatureType, Unit> _createCreature;
+    private Context _context;
+    private Simulation _simulation;
+
+    public WaveOutcome Outcome { get; private set; }
+    public int EncounterNumber { get; private set; }
+    public IReadOnlyList<Unit> Units => _context.Units;
+
+    public WaveSimulation(
+        IEnumerable<Unit> goodUnits,
+        IReadOnlyList<CreatureType[]> encounters,
+        Func<CreatureType, Unit> createCreature)
+    {
+        _createCreature = createCreature;
+        EncounterCount = encounters.Count;
+        _encounters = encounters.ToArray();
+
+        List<Unit> survivors = goodUnits.ToList();
+
+        StartEncounter(survivors);
+    }
+
+    public void Update(float deltaTime)
+    {
+        if (Outcome != WaveOutcome.InProgress) return;
+
+        _simulation.Update(deltaTime);
+        if (!_simulation.IsOver) return;
+
+        List<Unit> survivors = _context.Units.Where(unit => unit.Alignment == Alignment.Good).ToList();
+        if (survivors.Count == 0)
+        {
+            Outcome = WaveOutcome.Defeat;
+        }
+        else if (EncounterNumber == EncounterCount)
+        {
+            Outcome = WaveOutcome.Victory;
+        }
+        else
+        {
+            StartEncounter(survivors);
+        }
+    }
+
+    private void StartEncounter(List<Unit> survivors)
+    {
+        survivors.AddRange(_encounters[EncounterNumber].Select(creature => _createCreature(creature)));
+
+        EncounterNumber++;
+        _context = new Context(survivors);
+        _simulation = new Simulation(_context);
+    }
+}
