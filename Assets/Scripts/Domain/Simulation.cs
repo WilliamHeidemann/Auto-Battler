@@ -1,9 +1,13 @@
-﻿using Domain.Models;
+﻿using System.Linq;
+using Domain.Core;
+using Domain.Models;
 
 namespace Domain;
 
 public class Simulation(Context context)
 {
+    public bool IsOver => context.Units.AllEqual(u => u.Alignment);
+    
     public void Update(float deltaTime)
     {
         context.Time += deltaTime;

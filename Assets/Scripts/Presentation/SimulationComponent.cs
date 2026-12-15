@@ -113,6 +113,13 @@ public class SimulationComponent : MonoBehaviour
 
     private void Update()
     {
-        _simulation.Update(Time.deltaTime);
+        if (_simulation.IsOver)
+        {
+            Debug.Log("Simulation Over");
+        }
+        else
+        {
+            _simulation.Update(Time.deltaTime * 5f);
+        }
     }
 }
