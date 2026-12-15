@@ -35,8 +35,7 @@ public class Unit(
     public void Move(Vector2 target, float deltaTime)
     {
         Vector2 delta = target - Position;
-        const float threshold = 1f;
-        if (delta.magnitude < threshold)
+        if (delta.magnitude < Ability.Range)
         {
             return;
         }
@@ -45,9 +44,9 @@ public class Unit(
         ChangePosition(toMove);
     }
 
-    public void Update(float deltaTime, Context context)
+    public void Update(Context context)
     {
-        Ability.Update(deltaTime);
+        Ability.Update(context.DeltaTime);
 
         Unit target = TargetStrategy.Find(this, context);
 

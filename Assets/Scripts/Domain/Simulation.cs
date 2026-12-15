@@ -10,7 +10,7 @@ public class Simulation(Context context)
         context.DeltaTime = deltaTime;
         foreach (Unit unit in context.Units)
         {
-            unit.Update(deltaTime, context);
+            unit.Update(context);
         }
 
         context.Units.RemoveAll(unit => unit.Health.IsDead);
