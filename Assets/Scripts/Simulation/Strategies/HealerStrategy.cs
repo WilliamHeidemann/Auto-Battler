@@ -12,6 +12,11 @@ public class HealerStrategy(List<IAbility> abilities) : IActStrategy
     public void Act(Unit self, Context context)
     {
         List<Unit> allies = context.Units.Where(u => u.Alignment == self.Alignment).ToList();
+        if (allies.All(a => a.Health.HasFullHealth))
+        {
+            return;
+        }
+        
         Unit leastHealth = allies.MinBy(u => u.Health.Ratio);
 
         foreach (IAbility ability in Abilities)

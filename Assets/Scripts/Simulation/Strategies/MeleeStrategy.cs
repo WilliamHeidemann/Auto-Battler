@@ -5,9 +5,8 @@ using Simulation.Models;
 
 namespace Simulation.Strategies;
 
-public class MeleeStrategy(Weapon weapon, List<IAbility> abilities) : IActStrategy
+public class MeleeStrategy(List<IAbility> abilities) : IActStrategy
 {
-    public Weapon Weapon { get; } = weapon;
     public List<IAbility> Abilities { get; } = abilities;
 
     public void Act(Unit self, Context context)
@@ -19,13 +18,13 @@ public class MeleeStrategy(Weapon weapon, List<IAbility> abilities) : IActStrate
             return;
         }
 
-        if (!self.InRange(closest, Weapon.Range))
-        {
-            self.Move(closest.Position, context.DeltaTime);
-        }
-
         foreach (IAbility ability in Abilities)
         {
+            if (!self.InRange(closest, ability.Range))
+            {
+                self.Move(closest.Position, context.DeltaTime);
+            }
+            
             ability.Update(context.DeltaTime);
             
             if (ability.IsReady(self, closest, out IReadyAbility readyAbility))

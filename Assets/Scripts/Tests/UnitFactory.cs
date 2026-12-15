@@ -14,7 +14,7 @@ public static class UnitFactory
         Vector2 position)
     {
         Weapon weapon = new(timeBetweenAttacks: .6f, damage: 3f, range: 1.5f);
-        MeleeStrategy strategy = new(weapon, [new WeaponHit(weapon)]);
+        MeleeStrategy strategy = new([new WeaponHit(weapon)]);
 
         Unit weakMelee = new(
             alignment: alignment,
@@ -30,7 +30,7 @@ public static class UnitFactory
         Vector2 position)
     {
         Weapon weapon = new(timeBetweenAttacks: .5f, damage: 10f, range: 2.2f);
-        MeleeStrategy strategy = new(weapon, [new WeaponHit(weapon)]);
+        MeleeStrategy strategy = new([new WeaponHit(weapon)]);
 
         Unit strongMelee = new(
             alignment: alignment,

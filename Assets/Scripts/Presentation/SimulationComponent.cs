@@ -80,7 +80,7 @@ public class SimulationComponent : MonoBehaviour
             IActStrategy strategy = c switch
             {
                 Class.Healer => new HealerStrategy([new Heal(new Cast(5f))]),
-                _ => new MeleeStrategy(weapon, [new WeaponHit(weapon)])
+                _ => new MeleeStrategy([new WeaponHit(weapon)])
             };
             
             Unit unit = new(

@@ -9,6 +9,7 @@ public class Health(int maxHealth)
     public float Ratio => Remaining / (float)MaxHealth;
     public bool IsDead => Remaining <= 0;
     public bool IsAlive => Remaining > 0;
+    public bool HasFullHealth => Remaining >= MaxHealth;
 
     public void ChangeHealth(int delta)
     {
