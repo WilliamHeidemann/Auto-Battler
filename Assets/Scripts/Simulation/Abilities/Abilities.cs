@@ -4,8 +4,10 @@ namespace Simulation.Abilities;
 
 public interface IAbility
 {
+    float Range { get; }
     bool IsReady(Unit self, Unit target, out IReadyAbility ability);
     void Update(float deltaTime);
+    void Reset();
 }
 
 public interface IReadyAbility
@@ -21,4 +23,5 @@ public interface ICooldownAbility : IAbility
 public interface ICastAbility : IAbility
 {
     Cast Cast { get; }
+    float Range { get; }
 }

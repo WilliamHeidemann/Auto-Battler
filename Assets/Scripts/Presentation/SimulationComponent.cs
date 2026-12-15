@@ -16,7 +16,7 @@ namespace Presentation;
 
 public class SimulationComponent : MonoBehaviour
 {
-    private Simulation.BattleSimulation _battleSimulation;
+    private BattleSimulation _battleSimulation;
 
     [SerializeField] private CharacterSprites _characterSprites;
     [SerializeField] private WeaponRecipe[] _weaponRecipes;
@@ -41,7 +41,7 @@ public class SimulationComponent : MonoBehaviour
         Class[] characters =
         [
             Class.Healer,
-            Class.Healer,
+            Class.Warrior,
             Class.Warrior,
             Class.Hunter,
             Class.Rogue
@@ -54,7 +54,7 @@ public class SimulationComponent : MonoBehaviour
     {
         Class[] characters =
         [
-            Class.Rogue,
+            Class.Healer,
             Class.Rogue,
             Class.Warrior,
             Class.Hunter,
@@ -79,7 +79,7 @@ public class SimulationComponent : MonoBehaviour
 
             IActStrategy strategy = c switch
             {
-                Class.Healer => new HealerStrategy([new Heal(new Cast(5f, 5f))]),
+                Class.Healer => new HealerStrategy([new Heal(new Cast(5f))]),
                 _ => new MeleeStrategy(weapon, [new WeaponHit(weapon)])
             };
             

@@ -1,15 +1,16 @@
-﻿namespace Simulation.Abilities;
+﻿using Simulation.Models;
 
-public class Cast(float castTime, float range)
+namespace Simulation.Abilities;
+
+public class Cast(float castTime) : Cooldown(castTime)
 {
-    public float CastTime { get; } = castTime;
-    public float Range { get; } = range;
-    private float _castProgress;
-    public bool IsCasting = false;
-    public bool IsReady => _castProgress >= CastTime;
-
-    public void Progress(float deltaTime)
+    public bool IsCasting { get; set; }
+    
+    public override void Update(float deltaTime)
     {
-        _castProgress += deltaTime;
+        if (IsCasting)
+        {
+            base.Update(deltaTime);
+        }
     }
 }

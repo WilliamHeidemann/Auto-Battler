@@ -16,19 +16,22 @@ public class HealerStrategy(List<IAbility> abilities) : IActStrategy
 
         foreach (IAbility ability in Abilities)
         {
-            if (ability is ICastAbility castAbility)
+            if (!self.InRange(leastHealth, ability.Range))
             {
-                if (!self.InRange(leastHealth, castAbility.Cast.Range))
-                {
-                    self.Move(leastHealth.Position, context.DeltaTime);
-                }
+                self.Move(leastHealth.Position, context.DeltaTime);
             }
             
             ability.Update(context.DeltaTime);
+
             if (ability.IsReady(self, leastHealth, out IReadyAbility readyAbility))
             {
                 readyAbility.Activate();
+                ability.Reset();
             }
         }
     }
 }
+
+// Decide on ability
+// Position correctly
+// Use ability

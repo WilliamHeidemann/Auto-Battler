@@ -24,12 +24,14 @@ public class MeleeStrategy(Weapon weapon, List<IAbility> abilities) : IActStrate
             self.Move(closest.Position, context.DeltaTime);
         }
 
-        foreach (IAbility ability in abilities)
+        foreach (IAbility ability in Abilities)
         {
             ability.Update(context.DeltaTime);
+            
             if (ability.IsReady(self, closest, out IReadyAbility readyAbility))
             {
                 readyAbility.Activate();
+                ability.Reset();
             }
         }
     }

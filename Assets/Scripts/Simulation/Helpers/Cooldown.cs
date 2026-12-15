@@ -3,15 +3,12 @@
 public class Cooldown(float waitTime)
 {
     private float _progress = waitTime;
-
-    public float Ratio
-    {
-        get => _progress / field;
-    } = waitTime;
+    public float WaitTime { get; } = waitTime;
+    public float Ratio => _progress / WaitTime;
 
     public bool IsReady => Ratio >= 1;
     
-    public void Update(float deltaTime)
+    public virtual void Update(float deltaTime)
     {
         _progress += deltaTime;
     }
