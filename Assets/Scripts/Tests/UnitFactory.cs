@@ -2,6 +2,7 @@
 using Domain.Models;
 using Domain.Models.Enums;
 using Domain.TargetStrategies;
+using Presentation;
 using UnityEngine;
 
 namespace Tests;
@@ -12,7 +13,7 @@ public static class UnitFactory
         Alignment alignment,
         Vector2 position)
     {
-        Weapon weapon = new(timeBetweenAttacks: .6f, damage: 3f, range: 1.5f);
+        Weapon weapon = new(timeBetweenAttacks: .6f, damage: 3f, range: 1.5f, WeaponType.Sword);
         ITargetStrategy targetStrategy = new FindNearestEnemy();
         IAbility ability = new WeaponHit(weapon);
 
@@ -30,7 +31,7 @@ public static class UnitFactory
         Alignment alignment,
         Vector2 position)
     {
-        Weapon weapon = new(timeBetweenAttacks: .5f, damage: 10f, range: 2.2f);
+        Weapon weapon = new(timeBetweenAttacks: .5f, damage: 10f, range: 2.2f, WeaponType.Sword);
         ITargetStrategy targetStrategy = new FindNearestEnemy();
         IAbility ability = new WeaponHit(weapon);
 

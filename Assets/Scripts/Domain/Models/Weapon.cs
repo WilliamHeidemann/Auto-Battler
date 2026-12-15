@@ -1,8 +1,11 @@
-﻿namespace Domain.Models;
+﻿using Presentation;
 
-public class Weapon(float timeBetweenAttacks, float damage, float range)
+namespace Domain.Models;
+
+public class Weapon(float timeBetweenAttacks, float damage, float range, WeaponType weaponType)
 {
     public float TimeBetweenAttacks { get; } = timeBetweenAttacks;
     public float Damage { get; } = damage;
     public float Range { get; } = range;
+    public WeaponType WeaponType { get; } = weaponType;
 }

@@ -119,7 +119,7 @@ public class SimulationComponent : MonoBehaviour
         }
         else
         {
-            _simulation.Update(Time.deltaTime * 5f);
+            _simulation.Update(Time.deltaTime);
         }
     }
 }
