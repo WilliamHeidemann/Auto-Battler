@@ -1,15 +1,16 @@
-﻿using Simulation.Models;
+﻿using Simulation.Helpers;
+using Simulation.Models;
 
 namespace Simulation.Abilities;
 
-public class Heal(Cast cast) : ICastAbility
+public class Heal(Cast cast, int baseHealAmount) : ICastAbility
 {
     public Cast Cast { get; } = cast;
     public float Range { get; } = 5f;
     
     public bool IsReady(Unit self, Unit target, out IReadyAbility ability)
     {
-        ability = new HealReady(target);
+        ability = new HealReady(target, baseHealAmount);
 
         if (!self.InRange(target, Range))
         {
@@ -31,13 +32,11 @@ public class Heal(Cast cast) : ICastAbility
 
     public void Reset() => Cast.Reset();
 
-    private class HealReady(Unit target) : IReadyAbility
+    private class HealReady(Unit target, int healAmount) : IReadyAbility
     {
-        private const int AmountToHeal = 40;
-
         public void Activate()
         {
-            target.ChangeHealth(AmountToHeal);
+            target.ChangeHealth(healAmount);
         }
     }
 }

@@ -2,7 +2,7 @@
 using System.Linq;
 using Simulation.Models;
 
-namespace Simulation.Strategies;
+namespace Simulation.TargetStrategies;
 
 public class FindLowestHealthAlly : ITargetStrategy
 {

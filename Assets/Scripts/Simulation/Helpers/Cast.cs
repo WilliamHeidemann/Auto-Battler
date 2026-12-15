@@ -1,6 +1,4 @@
-﻿using Simulation.Models;
-
-namespace Simulation.Abilities;
+﻿namespace Simulation.Helpers;
 
 public class Cast(float castTime) : Cooldown(castTime)
 {

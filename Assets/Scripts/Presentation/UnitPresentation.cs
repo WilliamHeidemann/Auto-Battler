@@ -14,8 +14,10 @@ namespace Presentation
 
         private VisualElement _healthBarFill;
         private CooldownRadial _cooldownRadial;
+        private VisualElement _icon;
 
         public Unit Unit { get; set; }
+        public Sprite WeaponIcon { get; set; }
 
         public void SetSprite(Sprite sprite, Alignment alignment)
         {
@@ -31,13 +33,14 @@ namespace Presentation
         private void OnDisable()
         {
             _healthBarPanelRenderer.UnregisterUIReloadCallback(OnHealthBarReloaded);
-            _healthBarFill = null;
         }
 
         private void OnHealthBarReloaded(PanelRenderer renderer, VisualElement root, int version)
         {
             _healthBarFill = root.Q<VisualElement>("Green");
             _cooldownRadial = root.Q<CooldownRadial>("Cooldown");
+            _icon = root.Q<VisualElement>("Ability");
+            _icon.style.backgroundImage = new StyleBackground(WeaponIcon);
         }
 
         private void Update()

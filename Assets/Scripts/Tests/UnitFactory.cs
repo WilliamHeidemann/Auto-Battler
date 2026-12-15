@@ -1,7 +1,7 @@
 ﻿using Simulation.Abilities;
 using Simulation.Models;
 using Simulation.Models.Enums;
-using Simulation.Strategies;
+using Simulation.TargetStrategies;
 using UnityEngine;
 
 namespace Tests;

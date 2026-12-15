@@ -15,6 +15,7 @@ public class WeaponRecipe : ScriptableObject
     [SerializeField] private Rarity _rarity;
     
     public Weapon Create() => new(_timeBetweenAttacks, _damage, _range);
+    public Sprite Icon => _icon;
 
     public WeaponType WeaponType => _weaponType;
 }

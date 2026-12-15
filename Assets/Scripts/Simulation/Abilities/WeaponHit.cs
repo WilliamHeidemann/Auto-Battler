@@ -1,4 +1,5 @@
-﻿using Simulation.Models;
+﻿using Simulation.Helpers;
+using Simulation.Models;
 
 namespace Simulation.Abilities;
 
@@ -9,18 +10,18 @@ public class WeaponHit(Weapon weapon) : ICooldownAbility
 
     public bool IsReady(Unit self, Unit target, out IReadyAbility ability)
     {
-        ability = new WeaponHitReady(target, weapon, Cooldown);
+        ability = new WeaponHitReady(target, (int)weapon.Damage);
         return Cooldown.IsReady && self.InRange(target, Range);
     }
 
     public void Update(float deltaTime) => Cooldown.Update(deltaTime);
     public void Reset() => Cooldown.Reset();
 
-    private class WeaponHitReady(Unit target, Weapon weapon, Cooldown cooldown) : IReadyAbility
+    private class WeaponHitReady(Unit target, int damage) : IReadyAbility
     {
         public void Activate()
         {
-            target.ChangeHealth(-(int)weapon.Damage);
+            target.ChangeHealth(-damage);
         }
     }
 }

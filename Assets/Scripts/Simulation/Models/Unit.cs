@@ -4,7 +4,7 @@ using JetBrains.Annotations;
 using Simulation.Abilities;
 using Simulation.Helpers;
 using Simulation.Models.Enums;
-using Simulation.Strategies;
+using Simulation.TargetStrategies;
 using UnityEngine;
 
 namespace Simulation.Models;

@@ -1,4 +1,4 @@
-﻿namespace Simulation.Models;
+﻿namespace Simulation.Helpers;
 
 public class Cooldown(float waitTime)
 {

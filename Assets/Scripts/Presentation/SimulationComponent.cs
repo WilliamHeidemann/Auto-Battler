@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Presentation.Containers;
 using Presentation.Recipes;
+using Presentation.Recipes.AbilityRecipes;
 using Simulation;
 using Simulation.Abilities;
 using Simulation.Core;
+using Simulation.Helpers;
 using Simulation.Models;
 using Simulation.Models.Enums;
-using Simulation.Strategies;
+using Simulation.TargetStrategies;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -20,6 +22,7 @@ public class SimulationComponent : MonoBehaviour
 
     [SerializeField] private CharacterSprites _characterSprites;
     [SerializeField] private WeaponRecipe[] _weaponRecipes;
+    [SerializeField] private HealRecipe _healRecipe;
     [SerializeField] private UnitPresentation _unitPresentation;
 
     private void Awake()
@@ -27,12 +30,13 @@ public class SimulationComponent : MonoBehaviour
         List<Unit> units = GoodUnits().Concat(EvilUnits()).ToList();
         Context context = new(units);
         _battleSimulation = new Simulation.BattleSimulation(context);
-        
+
         foreach (Unit unit in units)
         {
             UnitPresentation unitPresentation = Instantiate(_unitPresentation, unit.Position, Quaternion.identity);
             unitPresentation.Unit = unit;
             unitPresentation.SetSprite(_characterSprites.Get(unit.Class), unit.Alignment);
+            unitPresentation.WeaponIcon = _weaponRecipes.First(w => w.WeaponType == ClassWeapons.Get(unit.Class)).Icon;
         }
     }
 
@@ -68,8 +72,6 @@ public class SimulationComponent : MonoBehaviour
     {
         return characterTypes.Select(c =>
         {
-            Weapon weapon = GetWeapon(c);
-
             float startingX = alignment switch
             {
                 Alignment.Good => Random.Range(-10f, -4f),
@@ -83,9 +85,11 @@ public class SimulationComponent : MonoBehaviour
                 _ => new FindNearestEnemy()
             };
 
+            Weapon weapon = GetWeapon(c);
+
             IAbility ability = c switch
             {
-                Class.Healer => new Heal(new Cast(2f)),
+                Class.Healer => _healRecipe.Create(),
                 _ => new WeaponHit(weapon)
             };
 
@@ -94,7 +98,7 @@ public class SimulationComponent : MonoBehaviour
                 position: new Vector2(startingX, Random.Range(-4f, 3f)),
                 @class: c,
                 ability, targetStrategy);
-            
+
             return unit;
         }).ToList();
     }

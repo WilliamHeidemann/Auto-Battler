@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1299e57adec4eec9fa258626086bc09, type: 3}
   m_Name: Staff
   m_EditorClassIdentifier: Presentation::Presentation.Recipes.WeaponRecipe
-  _icon: {fileID: 2120953167195963617, guid: f7934cc8786f2a447a517c132378f677, type: 3}
+  _icon: {fileID: 7741696742288005646, guid: 19b7465435935804cb2f9a5ee0aa8d4b, type: 3}
   _damage: 0.5
   _range: 2
   _timeBetweenAttacks: 5
