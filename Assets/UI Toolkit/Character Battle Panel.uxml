@@ -1,10 +1,22 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" authoring-id="2123958746">
     <ui:Template name="Ability" src="project://database/Assets/UI%20Toolkit/Ability.uxml?fileID=9197481963319205126&amp;guid=a02476cb6a32708489f6824154560f47&amp;type=3#Ability"/>
     <ui:Template name="Health Bar" src="project://database/Assets/UI%20Toolkit/Health%20Bar.uxml?fileID=9197481963319205126&amp;guid=81333646699cf4e4999a5fb1c33d91b3&amp;type=3#Health Bar"/>
-    <ui:VisualElement style="align-self: center;">
+    <Style src=""/>
+    <Style src=""/>
+    <Style src="project://database/Assets/UI%20Toolkit/Character%20Battle%20Panel.uss?fileID=7433441132597879392&amp;guid=47ca624d4eb24a64a1f570aec3e71761&amp;type=3#Character Battle Panel"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Battle%20Bars.uss?fileID=7433441132597879392&amp;guid=1b70827388974d61b2fa1570a5d32246&amp;type=3#Battle Bars"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Ability.uss?fileID=7433441132597879392&amp;guid=b07261f97f324a1793b8f58f23871043&amp;type=3#Ability"/>
+    <ui:VisualElement class="character-battle-panel">
         <ui:VisualElement>
             <ui:Instance template="Ability"/>
-            <ui:Instance template="Health Bar" style="height: 20px;"/>
+            <ui:Instance template="Health Bar" class="character-battle-panel__bar"/>
+            <ui:VisualElement name="CastingBar" class="battle-bar character-battle-panel__bar battle-bar--hidden">
+                <ui:VisualElement class="battle-bar__border">
+                    <ui:VisualElement class="battle-bar__track battle-bar__track--casting">
+                        <ui:VisualElement name="CastingBarFill" class="battle-bar__fill battle-bar__fill--casting"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

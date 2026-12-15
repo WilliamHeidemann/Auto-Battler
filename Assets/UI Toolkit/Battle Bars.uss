@@ -1,0 +1,47 @@
+.battle-bar {
+    flex-grow: 1;
+    align-self: center;
+    width: 100px;
+    justify-content: center;
+    max-height: 20px;
+    max-width: 100px;
+}
+
+.battle-bar__border {
+    max-width: 100px;
+    max-height: 20px;
+    flex-grow: 1;
+    border-width: 2px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 2px;
+}
+
+.battle-bar__track {
+    flex-grow: 1;
+    flex-direction: row;
+}
+
+.battle-bar__track--health {
+    background-color: rgb(229, 57, 84);
+}
+
+.battle-bar__track--casting {
+    background-color: rgba(0, 0, 0, 0.737);
+}
+
+.battle-bar__fill {
+    width: 100%;
+}
+
+.battle-bar__fill--health {
+    background-color: rgb(57, 229, 133);
+}
+
+.battle-bar__fill--casting {
+    width: 0%;
+    background-color: rgb(229, 223, 57);
+}
+
+.battle-bar--hidden {
+    display: none;
+}

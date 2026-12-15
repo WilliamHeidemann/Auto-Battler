@@ -13,6 +13,8 @@ namespace Presentation
         [SerializeField] private SpriteRenderer _spriteRenderer;
 
         private VisualElement _healthBarFill;
+        private VisualElement _castingBar;
+        private VisualElement _castingBarFill;
         private CooldownRadial _cooldownRadial;
         private VisualElement _icon;
 
@@ -38,6 +40,8 @@ namespace Presentation
         private void OnHealthBarReloaded(PanelRenderer renderer, VisualElement root, int version)
         {
             _healthBarFill = root.Q<VisualElement>("Green");
+            _castingBar = root.Q<VisualElement>("CastingBar");
+            _castingBarFill = root.Q<VisualElement>("CastingBarFill");
             _cooldownRadial = root.Q<CooldownRadial>("Cooldown");
             _icon = root.Q<VisualElement>("Ability");
             _icon.style.backgroundImage = new StyleBackground(WeaponIcon);
@@ -52,6 +56,17 @@ namespace Presentation
         private void LateUpdate()
         {
             _healthBarFill.style.width = Length.Percent(Unit.Health.Ratio * 100f);
+
+            bool isCasting = false;
+            float castRatio = 0f;
+            if (Unit.Ability is ICastAbility castAbility && castAbility.Cast.IsCasting)
+            {
+                isCasting = true;
+                castRatio = Mathf.Clamp01(castAbility.Cast.Ratio);
+            }
+
+            _castingBar.EnableInClassList("battle-bar--hidden", !isCasting);
+            _castingBarFill.style.width = Length.Percent(castRatio * 100f);
 
             if (Unit.Ability is ICooldownAbility cooldownAbility)
             {

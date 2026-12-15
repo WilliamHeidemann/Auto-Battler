@@ -1,5 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" authoring-id="2123958746">
-    <ui:VisualElement name="Ability" style="aspect-ratio: 1; background-image: url(&quot;project://database/Assets/Sprites/Weapons/Daggers/pixel-art-dagger-inventory-icon-baf9.png?fileID=2800000&amp;guid=7ab8edaea6df410469a2026d63b97f0c&amp;type=3#pixel-art-dagger-inventory-icon-baf9&quot;); background-color: rgba(0, 0, 0, 0.737); border-top-left-radius: 10%; border-top-right-radius: 10%; border-bottom-right-radius: 10%; border-bottom-left-radius: 10%; height: 50px;">
-        <Presentation.UIToolkit.CooldownRadial progress="1" name="Cooldown" style="flex-grow: 1; overflow: hidden;"/>
+    <Style src="Ability.uss"/>
+    <ui:VisualElement name="Ability" class="ability">
+        <Presentation.UIToolkit.CooldownRadial progress="1" name="Cooldown" class="ability__cooldown"/>
     </ui:VisualElement>
 </ui:UXML>
