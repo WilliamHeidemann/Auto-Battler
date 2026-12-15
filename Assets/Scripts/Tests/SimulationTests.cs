@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
-using BattleSimulation;
 using Simulation;
 using Simulation.Abilities;
 using Simulation.Models;
 using Simulation.Models.Enums;
+using Tests;
 using UnityEngine;
 
 public class BattleSimulationTests

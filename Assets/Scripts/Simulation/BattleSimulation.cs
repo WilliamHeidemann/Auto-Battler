@@ -10,7 +10,7 @@ public class BattleSimulation(Context context)
         context.DeltaTime = deltaTime;
         foreach (Unit unit in context.Units)
         {
-            unit.ActStrategy.Act(unit, context);
+            unit.Update(deltaTime, context);
         }
 
         context.Units.RemoveAll(unit => unit.Health.IsDead);

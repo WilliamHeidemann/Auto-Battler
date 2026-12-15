@@ -1,11 +1,10 @@
-﻿using Simulation;
-using Simulation.Abilities;
+﻿using Simulation.Abilities;
 using Simulation.Models;
 using Simulation.Models.Enums;
 using Simulation.Strategies;
 using UnityEngine;
 
-namespace BattleSimulation;
+namespace Tests;
 
 public static class UnitFactory
 {
@@ -14,13 +13,15 @@ public static class UnitFactory
         Vector2 position)
     {
         Weapon weapon = new(timeBetweenAttacks: .6f, damage: 3f, range: 1.5f);
-        MeleeStrategy strategy = new([new WeaponHit(weapon)]);
+        ITargetStrategy targetStrategy = new FindNearestEnemy();
+        IAbility ability = new WeaponHit(weapon);
 
         Unit weakMelee = new(
             alignment: alignment,
             position: position,
-            actStrategy: strategy,
-            @class: Class.Warrior);
+            @class: Class.Warrior,
+            ability,
+            targetStrategy);
         
         return weakMelee;
     }
@@ -30,13 +31,15 @@ public static class UnitFactory
         Vector2 position)
     {
         Weapon weapon = new(timeBetweenAttacks: .5f, damage: 10f, range: 2.2f);
-        MeleeStrategy strategy = new([new WeaponHit(weapon)]);
+        ITargetStrategy targetStrategy = new FindNearestEnemy();
+        IAbility ability = new WeaponHit(weapon);
 
         Unit strongMelee = new(
             alignment: alignment,
             position: position,
-            actStrategy: strategy,
-            @class: Class.Warrior);
+            @class: Class.Warrior,
+            ability,
+            targetStrategy);
         
         return strongMelee;
     }

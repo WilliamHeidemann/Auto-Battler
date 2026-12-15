@@ -50,7 +50,7 @@ namespace Presentation
         {
             _healthBarFill.style.width = Length.Percent(Unit.Health.Ratio * 100f);
 
-            if (Unit.ActStrategy.Abilities[0] is ICooldownAbility cooldownAbility)
+            if (Unit.Ability is ICooldownAbility cooldownAbility)
             {
                 _cooldownRadial.Progress = cooldownAbility.Cooldown.Ratio;
             }

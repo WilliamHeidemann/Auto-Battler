@@ -77,17 +77,23 @@ public class SimulationComponent : MonoBehaviour
                 _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, null)
             };
 
-            IActStrategy strategy = c switch
+            ITargetStrategy targetStrategy = c switch
             {
-                Class.Healer => new HealerStrategy([new Heal(new Cast(5f))]),
-                _ => new MeleeStrategy([new WeaponHit(weapon)])
+                Class.Healer => new FindLowestHealthAlly(),
+                _ => new FindNearestEnemy()
             };
-            
+
+            IAbility ability = c switch
+            {
+                Class.Healer => new Heal(new Cast(2f)),
+                _ => new WeaponHit(weapon)
+            };
+
             Unit unit = new(
                 alignment: alignment,
                 position: new Vector2(startingX, Random.Range(-4f, 3f)),
-                actStrategy: strategy,
-                @class: c);
+                @class: c,
+                ability, targetStrategy);
             
             return unit;
         }).ToList();

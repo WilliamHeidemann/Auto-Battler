@@ -23,5 +23,4 @@ public interface ICooldownAbility : IAbility
 public interface ICastAbility : IAbility
 {
     Cast Cast { get; }
-    float Range { get; }
 }
