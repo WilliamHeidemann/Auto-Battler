@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using BattleSimulation;
 using Simulation;
+using Simulation.Abilities;
 using Simulation.Models;
 using Simulation.Models.Enums;
 using UnityEngine;
@@ -37,8 +38,8 @@ public class BattleSimulationTests
             Alignment alignment = Random.value < .5f ? Alignment.Good : Alignment.Evil;
             Vector2 position = Random.insideUnitCircle * 5;
             Unit unit = Random.value < .5f
-                ? UnitFactory.CreateStrongMelee(alignment, position, .5f)
-                : UnitFactory.CreateWeakMelee(alignment, position, .5f);
+                ? UnitFactory.CreateStrongMelee(alignment, position)
+                : UnitFactory.CreateWeakMelee(alignment, position);
             units.Add(unit);
         }
 

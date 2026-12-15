@@ -9,46 +9,26 @@ using UnityEngine;
 namespace Simulation.Models;
 
 public class Unit(
-    int health,
     Alignment alignment,
     Vector2 position,
-    float moveSpeed,
     IActStrategy actStrategy,
     Class @class)
 {
-    public int Health { get; private set; } = health;
+    public int Health { get; private set; } = 100;
     public Alignment Alignment { get; } = alignment;
     public Vector2 Position { get; private set; } = position;
-    public float MoveSpeed { get; } = moveSpeed;
+    public float MoveSpeed { get; } = 3f + Random.Range(-1f, 1f);
     public IActStrategy ActStrategy { get; } = actStrategy;
     public Class Class { get; } = @class;
     public List<ICooldownAbility> Abilities { get; } = [];
 
-    public void ChangePosition(Vector2 delta)
-    {
-        Position += delta;
-    }
-
-    public void ChangeHealth(int delta)
-    {
-        Health += delta;
-    }
+    public void ChangePosition(Vector2 delta) => Position += delta;
+    public void ChangeHealth(int delta) => Health += delta;
     
     [CanBeNull]
-    public Unit Closest(IEnumerable<Unit> units)
-    {
-        return units.MinBy(u => Vector2.SqrMagnitude(Position - u.Position));
-    }
-
-    public Vector2 DistanceTo(Unit other)
-    {
-        return other.Position - Position;
-    }
-
-    public bool InRange(Unit target, float range)
-    {
-        return DistanceTo(target).magnitude <= range;
-    }
+    public Unit Closest(IEnumerable<Unit> units) => units.MinBy(u => Vector2.SqrMagnitude(Position - u.Position));
+    public Vector2 DistanceTo(Unit other) => other.Position - Position;
+    public bool InRange(Unit target, float range) => DistanceTo(target).magnitude <= range;
 
     public void Move(Vector2 target, float deltaTime)
     {

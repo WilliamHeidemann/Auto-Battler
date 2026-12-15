@@ -1,4 +1,5 @@
-﻿using Simulation.Models;
+﻿using Presentation.UIToolkit;
+using Simulation.Models;
 using Simulation.Models.Enums;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -12,6 +13,7 @@ namespace Presentation
 
         private int _startingHealth;
         private VisualElement _healthBarFill;
+        private CooldownRadial _cooldownRadial;
 
         public Unit Unit
         {
@@ -43,10 +45,7 @@ namespace Presentation
         private void OnHealthBarReloaded(PanelRenderer renderer, VisualElement root, int version)
         {
             _healthBarFill = root.Q<VisualElement>("Green");
-            if (_healthBarFill == null)
-            {
-                Debug.LogError("Health bar is missing its Green element.", this);
-            }
+            _cooldownRadial = root.Q<CooldownRadial>("Cooldown");
         }
 
         private void Update()
@@ -57,11 +56,10 @@ namespace Presentation
 
         private void LateUpdate()
         {
-            if (_healthBarFill != null)
-            {
-                float fraction = _startingHealth > 0 ? Mathf.Clamp01((float)Unit.Health / _startingHealth) : 0f;
-                _healthBarFill.style.width = Length.Percent(fraction * 100f);
-            }
+            float fraction = _startingHealth > 0 ? Mathf.Clamp01((float)Unit.Health / _startingHealth) : 0f;
+            _healthBarFill.style.width = Length.Percent(fraction * 100f);
+
+            _cooldownRadial.Progress = Unit.Abilities[0].Cooldown.Ratio;
         }
     }
 }

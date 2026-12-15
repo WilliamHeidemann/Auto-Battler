@@ -78,10 +78,8 @@ public class SimulationComponent : MonoBehaviour
             };
 
             Unit unit = new(
-                health: 100,
                 alignment: alignment,
                 position: new Vector2(startingX, Random.Range(-4f, 3f)),
-                moveSpeed: Random.Range(2f, 5f),
                 actStrategy: new WeaponStrategy(weapon),
                 @class: c);
 
