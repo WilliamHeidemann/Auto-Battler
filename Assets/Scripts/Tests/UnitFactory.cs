@@ -14,15 +14,13 @@ public static class UnitFactory
         Vector2 position)
     {
         Weapon weapon = new(timeBetweenAttacks: .6f, damage: 3f, range: 1.5f);
-        WeaponStrategy strategy = new(weapon);
+        MeleeStrategy strategy = new(weapon, [new WeaponHit(weapon)]);
 
         Unit weakMelee = new(
             alignment: alignment,
             position: position,
             actStrategy: strategy,
             @class: Class.Warrior);
-        
-        weakMelee.Abilities.Add(new WeaponHit(weapon));
         
         return weakMelee;
     }
@@ -32,15 +30,13 @@ public static class UnitFactory
         Vector2 position)
     {
         Weapon weapon = new(timeBetweenAttacks: .5f, damage: 10f, range: 2.2f);
-        WeaponStrategy strategy = new(weapon);
+        MeleeStrategy strategy = new(weapon, [new WeaponHit(weapon)]);
 
         Unit strongMelee = new(
             alignment: alignment,
             position: position,
             actStrategy: strategy,
             @class: Class.Warrior);
-        
-        strongMelee.Abilities.Add(new WeaponHit(weapon));
         
         return strongMelee;
     }

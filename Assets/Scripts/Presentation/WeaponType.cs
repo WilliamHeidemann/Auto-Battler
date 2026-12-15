@@ -4,5 +4,6 @@ public enum WeaponType
 {
     Dagger,
     Sword,
-    Bow
+    Bow,
+    Staff
 }

@@ -13,6 +13,7 @@ public static class ClassWeapons
             Class.Warrior => WeaponType.Sword,
             Class.Rogue => WeaponType.Dagger,
             Class.Hunter => WeaponType.Bow,
+            Class.Healer => WeaponType.Staff,
             _ => throw new ArgumentOutOfRangeException(nameof(@class), @class, null)
         };
     }

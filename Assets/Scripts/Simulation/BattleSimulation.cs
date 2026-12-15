@@ -13,6 +13,6 @@ public class BattleSimulation(Context context)
             unit.ActStrategy.Act(unit, context);
         }
 
-        context.Units.RemoveAll(unit => unit.Health <= 0);
+        context.Units.RemoveAll(unit => unit.Health.IsDead);
     }
 }

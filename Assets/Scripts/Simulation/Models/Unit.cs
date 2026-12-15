@@ -2,6 +2,7 @@
 using System.Linq;
 using JetBrains.Annotations;
 using Simulation.Abilities;
+using Simulation.Helpers;
 using Simulation.Models.Enums;
 using Simulation.Strategies;
 using UnityEngine;
@@ -14,16 +15,15 @@ public class Unit(
     IActStrategy actStrategy,
     Class @class)
 {
-    public int Health { get; private set; } = 100;
+    public Health Health { get; } = new(100);
     public Alignment Alignment { get; } = alignment;
     public Vector2 Position { get; private set; } = position;
     public float MoveSpeed { get; } = 3f + Random.Range(-1f, 1f);
     public IActStrategy ActStrategy { get; } = actStrategy;
     public Class Class { get; } = @class;
-    public List<ICooldownAbility> Abilities { get; } = [];
 
     public void ChangePosition(Vector2 delta) => Position += delta;
-    public void ChangeHealth(int delta) => Health += delta;
+    public void ChangeHealth(int delta) => Health.ChangeHealth(delta);
     
     [CanBeNull]
     public Unit Closest(IEnumerable<Unit> units) => units.MinBy(u => Vector2.SqrMagnitude(Position - u.Position));

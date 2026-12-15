@@ -40,8 +40,8 @@ public class SimulationComponent : MonoBehaviour
     {
         Class[] characters =
         [
-            Class.Warrior,
-            Class.Warrior,
+            Class.Healer,
+            Class.Healer,
             Class.Warrior,
             Class.Hunter,
             Class.Rogue
@@ -77,13 +77,17 @@ public class SimulationComponent : MonoBehaviour
                 _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, null)
             };
 
+            IActStrategy strategy = c switch
+            {
+                Class.Healer => new HealerStrategy([new Heal(new Cast(5f, 5f))]),
+                _ => new MeleeStrategy(weapon, [new WeaponHit(weapon)])
+            };
+            
             Unit unit = new(
                 alignment: alignment,
                 position: new Vector2(startingX, Random.Range(-4f, 3f)),
-                actStrategy: new WeaponStrategy(weapon),
+                actStrategy: strategy,
                 @class: c);
-
-            unit.Abilities.Add(new WeaponHit(weapon));
             
             return unit;
         }).ToList();

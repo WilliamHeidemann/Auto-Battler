@@ -4,5 +4,6 @@ public enum Class
 {
     Warrior,
     Rogue,
-    Hunter
+    Hunter,
+    Healer
 }

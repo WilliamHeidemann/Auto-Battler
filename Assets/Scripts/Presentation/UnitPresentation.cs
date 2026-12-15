@@ -1,4 +1,5 @@
 ﻿using Presentation.UIToolkit;
+using Simulation.Abilities;
 using Simulation.Models;
 using Simulation.Models.Enums;
 using UnityEngine;
@@ -11,19 +12,10 @@ namespace Presentation
         [SerializeField] private PanelRenderer _healthBarPanelRenderer;
         [SerializeField] private SpriteRenderer _spriteRenderer;
 
-        private int _startingHealth;
         private VisualElement _healthBarFill;
         private CooldownRadial _cooldownRadial;
 
-        public Unit Unit
-        {
-            get;
-            set
-            {
-                field = value;
-                _startingHealth = value.Health;
-            }
-        }
+        public Unit Unit { get; set; }
 
         public void SetSprite(Sprite sprite, Alignment alignment)
         {
@@ -51,15 +43,17 @@ namespace Presentation
         private void Update()
         {
             transform.position = Unit.Position;
-            if (Unit.Health <= 0) gameObject.SetActive(false);
+            if (Unit.Health.IsDead) gameObject.SetActive(false);
         }
 
         private void LateUpdate()
         {
-            float fraction = _startingHealth > 0 ? Mathf.Clamp01((float)Unit.Health / _startingHealth) : 0f;
-            _healthBarFill.style.width = Length.Percent(fraction * 100f);
+            _healthBarFill.style.width = Length.Percent(Unit.Health.Ratio * 100f);
 
-            _cooldownRadial.Progress = Unit.Abilities[0].Cooldown.Ratio;
+            if (Unit.ActStrategy.Abilities[0] is ICooldownAbility cooldownAbility)
+            {
+                _cooldownRadial.Progress = cooldownAbility.Cooldown.Ratio;
+            }
         }
     }
 }

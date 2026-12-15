@@ -5,9 +5,10 @@ using Simulation.Models;
 
 namespace Simulation.Strategies;
 
-public class WeaponStrategy(Weapon weapon) : IActStrategy
+public class MeleeStrategy(Weapon weapon, List<IAbility> abilities) : IActStrategy
 {
     public Weapon Weapon { get; } = weapon;
+    public List<IAbility> Abilities { get; } = abilities;
 
     public void Act(Unit self, Context context)
     {
@@ -23,13 +24,12 @@ public class WeaponStrategy(Weapon weapon) : IActStrategy
             self.Move(closest.Position, context.DeltaTime);
         }
 
-        foreach (ICooldownAbility ability in self.Abilities)
+        foreach (IAbility ability in abilities)
         {
-            ability.Cooldown.Update(context.DeltaTime);
+            ability.Update(context.DeltaTime);
             if (ability.IsReady(self, closest, out IReadyAbility readyAbility))
             {
                 readyAbility.Activate();
-                ability.Cooldown.Reset();
             }
         }
     }
