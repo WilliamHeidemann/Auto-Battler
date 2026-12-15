@@ -1,7 +1,7 @@
-﻿using Presentation.UIToolkit;
-using Simulation.Abilities;
-using Simulation.Models;
-using Simulation.Models.Enums;
+﻿using Domain.Abilities;
+using Domain.Models;
+using Domain.Models.Enums;
+using Presentation.UIToolkit;
 using UnityEngine;
 using UnityEngine.UIElements;
 

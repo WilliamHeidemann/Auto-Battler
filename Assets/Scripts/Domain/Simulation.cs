@@ -1,8 +1,8 @@
-﻿using Simulation.Models;
+﻿using Domain.Models;
 
-namespace Simulation;
+namespace Domain;
 
-public class BattleSimulation(Context context)
+public class Simulation(Context context)
 {
     public void Update(float deltaTime)
     {

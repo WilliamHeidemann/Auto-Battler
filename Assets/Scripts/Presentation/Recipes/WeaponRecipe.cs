@@ -1,5 +1,4 @@
-﻿using Simulation;
-using Simulation.Models;
+﻿using Domain.Models;
 using UnityEngine;
 
 namespace Presentation.Recipes;

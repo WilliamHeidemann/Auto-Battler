@@ -1,7 +1,7 @@
-﻿using JetBrains.Annotations;
-using Simulation.Models;
+﻿using Domain.Models;
+using JetBrains.Annotations;
 
-namespace Simulation.TargetStrategies;
+namespace Domain.TargetStrategies;
 
 public interface ITargetStrategy
 {

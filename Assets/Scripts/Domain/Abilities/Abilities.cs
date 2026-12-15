@@ -1,7 +1,7 @@
-﻿using Simulation.Helpers;
-using Simulation.Models;
+﻿using Domain.Helpers;
+using Domain.Models;
 
-namespace Simulation.Abilities;
+namespace Domain.Abilities;
 
 public interface IAbility
 {

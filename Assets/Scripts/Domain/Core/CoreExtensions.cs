@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Simulation.Core;
+namespace Domain.Core;
 
 public static class CoreExtensions
 {

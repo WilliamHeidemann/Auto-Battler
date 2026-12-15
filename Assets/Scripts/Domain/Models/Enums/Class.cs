@@ -1,4 +1,4 @@
-﻿namespace Simulation.Models.Enums;
+﻿namespace Domain.Models.Enums;
 
 public enum Class
 {

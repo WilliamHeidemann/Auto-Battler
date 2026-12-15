@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Simulation.Models;
+using Domain.Models;
 
-namespace Simulation.TargetStrategies;
+namespace Domain.TargetStrategies;
 
 public class FindLowestHealthAlly : ITargetStrategy
 {

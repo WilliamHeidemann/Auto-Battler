@@ -1,5 +1,5 @@
-﻿using Simulation.Abilities;
-using Simulation.Helpers;
+﻿using Domain.Abilities;
+using Domain.Helpers;
 using UnityEngine;
 
 namespace Presentation.Recipes.AbilityRecipes;

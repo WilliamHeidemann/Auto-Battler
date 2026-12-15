@@ -1,7 +1,7 @@
-﻿using Simulation.Abilities;
-using Simulation.Models;
-using Simulation.Models.Enums;
-using Simulation.TargetStrategies;
+﻿using Domain.Abilities;
+using Domain.Models;
+using Domain.Models.Enums;
+using Domain.TargetStrategies;
 using UnityEngine;
 
 namespace Tests;

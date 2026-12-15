@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Simulation.Helpers;
+namespace Domain.Helpers;
 
 public class Health(int maxHealth)
 {

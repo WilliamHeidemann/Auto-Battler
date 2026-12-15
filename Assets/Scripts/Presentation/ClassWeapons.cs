@@ -1,6 +1,5 @@
 ﻿using System;
-using Simulation;
-using Simulation.Models.Enums;
+using Domain.Models.Enums;
 
 namespace Presentation;
 

@@ -1,16 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Domain;
+using Domain.Abilities;
+using Domain.Core;
+using Domain.Models;
+using Domain.Models.Enums;
+using Domain.TargetStrategies;
 using Presentation.Containers;
 using Presentation.Recipes;
 using Presentation.Recipes.AbilityRecipes;
-using Simulation;
-using Simulation.Abilities;
-using Simulation.Core;
-using Simulation.Helpers;
-using Simulation.Models;
-using Simulation.Models.Enums;
-using Simulation.TargetStrategies;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -18,7 +17,7 @@ namespace Presentation;
 
 public class SimulationComponent : MonoBehaviour
 {
-    private BattleSimulation _battleSimulation;
+    private Simulation _simulation;
 
     [SerializeField] private CharacterSprites _characterSprites;
     [SerializeField] private WeaponRecipe[] _weaponRecipes;
@@ -29,7 +28,7 @@ public class SimulationComponent : MonoBehaviour
     {
         List<Unit> units = GoodUnits().Concat(EvilUnits()).ToList();
         Context context = new(units);
-        _battleSimulation = new Simulation.BattleSimulation(context);
+        _simulation = new Simulation(context);
 
         foreach (Unit unit in units)
         {
@@ -114,6 +113,6 @@ public class SimulationComponent : MonoBehaviour
 
     private void Update()
     {
-        _battleSimulation.Update(Time.deltaTime);
+        _simulation.Update(Time.deltaTime);
     }
 }

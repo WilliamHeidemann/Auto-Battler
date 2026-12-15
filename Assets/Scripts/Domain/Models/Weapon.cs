@@ -1,4 +1,4 @@
-﻿namespace Simulation.Models;
+﻿namespace Domain.Models;
 
 public class Weapon(float timeBetweenAttacks, float damage, float range)
 {

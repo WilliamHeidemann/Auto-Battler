@@ -1,14 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
+using Domain;
+using Domain.Models;
+using Domain.Models.Enums;
 using NUnit.Framework;
-using Simulation;
-using Simulation.Abilities;
-using Simulation.Models;
-using Simulation.Models.Enums;
 using Tests;
 using UnityEngine;
 
-public class BattleSimulationTests
+public class SimulationTests
 {
     [Test]
     public void StrongMeleeBeatsWeakMelee()
@@ -17,11 +16,11 @@ public class BattleSimulationTests
             UnitFactory.CreateStrongMelee(Alignment.Good, new Vector2(0, 0)),
             UnitFactory.CreateWeakMelee(Alignment.Evil, new Vector2(5, 5))
         ]);
-        Simulation.BattleSimulation battleSimulation = new(context);
+        Simulation simulation = new(context);
 
         for (int i = 0; i < 1000; i++)
         {
-            battleSimulation.Update(0.1f);
+            simulation.Update(0.1f);
             // context.Units.ForEach(u => Debug.Log($"Unit {u.Alignment} has {u.Health} health and {u.Position}"));
         }
 
@@ -45,7 +44,7 @@ public class BattleSimulationTests
 
         Context context = new(units);
 
-        Simulation.BattleSimulation battleSimulation = new(context);
+        Simulation simulation = new(context);
 
         Debug.Log(
             $"Initial unit count: \nGood: {context.Units.Count(u => u.Alignment == Alignment.Good)} \nEvil: {context.Units.Count(u => u.Alignment == Alignment.Evil)}");
@@ -54,7 +53,7 @@ public class BattleSimulationTests
         {
             for (int i = 0; i < 10; i++)
             {
-                battleSimulation.Update(0.1f);
+                simulation.Update(0.1f);
             }
 
             if (j == 95)

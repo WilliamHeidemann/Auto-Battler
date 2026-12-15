@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Domain.Abilities;
+using Domain.Helpers;
+using Domain.Models.Enums;
+using Domain.TargetStrategies;
 using JetBrains.Annotations;
-using Simulation.Abilities;
-using Simulation.Helpers;
-using Simulation.Models.Enums;
-using Simulation.TargetStrategies;
 using UnityEngine;
 
-namespace Simulation.Models;
+namespace Domain.Models;
 
 public class Unit(
     Alignment alignment,

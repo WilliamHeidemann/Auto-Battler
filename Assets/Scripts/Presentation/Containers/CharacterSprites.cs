@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
-using Simulation;
-using Simulation.Core;
-using Simulation.Models.Enums;
+using Domain.Core;
+using Domain.Models.Enums;
 using UnityEngine;
 
 namespace Presentation.Containers;

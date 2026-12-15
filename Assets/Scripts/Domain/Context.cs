@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using Simulation.Models;
+using Domain.Models;
 
-namespace Simulation;
+namespace Domain;
 
 public class Context(List<Unit> units)
 {
