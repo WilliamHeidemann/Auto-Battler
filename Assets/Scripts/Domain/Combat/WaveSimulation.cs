@@ -19,6 +19,7 @@ public class WaveSimulation
 
     private readonly CreatureType[][] _encounters;
     private readonly Func<CreatureType, Unit> _createCreature;
+    private readonly Action<CreatureType, Unit> _onCreatureSpawned;
     private Context _context;
     private Simulation _simulation;
 
@@ -29,9 +30,11 @@ public class WaveSimulation
     public WaveSimulation(
         IEnumerable<Unit> goodUnits,
         IReadOnlyList<CreatureType[]> encounters,
-        Func<CreatureType, Unit> createCreature)
+        Func<CreatureType, Unit> createCreature,
+        Action<CreatureType, Unit> onCreatureSpawned = null)
     {
         _createCreature = createCreature;
+        _onCreatureSpawned = onCreatureSpawned;
         EncounterCount = encounters.Count;
         _encounters = encounters.ToArray();
 
@@ -64,7 +67,12 @@ public class WaveSimulation
 
     private void StartEncounter(List<Unit> survivors)
     {
-        survivors.AddRange(_encounters[EncounterNumber].Select(creature => _createCreature(creature)));
+        foreach (CreatureType creatureType in _encounters[EncounterNumber])
+        {
+            Unit creature = _createCreature(creatureType);
+            survivors.Add(creature);
+            _onCreatureSpawned?.Invoke(creatureType, creature);
+        }
 
         EncounterNumber++;
         _context = new Context(survivors);
