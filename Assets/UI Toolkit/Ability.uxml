@@ -1,6 +1,0 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" authoring-id="2123958746">
-    <Style src="Ability.uss"/>
-    <ui:VisualElement name="Ability" class="ability">
-        <Presentation.UIToolkit.CooldownRadial progress="1" name="Cooldown" class="ability__cooldown"/>
-    </ui:VisualElement>
-</ui:UXML>

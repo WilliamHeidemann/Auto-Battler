@@ -1,7 +1,0 @@
-.character-battle-panel {
-    align-self: center;
-}
-
-.character-battle-panel__bar {
-    height: 20px;
-}
