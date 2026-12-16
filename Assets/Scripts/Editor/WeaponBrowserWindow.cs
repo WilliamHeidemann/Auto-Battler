@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Domain.Models.Enums;
 using Presentation;
 using Presentation.Containers;
 using Presentation.Recipes;

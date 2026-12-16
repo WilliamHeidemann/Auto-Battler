@@ -1,4 +1,4 @@
-﻿namespace Presentation;
+﻿namespace Domain.Models.Enums;
 
 public enum Rarity
 {

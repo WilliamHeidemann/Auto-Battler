@@ -2,7 +2,7 @@
 
 namespace Domain.Models;
 
-public class Weapon(float timeBetweenAttacks, float damage, float range, WeaponType weaponType)
+public class Weapon(float timeBetweenAttacks, float damage, float range, WeaponType weaponType) : Item
 {
     public float TimeBetweenAttacks { get; } = timeBetweenAttacks;
     public float Damage { get; } = damage;
