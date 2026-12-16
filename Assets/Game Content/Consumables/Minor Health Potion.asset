@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 767d0135536645be8d4de172079a2291, type: 3}
   m_Name: Minor Health Potion
-  m_EditorClassIdentifier: Presentation:Presentation.Recipes:HealthPotionRecipe
+  m_EditorClassIdentifier: Presentation::Presentation.Recipes.HealthPotionRecipe
   _sprite: {fileID: -471962856, guid: 9eab406bf9a9d444d83fc59a5b53c7ea, type: 3}
   _rarity: 0
   _amountToHeal: 40

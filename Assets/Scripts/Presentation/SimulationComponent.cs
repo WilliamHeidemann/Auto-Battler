@@ -11,7 +11,9 @@ using Domain.Models.Enums;
 using Presentation.Containers;
 using Presentation.Recipes;
 using Presentation.Recipes.AbilityRecipes;
+using Presentation.UIToolkit;
 using UnityEngine;
+using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 namespace Presentation;
@@ -28,21 +30,41 @@ public class SimulationComponent : MonoBehaviour
 {
     private WaveSimulation _simulation;
     private readonly Dictionary<Unit, UnitPresentation> _presentations = new();
+    private readonly Inventory _inventory = new(15);
+    private InventoryPresenter _inventoryPresenter;
 
     [SerializeField] private CharacterSprites _characterSprites;
     [SerializeField] private CreatureSprites _creatureSprites;
-    // [SerializeField] private WeaponRecipe[] _weaponRecipes;
     [SerializeField] private WeaponContainer _weaponContainer;
     [SerializeField] private WeaponRecipe _creatureWeapon;
     [SerializeField] private HealRecipe _healRecipe;
     [SerializeField] private UnitPresentation _unitPresentation;
     [SerializeField] private Encounter[] _encounters;
 
+    [SerializeField] private PanelRenderer _inventoryPanel;
+    [SerializeField] private ConsumableRecipe[] _startingConsumables;
+    [SerializeField] private EquipmentRecipe[] _startingEquipment;
+
     private void Awake()
     {
         List<Unit> goodUnits = GoodUnits();
         _simulation = new WaveSimulation(goodUnits, _encounters.Select(encounter => encounter.Creatures).ToArray(), CreateCreature);
+        _inventoryPresenter = new InventoryPresenter(_inventory, _inventoryPanel);
+        foreach (ConsumableRecipe recipe in _startingConsumables)
+        {
+            if (!_inventory.Add(recipe.Create()))
+                Debug.LogWarning($"Inventory is full; could not add {recipe.name}.");
+        }
+        foreach (EquipmentRecipe recipe in _startingEquipment)
+        {
+            if (!_inventory.Add(recipe.Create()))
+                Debug.LogWarning($"Inventory is full; could not add {recipe.name}.");
+        }
     }
+
+    private void OnEnable() => _inventoryPresenter?.Enable();
+
+    private void OnDisable() => _inventoryPresenter?.Disable();
 
     private List<Unit> GoodUnits()
     {

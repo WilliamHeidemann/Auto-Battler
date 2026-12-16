@@ -607,6 +607,11 @@ MonoBehaviour:
   - _creatures: 00000000010000000100000002000000i
   - _creatures: 000000000000000002000000i
   - _creatures: 0000000000000000000000000000000000000000i
+  _inventoryPanel: {fileID: 199339860}
+  _startingConsumables:
+  - {fileID: 11400000, guid: 253aa078c247e8c45973b023624dcee8, type: 2}
+  _startingEquipment:
+  - {fileID: 11400000, guid: 2aec37ef2c256d6428f04724dabd7b82, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

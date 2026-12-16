@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: f0f6c7ccf1d2406b8597907b898f9820, type: 3}
   m_Name: Skull Ring
-  m_EditorClassIdentifier: Presentation:Presentation.Recipes:EquipmentRecipe
+  m_EditorClassIdentifier: Presentation::Presentation.Recipes.EquipmentRecipe
   _sprite: {fileID: 1615940661, guid: 9eab406bf9a9d444d83fc59a5b53c7ea, type: 3}
   _rarity: 0
   _stamina: 0
