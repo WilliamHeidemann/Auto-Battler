@@ -12,4 +12,6 @@ public class Member(Unit unit, Inventory inventory)
 {
     public Unit Unit = unit;
     public Inventory Inventory = inventory;
+    public string Name { get; init; }
+    public Stats Stats { get; init; }
 }

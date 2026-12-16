@@ -32,7 +32,10 @@ public class SimulationComponent : MonoBehaviour
     private WaveSimulation _simulation;
     private readonly Dictionary<Unit, UnitPresentation> _presentations = new();
     private readonly Inventory _inventory = new(15);
+    private readonly Roster _roster = new();
     private InventoryPresenter _inventoryPresenter;
+    private CharacterSheetPresenter _characterSheetPresenter;
+    private readonly List<CharacterSheetEntry> _characterSheetEntries = new();
 
     [SerializeField] private CharacterSprites _characterSprites;
     [SerializeField] private CreatureSprites _creatureSprites;
@@ -51,6 +54,7 @@ public class SimulationComponent : MonoBehaviour
         List<Unit> goodUnits = GoodUnits();
         _simulation = new WaveSimulation(goodUnits, _encounters.Select(encounter => encounter.Creatures).ToArray(), CreateCreature);
         _inventoryPresenter = new InventoryPresenter(_inventory, _inventoryPanel);
+        _characterSheetPresenter = new CharacterSheetPresenter(_characterSheetEntries, _inventoryPanel);
         foreach (ConsumableRecipe recipe in _startingConsumables)
         {
             if (!_inventory.Add(recipe.Create()))
@@ -63,9 +67,17 @@ public class SimulationComponent : MonoBehaviour
         }
     }
 
-    private void OnEnable() => _inventoryPresenter?.Enable();
+    private void OnEnable()
+    {
+        _inventoryPresenter?.Enable();
+        _characterSheetPresenter?.Enable();
+    }
 
-    private void OnDisable() => _inventoryPresenter?.Disable();
+    private void OnDisable()
+    {
+        _inventoryPresenter?.Disable();
+        _characterSheetPresenter?.Disable();
+    }
 
     private List<Unit> GoodUnits()
     {
@@ -100,7 +112,12 @@ public class SimulationComponent : MonoBehaviour
                 position: new Vector2(Random.Range(-10f, -4f), Random.Range(-4f, 3f)),
                 ability, targetStrategy);
 
-            Present(unit, _characterSprites.Get(c), weaponRecipe.Icon);
+            Sprite portrait = _characterSprites.Get(c);
+            Sprite abilityIcon = c == Class.Healer ? _healRecipe.Sprite : weaponRecipe.Icon;
+            var member = new Member(unit, new Inventory(4)) { Name = c.ToString() };
+            _roster.Units.Add(member);
+            _characterSheetEntries.Add(new CharacterSheetEntry(member, portrait, abilityIcon));
+            Present(unit, portrait, weaponRecipe.Icon);
             return unit;
         }).ToList();
     }

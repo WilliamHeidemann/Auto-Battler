@@ -29,6 +29,9 @@ public partial class InventoryElement : VisualElement
     public event Action<int, int> SlotDropped;
 
     [UxmlAttribute]
+    public bool Embedded { get; set; }
+
+    [UxmlAttribute]
     public int SlotCount
     {
         get => _slotCount;
@@ -139,7 +142,7 @@ public partial class InventoryElement : VisualElement
 
     private void OnGeometryChanged(GeometryChangedEvent evt)
     {
-        if (_widget == null || !(layout.width > 0) || !(layout.height > 0) ||
+        if (Embedded || _widget == null || !(layout.width > 0) || !(layout.height > 0) ||
             !(_widget.layout.width > 0) || !(_widget.layout.height > 0))
             return;
 

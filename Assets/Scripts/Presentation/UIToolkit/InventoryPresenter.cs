@@ -49,11 +49,16 @@ public class InventoryPresenter(Inventory inventory, PanelRenderer panel)
     {
         if (_element == null) return;
 
-        _element.CancelDrag();
-        _element.SlotCount = inventory.Capacity;
+        RefreshSlots(_element, inventory);
+    }
+
+    internal static void RefreshSlots(InventoryElement element, Inventory inventory)
+    {
+        element.CancelDrag();
+        element.SlotCount = inventory.Capacity;
         for (int i = 0; i < inventory.Capacity; i++)
         {
-            VisualElement slot = _element.GetSlot(i);
+            VisualElement slot = element.GetSlot(i);
             Item item = inventory.Slots[i];
             slot.userData = item;
             if (item != null)

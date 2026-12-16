@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="RosterButtons.uss"/>
+    <ui:VisualElement name="RosterMembers" picking-mode="Ignore" class="roster-members"/>
+</ui:UXML>
