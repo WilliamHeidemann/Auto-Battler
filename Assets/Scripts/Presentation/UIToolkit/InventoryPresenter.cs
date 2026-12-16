@@ -1,4 +1,3 @@
-using System.Linq;
 using Domain.Models;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -19,32 +18,45 @@ public class InventoryPresenter(Inventory inventory, PanelRenderer panel)
     {
         panel.UnregisterUIReloadCallback(OnUIReloaded);
         inventory.Changed -= Refresh;
-        _element = null;
+        UnbindElement();
     }
 
     private void OnUIReloaded(PanelRenderer renderer, VisualElement root, int version)
     {
+        UnbindElement();
         _element = root.Q<InventoryElement>("InventoryRoot");
         if (_element == null)
         {
             Debug.LogError("InventoryRoot was not found in the inventory panel.");
             return;
         }
+        _element.SlotDropped += OnSlotDropped;
         Refresh();
     }
+
+    private void UnbindElement()
+    {
+        if (_element == null) return;
+        _element.CancelDrag();
+        _element.SlotDropped -= OnSlotDropped;
+        _element = null;
+    }
+
+    private void OnSlotDropped(int from, int to) => inventory.Move(from, to);
 
     private void Refresh()
     {
         if (_element == null) return;
 
-        Item[] items = inventory.Consumables.Cast<Item>().Concat(inventory.Equipment).ToArray();
+        _element.CancelDrag();
         _element.SlotCount = inventory.Capacity;
         for (int i = 0; i < inventory.Capacity; i++)
         {
             VisualElement slot = _element.GetSlot(i);
-            if (i < items.Length)
+            Item item = inventory.Slots[i];
+            slot.userData = item;
+            if (item != null)
             {
-                Item item = items[i];
                 slot.style.backgroundImage = new StyleBackground(item.Sprite);
                 slot.tooltip = item.Name;
             }

@@ -20,6 +20,13 @@ public partial class InventoryElement : VisualElement
     private VisualElement _panel;
     private VisualElement _grid;
     private Label _goldAmount;
+    private VisualElement _draggedSlot;
+    private VisualElement _dragPreview;
+    private int _dragPointerId;
+    private int _dragSourceIndex;
+    private Vector2 _dragOffset;
+
+    public event Action<int, int> SlotDropped;
 
     [UxmlAttribute]
     public int SlotCount
@@ -70,6 +77,8 @@ public partial class InventoryElement : VisualElement
         set
         {
             _isOpen = value;
+            if (!value)
+                CancelDrag();
             if (_panel != null)
                 _panel.style.visibility = value ? Visibility.Visible : Visibility.Hidden;
         }
@@ -79,6 +88,7 @@ public partial class InventoryElement : VisualElement
     {
         pickingMode = PickingMode.Ignore;
         RegisterCallback<AttachToPanelEvent>(OnAttachToPanel);
+        RegisterCallback<DetachFromPanelEvent>(evt => CancelDrag());
         RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
     }
 
@@ -115,6 +125,11 @@ public partial class InventoryElement : VisualElement
         _goldAmount = goldAmount;
         bagButton.clicked += Toggle;
         _widget.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
+        _grid.RegisterCallback<PointerDownEvent>(OnPointerDown);
+        _grid.RegisterCallback<PointerMoveEvent>(OnPointerMove);
+        _grid.RegisterCallback<PointerUpEvent>(OnPointerUp);
+        _grid.RegisterCallback<PointerCancelEvent>(OnPointerCancel);
+        _grid.RegisterCallback<PointerCaptureOutEvent>(OnPointerCaptureOut);
 
         UpdateSlots();
         UpdateGridWidth();
@@ -136,6 +151,7 @@ public partial class InventoryElement : VisualElement
 
     private void UpdateSlots()
     {
+        CancelDrag();
         while (_grid.childCount > _slotCount)
             _grid.RemoveAt(_grid.childCount - 1);
 
@@ -155,5 +171,87 @@ public partial class InventoryElement : VisualElement
     private void Toggle()
     {
         IsOpen = !IsOpen;
+    }
+
+    private int SlotAt(Vector2 position)
+    {
+        for (int i = 0; i < _grid.childCount; i++)
+        {
+            if (_grid[i].worldBound.Contains(position))
+                return i;
+        }
+        return -1;
+    }
+
+    private void OnPointerDown(PointerDownEvent evt)
+    {
+        if (evt.button != 0 || _draggedSlot != null) return;
+        int index = SlotAt(evt.position);
+        if (index < 0 || _grid[index].userData == null) return;
+
+        _draggedSlot = _grid[index];
+        _dragPointerId = evt.pointerId;
+        _dragSourceIndex = index;
+        Vector2 topLeft = this.WorldToLocal(_draggedSlot.worldBound.position);
+        Vector2 bottomRight = this.WorldToLocal(_draggedSlot.worldBound.max);
+        _dragOffset = this.WorldToLocal(evt.position) - topLeft;
+        _dragPreview = new VisualElement { pickingMode = PickingMode.Ignore };
+        _dragPreview.AddToClassList("inventory-drag-preview");
+        _dragPreview.style.width = bottomRight.x - topLeft.x;
+        _dragPreview.style.height = bottomRight.y - topLeft.y;
+        _dragPreview.style.backgroundImage = _draggedSlot.style.backgroundImage;
+        Add(_dragPreview);
+        _draggedSlot.style.opacity = 0.5f;
+        PositionPreview(evt.position);
+        _grid.CapturePointer(evt.pointerId);
+        evt.StopPropagation();
+    }
+
+    private void OnPointerMove(PointerMoveEvent evt)
+    {
+        if (_draggedSlot == null || evt.pointerId != _dragPointerId) return;
+        PositionPreview(evt.position);
+        evt.StopPropagation();
+    }
+
+    private void OnPointerUp(PointerUpEvent evt)
+    {
+        if (_draggedSlot == null || evt.pointerId != _dragPointerId || evt.button != 0) return;
+        int from = _dragSourceIndex;
+        int to = SlotAt(evt.position);
+        CancelDrag();
+        if (to >= 0 && to != from)
+            SlotDropped?.Invoke(from, to);
+        evt.StopPropagation();
+    }
+
+    private void OnPointerCancel(PointerCancelEvent evt)
+    {
+        if (_draggedSlot != null && evt.pointerId == _dragPointerId)
+            CancelDrag();
+    }
+
+    private void OnPointerCaptureOut(PointerCaptureOutEvent evt)
+    {
+        if (_draggedSlot != null && evt.pointerId == _dragPointerId)
+            CancelDrag();
+    }
+
+    private void PositionPreview(Vector2 position)
+    {
+        Vector2 localPosition = this.WorldToLocal(position) - _dragOffset;
+        _dragPreview.style.left = localPosition.x;
+        _dragPreview.style.top = localPosition.y;
+    }
+
+    public void CancelDrag()
+    {
+        if (_draggedSlot == null) return;
+        _draggedSlot.style.opacity = StyleKeyword.Null;
+        _draggedSlot = null;
+        _dragPreview.RemoveFromHierarchy();
+        _dragPreview = null;
+        if (_grid.HasPointerCapture(_dragPointerId))
+            _grid.ReleasePointer(_dragPointerId);
     }
 }

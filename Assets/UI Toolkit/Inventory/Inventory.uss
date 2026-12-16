@@ -56,6 +56,11 @@
     border-color: rgb(192, 151, 91);
 }
 
+.inventory-drag-preview {
+    position: absolute;
+    opacity: 0.85;
+}
+
 .inventory-gold {
     align-self: flex-start;
     flex-direction: row;
