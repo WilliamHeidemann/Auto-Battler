@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" authoring-id="2123958746">
+    <ui:Template name="Inventory" src="project://database/Assets/UI%20Toolkit/Inventory/Inventory.uxml?fileID=9197481963319205126&amp;guid=42d56430bb7845ec9223bba3cbdf388f&amp;type=3#Inventory"/>
+    <ui:Instance template="Inventory" style="flex-grow: 1;"/>
+</ui:UXML>

@@ -1,0 +1,170 @@
+.inventory-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.inventory-widget {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding-right: 45px;
+    padding-bottom: 16px;
+    align-items: flex-end;
+    transform-origin: 100% 100%;
+}
+
+.inventory-panel {
+    padding: 5px;
+    background-color: rgb(39, 29, 23);
+    border-width: 3px;
+    border-color: rgb(135, 101, 61);
+    border-radius: 4px;
+}
+
+.inventory-panel__inner {
+    padding: 9px;
+    background-color: rgb(48, 36, 28);
+    border-width: 2px;
+    border-color: rgb(92, 67, 43);
+}
+
+.inventory-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0;
+    background-color: rgb(26, 21, 18);
+}
+
+.inventory-slot {
+    width: 64px;
+    height: 64px;
+    margin: 4px;
+    flex-shrink: 0;
+    background-color: rgb(34, 28, 23);
+    border-width: 3px;
+    border-top-color: rgb(151, 111, 66);
+    border-left-color: rgb(129, 94, 57);
+    border-right-color: rgb(81, 57, 37);
+    border-bottom-color: rgb(74, 52, 35);
+}
+
+.inventory-slot:hover {
+    background-color: rgb(52, 42, 32);
+    border-color: rgb(192, 151, 91);
+}
+
+.inventory-gold {
+    align-self: flex-start;
+    flex-direction: row;
+    align-items: center;
+    min-width: 142px;
+    height: 38px;
+    margin-top: 12px;
+    padding-left: 9px;
+    padding-right: 12px;
+    background-color: rgb(31, 24, 20);
+    border-width: 2px;
+    border-top-color: rgb(155, 115, 69);
+    border-left-color: rgb(134, 97, 57);
+    border-right-color: rgb(89, 62, 39);
+    border-bottom-color: rgb(89, 62, 39);
+}
+
+.inventory-gold__coin {
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(190, 133, 43);
+    border-width: 2px;
+    border-color: rgb(241, 197, 100);
+    border-radius: 12px;
+}
+
+.inventory-gold__coin-mark {
+    color: rgb(255, 220, 133);
+    font-size: 13px;
+    -unity-text-align: middle-center;
+}
+
+.inventory-gold__amount {
+    margin-left: 8px;
+    color: rgb(241, 211, 157);
+    font-size: 19px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.inventory-gold__label {
+    margin-left: 7px;
+    color: rgb(204, 169, 112);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.inventory-bag-button {
+    width: 64px;
+    height: 64px;
+    margin: 0;
+    margin-top: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(57, 42, 31);
+    border-width: 3px;
+    border-color: rgb(166, 125, 75);
+    border-radius: 32px;
+    bottom: 32px;
+    right: -29px;
+}
+
+.inventory-bag-button:hover {
+    background-color: rgb(79, 58, 39);
+    border-color: rgb(220, 178, 113);
+}
+
+.inventory-bag-button:active {
+    background-color: rgb(37, 28, 22);
+}
+
+.inventory-bag-icon {
+    width: 36px;
+    height: 40px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.inventory-bag-icon__neck {
+    width: 20px;
+    height: 9px;
+    margin-bottom: -2px;
+    background-color: rgb(151, 105, 61);
+    border-width: 2px;
+    border-color: rgb(223, 180, 111);
+    border-radius: 3px;
+}
+
+.inventory-bag-icon__body {
+    width: 32px;
+    height: 29px;
+    align-items: center;
+    background-color: rgb(151, 105, 61);
+    border-width: 2px;
+    border-color: rgb(223, 180, 111);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 11px;
+    border-bottom-right-radius: 11px;
+}
+
+.inventory-bag-icon__clasp {
+    width: 10px;
+    height: 7px;
+    background-color: rgb(220, 174, 94);
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
