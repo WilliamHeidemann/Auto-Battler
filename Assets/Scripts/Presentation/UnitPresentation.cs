@@ -1,4 +1,4 @@
-﻿using Domain.Abilities;
+﻿using Domain.Combat.Abilities;
 using Domain.Models;
 using Domain.Models.Enums;
 using Presentation.UIToolkit;

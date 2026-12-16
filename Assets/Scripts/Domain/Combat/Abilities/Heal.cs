@@ -1,7 +1,7 @@
-﻿using Domain.Helpers;
+﻿using Domain.Combat.Helpers;
 using Domain.Models;
 
-namespace Domain.Abilities;
+namespace Domain.Combat.Abilities;
 
 public class Heal(Cast cast, int baseHealAmount) : ICastAbility
 {

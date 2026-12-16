@@ -1,4 +1,5 @@
 ﻿using Domain.Models;
+using Domain.Models.Enums;
 using UnityEngine;
 
 namespace Presentation.Recipes;

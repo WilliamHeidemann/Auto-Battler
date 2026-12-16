@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" authoring-id="-2049450536">
     <Style src="project://database/Assets/UI%20Toolkit/Inventory/Inventory.uss?fileID=7433441132597879392&amp;guid=742f05b1d80b4f1498ab171e4f82d82b&amp;type=3#Inventory"/>
-    <Presentation.UIToolkit.Inventory name="InventoryRoot" slot-count="15" slots-per-row="5" gold="0" is-open="true" picking-mode="Ignore" class="inventory-root">
+    <Presentation.UIToolkit.InventoryElement name="InventoryRoot" slot-count="15" slots-per-row="5" gold="0" is-open="true" picking-mode="Ignore" class="inventory-root">
         <ui:VisualElement name="InventoryWidget" picking-mode="Ignore" class="inventory-widget">
             <ui:VisualElement name="InventoryPanel" class="inventory-panel">
                 <ui:VisualElement class="inventory-panel__inner">
@@ -22,5 +22,5 @@
                 </ui:VisualElement>
             </ui:Button>
         </ui:VisualElement>
-    </Presentation.UIToolkit.Inventory>
+    </Presentation.UIToolkit.InventoryElement>
 </ui:UXML>

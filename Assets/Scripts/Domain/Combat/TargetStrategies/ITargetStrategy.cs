@@ -1,7 +1,7 @@
 ﻿using Domain.Models;
 using JetBrains.Annotations;
 
-namespace Domain.TargetStrategies;
+namespace Domain.Combat.TargetStrategies;
 
 public interface ITargetStrategy
 {

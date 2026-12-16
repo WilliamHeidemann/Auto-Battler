@@ -1,4 +1,4 @@
-﻿using Presentation;
+﻿using Domain.Models.Enums;
 
 namespace Domain.Models;
 

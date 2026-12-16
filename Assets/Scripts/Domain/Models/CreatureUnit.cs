@@ -1,6 +1,6 @@
-using Domain.Abilities;
+using Domain.Combat.Abilities;
+using Domain.Combat.TargetStrategies;
 using Domain.Models.Enums;
-using Domain.TargetStrategies;
 using UnityEngine;
 
 namespace Domain.Models;

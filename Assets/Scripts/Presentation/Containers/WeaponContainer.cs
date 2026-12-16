@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Domain.Models.Enums;
 using Presentation.Recipes;
 using UnityEngine;
 

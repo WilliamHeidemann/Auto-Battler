@@ -4,7 +4,7 @@ using System.Linq;
 using Domain.Models;
 using Domain.Models.Enums;
 
-namespace Domain;
+namespace Domain.Combat;
 
 public enum WaveOutcome
 {

@@ -1,9 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Domain.Abilities;
-using Domain.Helpers;
+using Domain.Combat;
+using Domain.Combat.Abilities;
+using Domain.Combat.Helpers;
+using Domain.Combat.TargetStrategies;
 using Domain.Models.Enums;
-using Domain.TargetStrategies;
 using JetBrains.Annotations;
 using UnityEngine;
 

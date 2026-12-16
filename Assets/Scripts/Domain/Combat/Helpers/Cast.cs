@@ -1,4 +1,4 @@
-﻿namespace Domain.Helpers;
+﻿namespace Domain.Combat.Helpers;
 
 public class Cast(float castTime) : Cooldown(castTime)
 {

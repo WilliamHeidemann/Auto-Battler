@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 namespace Presentation.UIToolkit;
 
 [UxmlElement]
-public partial class Inventory : VisualElement
+public partial class InventoryElement : VisualElement
 {
     // Keep in sync with the slot width and horizontal margins in Inventory.uss.
     private const int SlotStride = 72;
@@ -75,7 +75,7 @@ public partial class Inventory : VisualElement
         }
     }
 
-    public Inventory()
+    public InventoryElement()
     {
         pickingMode = PickingMode.Ignore;
         RegisterCallback<AttachToPanelEvent>(OnAttachToPanel);

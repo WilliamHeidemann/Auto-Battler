@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Domain.Helpers;
+namespace Domain.Combat.Helpers;
 
 public class Health(int maxHealth)
 {

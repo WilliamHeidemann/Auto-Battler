@@ -1,8 +1,7 @@
-﻿using System.Linq;
-using Domain.Core;
+﻿using Domain.Core;
 using Domain.Models;
 
-namespace Domain;
+namespace Domain.Combat;
 
 public class Simulation(Context context)
 {

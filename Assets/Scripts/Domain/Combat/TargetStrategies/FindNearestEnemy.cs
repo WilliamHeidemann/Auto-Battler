@@ -2,7 +2,7 @@
 using System.Linq;
 using Domain.Models;
 
-namespace Domain.TargetStrategies;
+namespace Domain.Combat.TargetStrategies;
 
 public class FindNearestEnemy : ITargetStrategy
 {

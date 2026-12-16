@@ -1,5 +1,5 @@
-﻿using Domain.Abilities;
-using Domain.Helpers;
+﻿using Domain.Combat.Abilities;
+using Domain.Combat.Helpers;
 using UnityEngine;
 
 namespace Presentation.Recipes.AbilityRecipes;
