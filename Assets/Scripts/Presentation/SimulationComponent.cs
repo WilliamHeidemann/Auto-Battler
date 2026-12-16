@@ -31,6 +31,7 @@ public class SimulationComponent : MonoBehaviour
     [SerializeField] private Encounter[] _encounters;
 
     [SerializeField] private PanelRenderer _inventoryPanel;
+    [SerializeField] private VisualTreeAsset _characterSheetTemplate;
     [SerializeField] private ConsumableRecipe[] _startingConsumables;
     [SerializeField] private EquipmentRecipe[] _startingEquipment;
 
@@ -56,7 +57,7 @@ public class SimulationComponent : MonoBehaviour
             .Select(member => new CharacterSheetEntry(member.Member, member.Portrait, member.AbilityIcon))
             .ToList();
         _inventoryPresenter = new InventoryPresenter(_inventory, _inventoryPanel);
-        _characterSheetPresenter = new CharacterSheetPresenter(characterSheetEntries, _inventoryPanel);
+        _characterSheetPresenter = new CharacterSheetPresenter(characterSheetEntries, _inventoryPanel, _characterSheetTemplate);
         AddStartingItems();
     }
 
