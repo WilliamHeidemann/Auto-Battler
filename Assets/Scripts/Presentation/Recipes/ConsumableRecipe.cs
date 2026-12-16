@@ -1,4 +1,5 @@
 using Domain.Models;
+using Domain.Models.InventoryModels;
 
 namespace Presentation.Recipes;
 

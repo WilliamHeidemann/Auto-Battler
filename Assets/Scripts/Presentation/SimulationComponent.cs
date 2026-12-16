@@ -8,6 +8,7 @@ using Domain.Combat.TargetStrategies;
 using Domain.Core;
 using Domain.Models;
 using Domain.Models.Enums;
+using Domain.Models.InventoryModels;
 using Presentation.Containers;
 using Presentation.Recipes;
 using Presentation.Recipes.AbilityRecipes;

@@ -1,4 +1,5 @@
 ﻿using Domain.Models.Enums;
+using Domain.Models.InventoryModels;
 
 namespace Domain.Models;
 
