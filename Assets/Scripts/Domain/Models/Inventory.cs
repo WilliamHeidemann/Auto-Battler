@@ -21,8 +21,6 @@ public class Inventory
 
     public Inventory(int capacity)
     {
-        if (capacity < 0) throw new ArgumentOutOfRangeException(nameof(capacity));
-
         Capacity = capacity;
         _slots = new List<Item>(new Item[capacity]);
         Equipment = _equipment.AsReadOnly();
@@ -37,8 +35,6 @@ public class Inventory
 
     public bool Move(int from, int to)
     {
-        if (from < 0 || from >= Capacity) throw new ArgumentOutOfRangeException(nameof(from));
-        if (to < 0 || to >= Capacity) throw new ArgumentOutOfRangeException(nameof(to));
         if (from == to || _slots[from] == null) return false;
 
         (_slots[from], _slots[to]) = (_slots[to], _slots[from]);
