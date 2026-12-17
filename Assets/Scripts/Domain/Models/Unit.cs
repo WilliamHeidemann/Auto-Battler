@@ -17,6 +17,7 @@ public class Unit(
     ITargetStrategy targetStrategy)
 {
     public Health Health { get; } = new(100);
+    public Stats Stats { get; init; }
     public Alignment Alignment { get; } = alignment;
     public Vector2 Position { get; private set; } = position;
     public float MoveSpeed { get; } = 3f + Random.Range(-1f, 1f);

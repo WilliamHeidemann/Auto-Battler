@@ -15,7 +15,7 @@ using Random = UnityEngine.Random;
 
 namespace Presentation;
 
-public sealed record PartyMemberSetup(Member Member, Sprite Portrait, Sprite AbilityIcon, Sprite WeaponIcon);
+public sealed record PartyMemberSetup(Character Character, Sprite Portrait, Sprite AbilityIcon, Sprite WeaponIcon);
 
 public class PartyFactory(
     CharacterSprites characterSprites,
@@ -65,8 +65,8 @@ public class PartyFactory(
                 Class.Spellcaster => fireboltRecipe.Sprite,
                 _ => weaponRecipe.Icon
             };
-            var member = new Member(unit, new Inventory(4)) { Name = characterClass.ToString() };
-            roster.Units.Add(member);
+            var member = new Character(unit, new Inventory(4)) { Name = characterClass.ToString() };
+            roster.Characters.Add(member);
             members.Add(new PartyMemberSetup(member, portrait, abilityIcon, weaponRecipe.Icon));
         }
 

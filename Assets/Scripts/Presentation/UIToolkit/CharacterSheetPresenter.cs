@@ -10,15 +10,15 @@ namespace Presentation.UIToolkit;
 
 public class CharacterSheetEntry
 {
-    public Member Member { get; }
+    public Character Character { get; }
     public Sprite Portrait { get; }
     public Sprite AbilityIcon { get; }
 
-    public CharacterSheetEntry(Member member, Sprite portrait, Sprite abilityIcon)
+    public CharacterSheetEntry(Character character, Sprite portrait, Sprite abilityIcon)
     {
-        Member = member ?? throw new ArgumentNullException(nameof(member));
-        if (member.Unit == null || member.Inventory == null || member.Inventory.Capacity != 4)
-            throw new ArgumentException("A character sheet requires a unit and a four-slot inventory.", nameof(member));
+        Character = character ?? throw new ArgumentNullException(nameof(character));
+        if (character.Unit == null || character.Inventory == null || character.Inventory.Capacity != 4)
+            throw new ArgumentException("A character sheet requires a unit and a four-slot inventory.", nameof(character));
         Portrait = portrait;
         AbilityIcon = abilityIcon;
     }
@@ -61,7 +61,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
             var button = new Button(() => ToggleMember(index))
             {
                 name = $"RosterMember{index}",
-                tooltip = $"Open {(string.IsNullOrEmpty(entry.Member.Name) ? "Unnamed" : entry.Member.Name)}"
+                tooltip = $"Open {(string.IsNullOrEmpty(entry.Character.Name) ? "Unnamed" : entry.Character.Name)}"
             };
             button.AddToClassList("roster-member");
             if (entry.Portrait != null)
@@ -169,26 +169,26 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
 
             sheet.style.display = DisplayStyle.Flex;
             _close.clicked += Close;
-            _dragCoordinator.Bind(_inventory, entries[Selected].Member.Inventory, false);
-            entries[Selected].Member.Inventory.Changed += RefreshInventory;
+            _dragCoordinator.Bind(_inventory, entries[Selected].Character.Inventory, false);
+            entries[Selected].Character.Inventory.Changed += RefreshInventory;
             Refresh();
         }
 
         public void Dispose()
         {
-            _entries[Selected].Member.Inventory.Changed -= RefreshInventory;
+            _entries[Selected].Character.Inventory.Changed -= RefreshInventory;
             _dragCoordinator.Unbind(_inventory);
             _close.clicked -= Close;
             Element.RemoveFromHierarchy();
         }
 
         private void Close() => _closeSheet(this);
-        private void RefreshInventory() => InventoryPresenter.RefreshSlots(_inventory, _entries[Selected].Member.Inventory);
+        private void RefreshInventory() => InventoryPresenter.RefreshSlots(_inventory, _entries[Selected].Character.Inventory);
 
         private void Refresh()
         {
             CharacterSheetEntry entry = _entries[Selected];
-            _name.text = string.IsNullOrEmpty(entry.Member.Name) ? "Unnamed" : entry.Member.Name;
+            _name.text = string.IsNullOrEmpty(entry.Character.Name) ? "Unnamed" : entry.Character.Name;
             _portrait.style.backgroundImage = entry.Portrait != null
                 ? new StyleBackground(entry.Portrait) : StyleKeyword.Null;
 
@@ -200,7 +200,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
                 row.AddToClassList("character-sheet__stat");
                 var label = new Label(ReadableName(property.Name));
                 label.AddToClassList("character-sheet__stat-name");
-                var value = new Label(entry.Member.Stats == null ? "—" : property.GetValue(entry.Member.Stats).ToString());
+                var value = new Label(entry.Character.Unit.Stats == null ? "—" : property.GetValue(entry.Character.Unit.Stats).ToString());
                 value.AddToClassList("character-sheet__stat-value");
                 row.Add(label);
                 row.Add(value);
@@ -216,10 +216,10 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
                 slot.AddToClassList("character-sheet__ability");
                 var label = new Label();
                 label.AddToClassList("character-sheet__ability-label");
-                if (i == 0 && entry.Member.Unit.Ability != null)
+                if (i == 0 && entry.Character.Unit.Ability != null)
                 {
                     if (entry.AbilityIcon != null) slot.style.backgroundImage = new StyleBackground(entry.AbilityIcon);
-                    label.text = ReadableName(entry.Member.Unit.Ability.GetType().Name);
+                    label.text = ReadableName(entry.Character.Unit.Ability.GetType().Name);
                     slot.tooltip = label.text;
                 }
                 container.Add(slot);

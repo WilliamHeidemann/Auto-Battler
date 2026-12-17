@@ -46,9 +46,9 @@ public class SimulationComponent : MonoBehaviour
             _fireboltRecipe).Create(_roster);
 
         foreach (PartyMemberSetup member in party)
-            _unitViews.Present(member.Member.Unit, member.Portrait, member.WeaponIcon);
+            _unitViews.Present(member.Character.Unit, member.Portrait, member.WeaponIcon);
 
-        List<Unit> goodUnits = party.Select(member => member.Member.Unit).ToList();
+        List<Unit> goodUnits = party.Select(member => member.Character.Unit).ToList();
         _simulation = new WaveSimulation(
             goodUnits,
             _encounters.Select(encounter => encounter.Creatures).ToArray(),
@@ -56,7 +56,7 @@ public class SimulationComponent : MonoBehaviour
             OnCreatureSpawned);
 
         List<CharacterSheetEntry> characterSheetEntries = party
-            .Select(member => new CharacterSheetEntry(member.Member, member.Portrait, member.AbilityIcon))
+            .Select(member => new CharacterSheetEntry(member.Character, member.Portrait, member.AbilityIcon))
             .ToList();
         var dragCoordinator = new InventoryDragCoordinator();
         _inventoryPresenter = new InventoryPresenter(_inventory, _inventoryPanel, dragCoordinator);
