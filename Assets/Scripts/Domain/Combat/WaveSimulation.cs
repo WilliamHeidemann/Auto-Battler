@@ -26,7 +26,8 @@ public class WaveSimulation
     public WaveOutcome Outcome { get; private set; }
     public int EncounterNumber { get; private set; }
     public IReadOnlyList<Unit> Units => _context.Units;
-    public bool CanStartNextEncounter => Outcome == WaveOutcome.InProgress && EncounterNumber < EncounterCount;
+    public bool CanStartNextEncounter =>
+        Outcome == WaveOutcome.InProgress && EncounterNumber < EncounterCount && _simulation.IsOver;
 
     public WaveSimulation(
         IEnumerable<Unit> goodUnits,

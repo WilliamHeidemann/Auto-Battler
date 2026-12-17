@@ -22,6 +22,11 @@ public class SimulationComponent : MonoBehaviour
     private CharacterSheetPresenter _characterSheetPresenter;
     private UnitViewRegistry _unitViews;
     private Button _nextWaveButton;
+    private PanelRenderer _lootTablePanel;
+    private Button _lootTableButton;
+    private VisualElement _lootTableSlots;
+    private bool _lootTableSpawnedForWave;
+    private bool _lootTableExpanded;
 
     [SerializeField] [Range(1f, 5f)] private float _simulationSpeed = 1f;
 
@@ -35,6 +40,7 @@ public class SimulationComponent : MonoBehaviour
     [SerializeField] private Encounter[] _encounters;
 
     [SerializeField] private PanelRenderer _inventoryPanel;
+    [SerializeField] private PanelRenderer _lootTablePanelPrefab;
     [SerializeField] private VisualTreeAsset _characterSheetTemplate;
     [SerializeField] private ConsumableRecipe[] _startingConsumables;
     [SerializeField] private EquipmentRecipe[] _startingEquipment;
@@ -83,6 +89,7 @@ public class SimulationComponent : MonoBehaviour
         if (_nextWaveButton != null)
             _nextWaveButton.clicked -= StartNextWave;
         _nextWaveButton = null;
+        ClearLootTable();
     }
 
     private void OnUIReloaded(PanelRenderer renderer, VisualElement root, int version)
@@ -102,8 +109,65 @@ public class SimulationComponent : MonoBehaviour
 
     private void StartNextWave()
     {
+        ClearLootTable();
+        _lootTableSpawnedForWave = false;
         _simulation.StartNextEncounter();
         _nextWaveButton.SetEnabled(_simulation.CanStartNextEncounter);
+    }
+
+    private void SpawnLootTable(Vector2 position)
+    {
+        _lootTableSpawnedForWave = true;
+        if (_lootTablePanelPrefab == null)
+        {
+            Debug.LogError("Loot table panel prefab is not assigned.");
+            return;
+        }
+
+        _lootTablePanel = Instantiate(
+            _lootTablePanelPrefab,
+            new Vector3(position.x, position.y, 0f),
+            Quaternion.identity);
+        _lootTablePanel.gameObject.SetActive(false);
+        _lootTablePanel.RegisterUIReloadCallback(OnLootTableUIReloaded);
+        _lootTablePanel.gameObject.SetActive(true);
+    }
+
+    private void OnLootTableUIReloaded(PanelRenderer renderer, VisualElement root, int version)
+    {
+        if (_lootTableButton != null)
+            _lootTableButton.clicked -= ToggleLootTable;
+
+        _lootTableButton = root.Q<Button>("LootTableButton");
+        _lootTableSlots = root.Q<VisualElement>("LootTablePanel");
+        if (_lootTableButton == null || _lootTableSlots == null)
+        {
+            Debug.LogError("Loot table button or slots panel were not found.");
+            return;
+        }
+
+        _lootTableExpanded = false;
+        _lootTableSlots.style.display = DisplayStyle.None;
+        _lootTableButton.clicked += ToggleLootTable;
+    }
+
+    private void ToggleLootTable()
+    {
+        _lootTableExpanded = !_lootTableExpanded;
+        _lootTableSlots.style.display = _lootTableExpanded ? DisplayStyle.Flex : DisplayStyle.None;
+    }
+
+    private void ClearLootTable()
+    {
+        if (_lootTableButton != null)
+            _lootTableButton.clicked -= ToggleLootTable;
+        _lootTableButton = null;
+        _lootTableSlots = null;
+
+        if (_lootTablePanel == null) return;
+        _lootTablePanel.UnregisterUIReloadCallback(OnLootTableUIReloaded);
+        Destroy(_lootTablePanel.gameObject);
+        _lootTablePanel = null;
     }
 
     private void AddStartingItems()
@@ -135,7 +199,13 @@ public class SimulationComponent : MonoBehaviour
         if (_simulation.Outcome != WaveOutcome.InProgress) return;
 
         _simulation.Update(Time.deltaTime * _simulationSpeed);
-        _unitViews.RemoveDeadUnits();
+        Unit lastDeadEnemy = _unitViews.RemoveDeadUnits();
+        if (!_lootTableSpawnedForWave && lastDeadEnemy != null &&
+            !_simulation.Units.Any(unit => unit.Alignment == Alignment.Evil))
+        {
+            SpawnLootTable(lastDeadEnemy.Position);
+            _nextWaveButton?.SetEnabled(_simulation.CanStartNextEncounter);
+        }
 
         if (_simulation.Outcome != WaveOutcome.InProgress)
         {

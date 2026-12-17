@@ -4,14 +4,14 @@
     <Style src="project://database/Assets/UI%20Toolkit/Inventory/LootTable.uss?fileID=7433441132597879392&amp;guid=20f00880024944e8a808f4451b852ee3&amp;type=3#LootTable"/>
     <ui:VisualElement name="LootTableRoot" class="loot-table-root">
         <ui:VisualElement name="LootTableWidget" class="loot-table-widget">
-            <ui:VisualElement name="LootTablePanel" class="inventory-panel">
+            <ui:VisualElement name="LootTablePanel" class="inventory-panel" style="display: none;">
                 <ui:VisualElement class="inventory-panel__inner">
                     <ui:Instance name="LootTableSlots" template="InventorySlots">
                         <AttributeOverrides element-name="InventorySlots" slot-count="4" slots-per-row="4"/>
                     </ui:Instance>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Button name="LootTableButton" tooltip="Loot table" class="inventory-bag-button">
+            <ui:Button name="LootTableButton" tooltip="Loot table" class="inventory-bag-button loot-table-button">
                 <ui:VisualElement class="loot-table-icon">
                     <ui:VisualElement class="loot-table-icon__lid"/>
                     <ui:VisualElement class="loot-table-icon__body">

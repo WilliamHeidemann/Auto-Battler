@@ -610,6 +610,7 @@ MonoBehaviour:
   - _creatures: 000000000000000002000000i
   - _creatures: 0000000000000000000000000000000000000000i
   _inventoryPanel: {fileID: 199339860}
+  _lootTablePanelPrefab: {fileID: 5100000000000000003, guid: 9c4a21e48a8a4c7099bfb26056cc14a1, type: 3}
   _characterSheetTemplate: {fileID: 9197481963319205126, guid: 26ebeb2c09f14843823b03ef4115cc51, type: 3}
   _startingConsumables:
   - {fileID: 11400000, guid: 253aa078c247e8c45973b023624dcee8, type: 2}

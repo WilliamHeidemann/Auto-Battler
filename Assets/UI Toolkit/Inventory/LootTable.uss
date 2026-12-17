@@ -8,12 +8,17 @@
 
 .loot-table-widget {
     position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.loot-table-button {
     right: 0;
     bottom: 0;
-    padding-right: 45px;
-    padding-bottom: 16px;
-    align-items: flex-end;
-    transform-origin: 100% 100%;
 }
 
 .loot-table-icon {
