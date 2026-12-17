@@ -22,13 +22,7 @@ public class Heal(Cast cast, int baseHealAmount) : ICastAbility
         return Cast.IsReady;
     }
 
-    public void Update(float deltaTime)
-    {
-        if (Cast.IsCasting)
-        {
-            Cast.Update(deltaTime);
-        }
-    }
+    public void Update(float deltaTime) => Cast.Update(deltaTime);
 
     public void Reset() => Cast.Reset();
 

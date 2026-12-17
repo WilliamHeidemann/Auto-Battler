@@ -27,6 +27,7 @@ public class SimulationComponent : MonoBehaviour
     [SerializeField] private WeaponContainer _weaponContainer;
     [SerializeField] private WeaponRecipe _creatureWeapon;
     [SerializeField] private HealRecipe _healRecipe;
+    [SerializeField] private BoltRecipe _fireboltRecipe;
     [SerializeField] private UnitPresentation _unitPresentation;
     [SerializeField] private Encounter[] _encounters;
 
@@ -41,7 +42,8 @@ public class SimulationComponent : MonoBehaviour
         List<PartyMemberSetup> party = new PartyFactory(
             _characterSprites,
             _weaponContainer,
-            _healRecipe).Create(_roster);
+            _healRecipe,
+            _fireboltRecipe).Create(_roster);
 
         foreach (PartyMemberSetup member in party)
             _unitViews.Present(member.Member.Unit, member.Portrait, member.WeaponIcon);

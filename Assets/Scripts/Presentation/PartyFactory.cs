@@ -20,13 +20,14 @@ public sealed record PartyMemberSetup(Member Member, Sprite Portrait, Sprite Abi
 public class PartyFactory(
     CharacterSprites characterSprites,
     WeaponContainer weaponContainer,
-    HealRecipe healRecipe)
+    HealRecipe healRecipe,
+    BoltRecipe fireboltRecipe)
 {
     private static readonly Class[] StartingClasses =
     [
         Class.Healer,
         Class.Warrior,
-        Class.Warrior,
+        Class.Spellcaster,
         Class.Hunter,
         Class.Rogue
     ];
@@ -47,6 +48,7 @@ public class PartyFactory(
             IAbility ability = characterClass switch
             {
                 Class.Healer => healRecipe.Create(),
+                Class.Spellcaster => fireboltRecipe.Create(),
                 _ => new WeaponHit(weapon)
             };
 
@@ -57,7 +59,12 @@ public class PartyFactory(
                 targetStrategy);
 
             Sprite portrait = characterSprites.Get(characterClass);
-            Sprite abilityIcon = characterClass == Class.Healer ? healRecipe.Sprite : weaponRecipe.Icon;
+            Sprite abilityIcon = characterClass switch
+            {
+                Class.Healer => healRecipe.Sprite,
+                Class.Spellcaster => fireboltRecipe.Sprite,
+                _ => weaponRecipe.Icon
+            };
             var member = new Member(unit, new Inventory(4)) { Name = characterClass.ToString() };
             roster.Units.Add(member);
             members.Add(new PartyMemberSetup(member, portrait, abilityIcon, weaponRecipe.Icon));

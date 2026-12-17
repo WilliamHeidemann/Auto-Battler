@@ -10,5 +10,5 @@ public class HealRecipe : ScriptableObject
     public Sprite Sprite;
     public int HealAmount;
     public float CastTime;
-    public Heal Create() => new Heal(new Cast(CastTime), HealAmount);
+    public Heal Create() => new(new Cast(CastTime), HealAmount);
 }

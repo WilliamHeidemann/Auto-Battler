@@ -595,6 +595,7 @@ MonoBehaviour:
   _weaponContainer: {fileID: 11400000, guid: 4f3bc0a223ffd8b4298f3383cbcea8fe, type: 2}
   _creatureWeapon: {fileID: 11400000, guid: e7d2ba7ee5316ec43a575a6e66d756d8, type: 2}
   _healRecipe: {fileID: 11400000, guid: a8d48ce531cb2874c8c1d2e2cf27080b, type: 2}
+  _fireboltRecipe: {fileID: 11400000, guid: 65514e59708d59044b37e8eda13c48a1, type: 2}
   _unitPresentation: {fileID: 6214998373288014912, guid: 8931bfd45c403ad48a991ae7cdc15b38, type: 3}
   _encounters:
   - _creatures: 0100000001000000i

@@ -5,5 +5,6 @@ public enum Class
     Warrior,
     Rogue,
     Hunter,
-    Healer
+    Healer,
+    Spellcaster
 }
