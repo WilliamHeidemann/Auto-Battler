@@ -39,6 +39,62 @@ public class Inventory
         return true;
     }
 
+    public bool TransferTo(int from, Inventory destination, int to, Item expectedItem)
+    {
+        if (destination == null) throw new ArgumentNullException(nameof(destination));
+        if (from < 0 || from >= Capacity || to < 0 || to >= destination.Capacity ||
+            expectedItem == null || !ReferenceEquals(_slots[from], expectedItem))
+            return false;
+
+        if (ReferenceEquals(this, destination))
+            return Move(from, to);
+
+        Item displacedItem = destination._slots[to];
+        RemoveFromCollection(expectedItem);
+        destination.AddToCollection(expectedItem);
+        if (displacedItem != null)
+        {
+            destination.RemoveFromCollection(displacedItem);
+            AddToCollection(displacedItem);
+        }
+
+        _slots[from] = displacedItem;
+        destination._slots[to] = expectedItem;
+        Changed?.Invoke();
+        destination.Changed?.Invoke();
+        return true;
+    }
+
+    private void AddToCollection(Item item)
+    {
+        switch (item)
+        {
+            case Equipment equipment:
+                _equipment.Add(equipment);
+                break;
+            case Consumable consumable:
+                _consumables.Add(consumable);
+                break;
+            default:
+                throw new InvalidOperationException("Unsupported inventory item type.");
+        }
+    }
+
+    private void RemoveFromCollection(Item item)
+    {
+        switch (item)
+        {
+            case Equipment equipment:
+                _equipment.Remove(equipment);
+                break;
+            case Consumable consumable:
+                _consumables.Remove(consumable);
+                break;
+            default:
+                throw new InvalidOperationException("Unsupported inventory item type.");
+        }
+    }
+
     private bool Add<T>(List<T> items, T item) where T : Item
     {
         if (item == null) throw new ArgumentNullException(nameof(item));

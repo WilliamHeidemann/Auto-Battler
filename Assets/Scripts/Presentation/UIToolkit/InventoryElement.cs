@@ -15,11 +15,13 @@ public partial class InventoryElement : VisualElement
     private VisualElement _grid;
     private VisualElement _draggedSlot;
     private VisualElement _dragPreview;
+    private VisualElement _dragLayer;
+    private object _draggedItem;
     private int _dragPointerId;
     private int _dragSourceIndex;
     private Vector2 _dragOffset;
 
-    public event Action<int, int> SlotDropped;
+    public event Action<InventoryElement, int, InventoryElement, int, object> SlotDropped;
 
     [UxmlAttribute]
     public int SlotCount
@@ -128,17 +130,20 @@ public partial class InventoryElement : VisualElement
         if (index < 0 || _grid[index].userData == null) return;
 
         _draggedSlot = _grid[index];
+        _draggedItem = _draggedSlot.userData;
         _dragPointerId = evt.pointerId;
         _dragSourceIndex = index;
-        Vector2 topLeft = this.WorldToLocal(_draggedSlot.worldBound.position);
-        Vector2 bottomRight = this.WorldToLocal(_draggedSlot.worldBound.max);
-        _dragOffset = this.WorldToLocal(evt.position) - topLeft;
+        _dragLayer = panel.visualTree;
+        Vector2 topLeft = _dragLayer.WorldToLocal(_draggedSlot.worldBound.position);
+        Vector2 bottomRight = _dragLayer.WorldToLocal(_draggedSlot.worldBound.max);
+        _dragOffset = _dragLayer.WorldToLocal(evt.position) - topLeft;
         _dragPreview = new VisualElement { pickingMode = PickingMode.Ignore };
-        _dragPreview.AddToClassList("inventory-drag-preview");
+        _dragPreview.style.position = Position.Absolute;
+        _dragPreview.style.opacity = 0.85f;
         _dragPreview.style.width = bottomRight.x - topLeft.x;
         _dragPreview.style.height = bottomRight.y - topLeft.y;
         _dragPreview.style.backgroundImage = _draggedSlot.style.backgroundImage;
-        Add(_dragPreview);
+        _dragLayer.Add(_dragPreview);
         _draggedSlot.style.opacity = 0.5f;
         PositionPreview(evt.position);
         _grid.CapturePointer(evt.pointerId);
@@ -156,10 +161,22 @@ public partial class InventoryElement : VisualElement
     {
         if (_draggedSlot == null || evt.pointerId != _dragPointerId || evt.button != 0) return;
         int from = _dragSourceIndex;
-        int to = SlotAt(evt.position);
+        object item = _draggedItem;
+        VisualElement picked = panel.Pick(evt.position);
+        InventoryElement destination = null;
+        for (VisualElement current = picked; current != null; current = current.parent)
+        {
+            if (current is InventoryElement inventory)
+            {
+                destination = inventory;
+                break;
+            }
+        }
+        int to = destination != null && destination._grid != null && destination._grid.Contains(picked)
+            ? destination.SlotAt(evt.position) : -1;
         CancelDrag();
-        if (to >= 0 && to != from)
-            SlotDropped?.Invoke(from, to);
+        if (to >= 0 && (destination != this || to != from))
+            SlotDropped?.Invoke(this, from, destination, to, item);
         evt.StopPropagation();
     }
 
@@ -177,7 +194,7 @@ public partial class InventoryElement : VisualElement
 
     private void PositionPreview(Vector2 position)
     {
-        Vector2 localPosition = this.WorldToLocal(position) - _dragOffset;
+        Vector2 localPosition = _dragLayer.WorldToLocal(position) - _dragOffset;
         _dragPreview.style.left = localPosition.x;
         _dragPreview.style.top = localPosition.y;
     }
@@ -187,8 +204,10 @@ public partial class InventoryElement : VisualElement
         if (_draggedSlot == null) return;
         _draggedSlot.style.opacity = StyleKeyword.Null;
         _draggedSlot = null;
+        _draggedItem = null;
         _dragPreview.RemoveFromHierarchy();
         _dragPreview = null;
+        _dragLayer = null;
         if (_grid.HasPointerCapture(_dragPointerId))
             _grid.ReleasePointer(_dragPointerId);
     }

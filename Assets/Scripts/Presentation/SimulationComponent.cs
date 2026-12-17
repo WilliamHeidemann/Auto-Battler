@@ -56,8 +56,10 @@ public class SimulationComponent : MonoBehaviour
         List<CharacterSheetEntry> characterSheetEntries = party
             .Select(member => new CharacterSheetEntry(member.Member, member.Portrait, member.AbilityIcon))
             .ToList();
-        _inventoryPresenter = new InventoryPresenter(_inventory, _inventoryPanel);
-        _characterSheetPresenter = new CharacterSheetPresenter(characterSheetEntries, _inventoryPanel, _characterSheetTemplate);
+        var dragCoordinator = new InventoryDragCoordinator();
+        _inventoryPresenter = new InventoryPresenter(_inventory, _inventoryPanel, dragCoordinator);
+        _characterSheetPresenter = new CharacterSheetPresenter(characterSheetEntries, _inventoryPanel,
+            _characterSheetTemplate, dragCoordinator);
         AddStartingItems();
     }
 

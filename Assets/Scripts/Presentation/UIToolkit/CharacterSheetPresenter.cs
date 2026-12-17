@@ -24,7 +24,8 @@ public class CharacterSheetEntry
     }
 }
 
-public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries, PanelRenderer panel, VisualTreeAsset template)
+public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries, PanelRenderer panel,
+    VisualTreeAsset template, InventoryDragCoordinator dragCoordinator)
 {
     private readonly List<Sheet> _openSheets = new();
     private readonly List<int> _savedSelections = new();
@@ -104,7 +105,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
 
     private Sheet AddSheet(int index)
     {
-        var sheet = new Sheet(entries, template, index, CloseSheet);
+        var sheet = new Sheet(entries, template, index, CloseSheet, dragCoordinator);
         _openSheets.Add(sheet);
         _sheets.Add(sheet.Element);
         return sheet;
@@ -132,6 +133,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
     {
         private readonly IReadOnlyList<CharacterSheetEntry> _entries;
         private readonly Action<Sheet> _closeSheet;
+        private readonly InventoryDragCoordinator _dragCoordinator;
         private readonly VisualElement _portrait;
         private readonly Label _name;
         private readonly VisualElement _stats;
@@ -143,10 +145,11 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
         public int Selected { get; }
 
         public Sheet(IReadOnlyList<CharacterSheetEntry> entries, VisualTreeAsset template, int selected,
-            Action<Sheet> closeSheet)
+            Action<Sheet> closeSheet, InventoryDragCoordinator dragCoordinator)
         {
             _entries = entries;
             _closeSheet = closeSheet;
+            _dragCoordinator = dragCoordinator;
             Selected = selected;
             Element = template.CloneTree();
             Element.pickingMode = PickingMode.Ignore;
@@ -166,7 +169,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
 
             sheet.style.display = DisplayStyle.Flex;
             _close.clicked += Close;
-            _inventory.SlotDropped += MoveItem;
+            _dragCoordinator.Bind(_inventory, entries[Selected].Member.Inventory, false);
             entries[Selected].Member.Inventory.Changed += RefreshInventory;
             Refresh();
         }
@@ -174,14 +177,12 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
         public void Dispose()
         {
             _entries[Selected].Member.Inventory.Changed -= RefreshInventory;
-            _inventory.CancelDrag();
-            _inventory.SlotDropped -= MoveItem;
+            _dragCoordinator.Unbind(_inventory);
             _close.clicked -= Close;
             Element.RemoveFromHierarchy();
         }
 
         private void Close() => _closeSheet(this);
-        private void MoveItem(int from, int to) => _entries[Selected].Member.Inventory.Move(from, to);
         private void RefreshInventory() => InventoryPresenter.RefreshSlots(_inventory, _entries[Selected].Member.Inventory);
 
         private void Refresh()

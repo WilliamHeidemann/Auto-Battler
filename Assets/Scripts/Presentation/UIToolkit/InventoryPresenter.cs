@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Domain.Models;
 using Domain.Models.InventoryModels;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Presentation.UIToolkit;
 
-public class InventoryPresenter(Inventory inventory, PanelRenderer panel)
+public class InventoryPresenter(Inventory inventory, PanelRenderer panel, InventoryDragCoordinator dragCoordinator)
 {
     private InventoryElement _element;
 
@@ -31,19 +32,16 @@ public class InventoryPresenter(Inventory inventory, PanelRenderer panel)
             Debug.LogError("InventoryRoot was not found in the inventory panel.");
             return;
         }
-        _element.SlotDropped += OnSlotDropped;
+        dragCoordinator.Bind(_element, inventory, true);
         Refresh();
     }
 
     private void UnbindElement()
     {
         if (_element == null) return;
-        _element.CancelDrag();
-        _element.SlotDropped -= OnSlotDropped;
+        dragCoordinator.Unbind(_element);
         _element = null;
     }
-
-    private void OnSlotDropped(int from, int to) => inventory.Move(from, to);
 
     private void Refresh()
     {
@@ -72,5 +70,34 @@ public class InventoryPresenter(Inventory inventory, PanelRenderer panel)
                 slot.tooltip = null;
             }
         }
+    }
+}
+
+public class InventoryDragCoordinator
+{
+    private readonly Dictionary<InventoryElement, (Inventory Inventory, bool IsPlayer)> _bindings = new();
+
+    public void Bind(InventoryElement element, Inventory inventory, bool isPlayer)
+    {
+        _bindings.Add(element, (inventory, isPlayer));
+        element.SlotDropped += OnSlotDropped;
+    }
+
+    public void Unbind(InventoryElement element)
+    {
+        element.CancelDrag();
+        element.SlotDropped -= OnSlotDropped;
+        _bindings.Remove(element);
+    }
+
+    private void OnSlotDropped(InventoryElement source, int from, InventoryElement destination, int to, object item)
+    {
+        if (!_bindings.TryGetValue(source, out var sourceBinding) ||
+            !_bindings.TryGetValue(destination, out var destinationBinding) ||
+            (source != destination && sourceBinding.IsPlayer == destinationBinding.IsPlayer) ||
+            item is not Item expectedItem)
+            return;
+
+        sourceBinding.Inventory.TransferTo(from, destinationBinding.Inventory, to, expectedItem);
     }
 }

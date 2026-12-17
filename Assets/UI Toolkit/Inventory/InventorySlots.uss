@@ -22,8 +22,3 @@
     background-color: rgb(52, 42, 32);
     border-color: rgb(192, 151, 91);
 }
-
-.inventory-drag-preview {
-    position: absolute;
-    opacity: 0.85;
-}
