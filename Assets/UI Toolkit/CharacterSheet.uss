@@ -1,6 +1,6 @@
 .character-sheet {
-    display: none;
-    width: 440px;
+    display: flex;
+    width: 317px;
     max-width: 100%;
     padding: 14px;
     background-color: rgb(39, 29, 23);
@@ -33,7 +33,11 @@
     color: rgb(241, 211, 157);
     font-size: 26px;
     -unity-font-style: bold;
-    -unity-text-align: middle-center;
+    -unity-text-align: middle-left;
+    margin-top: 11px;
+    margin-right: 11px;
+    margin-bottom: 11px;
+    margin-left: 11px;
 }
 
 .character-sheet__close {

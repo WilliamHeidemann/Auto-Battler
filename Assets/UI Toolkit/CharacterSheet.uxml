@@ -1,16 +1,16 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:Template name="InventorySlots" src="Inventory/InventorySlots.uxml"/>
-    <Style src="CharacterSheet.uss"/>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" authoring-id="-1363951317">
+    <ui:Template name="InventorySlots" src="project://database/Assets/UI%20Toolkit/Inventory/InventorySlots.uxml?fileID=9197481963319205126&amp;guid=d13c075b5f8943bfbc7b033808b28872&amp;type=3#InventorySlots"/>
+    <Style src="project://database/Assets/UI%20Toolkit/CharacterSheet.uss?fileID=7433441132597879392&amp;guid=4a9fb1461fa446309d12e58a769004e2&amp;type=3#CharacterSheet"/>
     <ui:VisualElement name="CharacterSheet" class="character-sheet">
         <ui:VisualElement class="character-sheet__header">
             <ui:VisualElement name="CharacterPortrait" class="character-sheet__portrait"/>
-            <ui:Label name="CharacterName" class="character-sheet__name"/>
+            <ui:Label name="CharacterName" text="Some Name" class="character-sheet__name"/>
             <ui:Button name="CharacterSheetClose" text="×" tooltip="Close character sheet" class="character-sheet__close"/>
         </ui:VisualElement>
         <ui:VisualElement class="character-sheet__divider"/>
         <ui:VisualElement class="character-sheet__body">
             <ui:Instance name="CharacterInventory" template="InventorySlots" class="character-sheet__inventory">
-                <ui:AttributeOverrides element-name="InventorySlots" slot-count="4" slots-per-row="2"/>
+                <AttributeOverrides element-name="InventorySlots" slot-count="4" slots-per-row="2"/>
             </ui:Instance>
             <ui:VisualElement name="CharacterStats" class="character-sheet__stats"/>
         </ui:VisualElement>
