@@ -118,12 +118,12 @@ TextureImporter:
       name: weapon-icons_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1366
-        height: 639
+        x: 1
+        y: 548
+        width: 89
+        height: 89
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -136,11 +136,2299 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: weapon-icons_1
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0bec89049a3004449aacdb624488540
+      internalID: -1357158863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_2
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab9b864151894f54c830b78a65da3bbc
+      internalID: 1178245405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_3
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fec8e55f5721f742b4b1558900f28fb
+      internalID: 1616758135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_4
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0adb1baa2eea88418b5be915ab20872
+      internalID: 2045877217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_5
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a61c0dd79ac14114c9cda1d6c4de2904
+      internalID: 1266122491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_6
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c9301141a165954fa644c1bbb8db69d
+      internalID: -1332512661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_7
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3698a1fdbc1e4e48adf4cb50cdd53a3
+      internalID: 1379040522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_8
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2488b3b9b85154e8cf5e7d56a1e7f1
+      internalID: 870093335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_9
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6176eef3c0254d4389404a851d777a4
+      internalID: 1436446246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_10
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b9ccd184b405ab4195be0aed3a6516f
+      internalID: 18451689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_11
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac3ad7aa09492b049b62aba51a3cc7d6
+      internalID: 1651966934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_12
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7326aef3eacd4894291ffbbd27d8228d
+      internalID: 1389152741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_13
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 105cf611cdd9667489faac43f94a9bfc
+      internalID: -2019025314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_14
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 548
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec03b832255a2d4698f1e92b4fbbfc4
+      internalID: 1480306358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_15
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df9cbb405697e3346adbc52e765b6ef3
+      internalID: 804337349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_16
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e048e5bcf55f5248815733a7af9fbcd
+      internalID: -2140876810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_17
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5120eee7fb7a17a40a19847db5c4c2e6
+      internalID: 1627018789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_18
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed5c62cd2317ee0449a18825304ba18b
+      internalID: 1930456755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_19
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d8a2403eaa15534281de2e5d0a854a2
+      internalID: 48000647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_20
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4f8b4b6783f0da4ab61a7cf401c13e8
+      internalID: 918028517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_21
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21007b87c15fb2947b213cce8f9e7b3e
+      internalID: -158225075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_22
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43e216eb8f4279345bfbb4add5ca2df1
+      internalID: -1548812904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_23
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8e509f39dc63c4b9eeb8903cd7ae30
+      internalID: 774279201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_24
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68795b410938abd4b9c01f748bd5bc91
+      internalID: 1079631745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_25
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a3bd9e8a91756f40a7e642f0ec74494
+      internalID: 807240288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_26
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 856757abf4ca2e64ca9c51b45895df76
+      internalID: -96774722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_27
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a0d0c4b76e445c44809a25be1a74d53
+      internalID: 298223757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_28
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 456f1a7ff93a8a847b2e50bac1c0061e
+      internalID: -381625836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_29
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 457
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42d9cda5c7050ab48aec17b8034d35de
+      internalID: -1531050096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_30
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae94e7536ac17a243bd8bf8a5ed66020
+      internalID: -1742126978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_31
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4acc7a21f9c55404faeafdd4a1b4d09b
+      internalID: -699741702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_32
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d6fc68d4ab57de49b756702a861c6d5
+      internalID: -568129412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_33
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dcc1d36ba3f2cc4ba39dd2d246fad5c
+      internalID: 1500495662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_34
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c6a28e3069cb1b4bae1372e1fa0e9e3
+      internalID: -1476355822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_35
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 005823753c1d3334c8e6a3f8f29a929a
+      internalID: -836594368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_36
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5abe11244b6bed4fb6bd707b1cd95f5
+      internalID: -1812731782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_37
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35d18f1b685efbe4bb6dc3420806644b
+      internalID: -674023154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_38
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 260b2388585862e4a8f497c2aee764ae
+      internalID: 281339471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_39
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a01e3a2f72e88fb4bba6321a3869865b
+      internalID: -264453103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_40
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8546487d16b69c0439a0c54b1f5af136
+      internalID: 816226735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_41
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 991167949c4eff44c93c9db763a66131
+      internalID: 677324982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_42
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 815e40c92e77ca741ab26b6e74cd4270
+      internalID: 99284432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_43
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51e24b34bd5af6b4eb0b5e59262f4e86
+      internalID: -691439826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_44
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 366
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67f092960f7f00e42b6bb1039a0d7863
+      internalID: -1065087075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_45
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59336654dbf5192429b3d186bf0b0e66
+      internalID: -1767320659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_46
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 807bbac1bc498784cb82cdc6cb845900
+      internalID: 1527039235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_47
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de9186528e2315e4da38db81d18a96f1
+      internalID: -1673114403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_48
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac84ce71b2f37d04f800995dc3196c84
+      internalID: -786906450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_49
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 750f21dce9da81842a7051680352593f
+      internalID: 1387993863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_50
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af5a7e0aeb7764144a7ef417a179a4a2
+      internalID: 1491106754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_51
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 792ff14b7f302f5479f1bd09ca3f678e
+      internalID: -104880301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_52
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6089e124e9e31534ea2d140c408874e0
+      internalID: 1424921378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_53
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51d3949546e4a8a4ebe1f4e379c5174d
+      internalID: 1176464916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_54
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef4628c4ffc6d4147bbe2a8df546a52d
+      internalID: -34505579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_55
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 883359c342ed46b4c98458745b284bf6
+      internalID: -1305366923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_56
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08332e5eae4549e40b065284c31ff94f
+      internalID: -1510728810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_57
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1f83d96fc64ef649832271b283b3d9e
+      internalID: -1297886365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_58
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16ebb4f0973319e4594b5658f145b534
+      internalID: -2134054206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_59
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 275
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 220cf00f2ec22c54484d032a1322ce1f
+      internalID: 49867005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_60
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a94b66823d7a8e342a960bbd9f051e66
+      internalID: 1593358106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_61
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e19817de5b729d24697d953e849eba28
+      internalID: -1464965819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_62
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60c050bd83c8c3a4b8065c0400778304
+      internalID: -787934351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_63
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b01be8455067a684fae218c1702cd337
+      internalID: -1091667762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_64
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3692283324f69f94f965508cb3abafd4
+      internalID: 1675824317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_65
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f402b9d26a41dae43a4b80aafbf917e7
+      internalID: 1683149925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_66
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48dde068fc02be348b85f79041ce87a5
+      internalID: 220809679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_67
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac55c3941bbf7bc4abdaa154189f3a8e
+      internalID: -2005100408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_68
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 667bab37dd328cd499b0574df9914a0e
+      internalID: -1703711639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_69
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c48780a279053e943ab72ee480e4b60b
+      internalID: -1048607244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_70
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4a59c1887f94cf449fd9b12e8e23340
+      internalID: -1793545292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_71
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b2cb7bf5c67ef2429d0b24130c277c7
+      internalID: -44705206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_72
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 727069121bc79194db66eb5e032a4f1e
+      internalID: 1509630787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_73
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e870afb6b1740f7498b68e790ab8eae8
+      internalID: -151952672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_74
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 184
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 841eff5350f6d9f4596bae2d3d7a31e7
+      internalID: -2037595649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_75
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df6eb7a29a2fd5147b4ed3abb97afa7a
+      internalID: 722619072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_76
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 072e317a9fad4144b9d4cee97aa446f3
+      internalID: 1030496881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_77
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28dfa0e3a91cb3945b1d6d92272f8065
+      internalID: -1802369853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_78
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32c64bd6ea3cc324cb7cb0bafcc50b34
+      internalID: -130577766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_79
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49a182b365c594844bb1b11009a4ff21
+      internalID: -1302177002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_80
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3076e19b500ec8642af1f0d913c1290d
+      internalID: -1702980471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_81
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71070579d2cc36d4ba935a34573c56bd
+      internalID: 921630932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_82
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bf1310ae54862c4bbb04eaec9ca7aa1
+      internalID: 551043816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_83
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71f4b51b61e8afe488fae4d5a130ee0b
+      internalID: 1398569415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_84
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 778c1d52f5ee2d64eb2b27fa42c752b3
+      internalID: -499718890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_85
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19cca7a076922454aa6e6e385499b4aa
+      internalID: -26238787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_86
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0378690a071616c4aaee1d4b25b0c00d
+      internalID: -943631632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_87
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30b85ef18be49c44ca7c26f06a1f9084
+      internalID: 206344085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_88
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfe9678e13559994da5c76b7682b4b36
+      internalID: -1300949337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_89
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 93
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4827cab61b026514fb18ea79c49c1b08
+      internalID: 852131370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_90
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fcbd3e758217384e8348513ead4b382
+      internalID: 1033659165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_91
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 004d11a631dd3f2448f29922ddb59dd5
+      internalID: -572442102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_92
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eacfabbec656e04495be3246250536d
+      internalID: -1816984599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_93
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82b9cc0cd4d7ba54bb373b0fbd72219d
+      internalID: 1684889513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_94
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31ad1983653003d4a9e542b4b0db65a8
+      internalID: -386751040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_95
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e5d5ec89ac39044fbfd31df50d5abd8
+      internalID: -1431251733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_96
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96a2eebdcb46d974a8062d6823a9fff7
+      internalID: 1346131809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_97
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 454fe01ff85ba0848a721ec91abd056f
+      internalID: 65447450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_98
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01c259f689ee7094284c43b4ce831106
+      internalID: -1618044210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_99
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36f02d294eb02ea45b21054c02c14527
+      internalID: 1878489002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_100
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de37b8563e74eed4c8ad7a2459b0b115
+      internalID: -285906045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_101
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9befe6984d8ecf4d97209296af945aa
+      internalID: -2128696808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_102
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 370be8f576f2d72479a7a80af46f78e7
+      internalID: 1608789364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_103
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7e67ea75e0bc694ab933f89d3eb974f
+      internalID: -1350307040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon-icons_104
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 2
+        width: 89
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1943b6061ccd4d439e9f98a43d7c75a
+      internalID: 1399510596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f160667d6dddd0048bb40fffe6592ef6
     internalID: 0
     vertices: []
     indices: 
@@ -148,9 +2436,115 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":15.0,"y":7.0},"gridSpriteSize":{"x":89.0,"y":89.0},"gridSpriteOffset":{"x":1.0,"y":2.0},"gridSpritePadding":{"x":2.0,"y":2.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       weapon-icons_0: 850424379004142139
+      weapon-icons_1: -1357158863
+      weapon-icons_10: 18451689
+      weapon-icons_100: -285906045
+      weapon-icons_101: -2128696808
+      weapon-icons_102: 1608789364
+      weapon-icons_103: -1350307040
+      weapon-icons_104: 1399510596
+      weapon-icons_11: 1651966934
+      weapon-icons_12: 1389152741
+      weapon-icons_13: -2019025314
+      weapon-icons_14: 1480306358
+      weapon-icons_15: 804337349
+      weapon-icons_16: -2140876810
+      weapon-icons_17: 1627018789
+      weapon-icons_18: 1930456755
+      weapon-icons_19: 48000647
+      weapon-icons_2: 1178245405
+      weapon-icons_20: 918028517
+      weapon-icons_21: -158225075
+      weapon-icons_22: -1548812904
+      weapon-icons_23: 774279201
+      weapon-icons_24: 1079631745
+      weapon-icons_25: 807240288
+      weapon-icons_26: -96774722
+      weapon-icons_27: 298223757
+      weapon-icons_28: -381625836
+      weapon-icons_29: -1531050096
+      weapon-icons_3: 1616758135
+      weapon-icons_30: -1742126978
+      weapon-icons_31: -699741702
+      weapon-icons_32: -568129412
+      weapon-icons_33: 1500495662
+      weapon-icons_34: -1476355822
+      weapon-icons_35: -836594368
+      weapon-icons_36: -1812731782
+      weapon-icons_37: -674023154
+      weapon-icons_38: 281339471
+      weapon-icons_39: -264453103
+      weapon-icons_4: 2045877217
+      weapon-icons_40: 816226735
+      weapon-icons_41: 677324982
+      weapon-icons_42: 99284432
+      weapon-icons_43: -691439826
+      weapon-icons_44: -1065087075
+      weapon-icons_45: -1767320659
+      weapon-icons_46: 1527039235
+      weapon-icons_47: -1673114403
+      weapon-icons_48: -786906450
+      weapon-icons_49: 1387993863
+      weapon-icons_5: 1266122491
+      weapon-icons_50: 1491106754
+      weapon-icons_51: -104880301
+      weapon-icons_52: 1424921378
+      weapon-icons_53: 1176464916
+      weapon-icons_54: -34505579
+      weapon-icons_55: -1305366923
+      weapon-icons_56: -1510728810
+      weapon-icons_57: -1297886365
+      weapon-icons_58: -2134054206
+      weapon-icons_59: 49867005
+      weapon-icons_6: -1332512661
+      weapon-icons_60: 1593358106
+      weapon-icons_61: -1464965819
+      weapon-icons_62: -787934351
+      weapon-icons_63: -1091667762
+      weapon-icons_64: 1675824317
+      weapon-icons_65: 1683149925
+      weapon-icons_66: 220809679
+      weapon-icons_67: -2005100408
+      weapon-icons_68: -1703711639
+      weapon-icons_69: -1048607244
+      weapon-icons_7: 1379040522
+      weapon-icons_70: -1793545292
+      weapon-icons_71: -44705206
+      weapon-icons_72: 1509630787
+      weapon-icons_73: -151952672
+      weapon-icons_74: -2037595649
+      weapon-icons_75: 722619072
+      weapon-icons_76: 1030496881
+      weapon-icons_77: -1802369853
+      weapon-icons_78: -130577766
+      weapon-icons_79: -1302177002
+      weapon-icons_8: 870093335
+      weapon-icons_80: -1702980471
+      weapon-icons_81: 921630932
+      weapon-icons_82: 551043816
+      weapon-icons_83: 1398569415
+      weapon-icons_84: -499718890
+      weapon-icons_85: -26238787
+      weapon-icons_86: -943631632
+      weapon-icons_87: 206344085
+      weapon-icons_88: -1300949337
+      weapon-icons_89: 852131370
+      weapon-icons_9: 1436446246
+      weapon-icons_90: 1033659165
+      weapon-icons_91: -572442102
+      weapon-icons_92: -1816984599
+      weapon-icons_93: 1684889513
+      weapon-icons_94: -386751040
+      weapon-icons_95: -1431251733
+      weapon-icons_96: 1346131809
+      weapon-icons_97: 65447450
+      weapon-icons_98: -1618044210
+      weapon-icons_99: 1878489002
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
