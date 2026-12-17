@@ -7,8 +7,8 @@
 }
 
 .roster-member {
-    width: 64px;
-    height: 64px;
+    width: 100px;
+    height: 100px;
     flex-shrink: 0;
     margin: 4px 0;
     padding: 0;
@@ -17,6 +17,10 @@
     border-color: rgb(135, 101, 61);
     border-radius: 32px;
     -unity-background-scale-mode: scale-to-fit;
+    border-top-left-radius: 64px;
+    border-top-right-radius: 64px;
+    border-bottom-right-radius: 64px;
+    border-bottom-left-radius: 64px;
 }
 
 .roster-member:hover {

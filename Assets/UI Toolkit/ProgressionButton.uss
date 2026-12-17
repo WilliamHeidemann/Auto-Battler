@@ -1,0 +1,47 @@
+/* Add this stylesheet to a UI document and use class="progression-button" on a Button. */
+.progression-button {
+    min-width: 160px;
+    min-height: 52px;
+    margin: 0;
+    padding: 10px 24px;
+    background-color: rgb(79, 45, 28);
+    border-width: 3px;
+    border-top-color: rgb(235, 192, 112);
+    border-left-color: rgb(190, 143, 78);
+    border-right-color: rgb(120, 78, 40);
+    border-bottom-color: rgb(91, 56, 30);
+    border-radius: 6px;
+    color: rgb(255, 226, 166);
+    font-size: 19px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.progression-button:hover {
+    background-color: rgb(111, 63, 34);
+    border-top-color: rgb(255, 220, 150);
+    border-left-color: rgb(235, 192, 112);
+    border-right-color: rgb(190, 143, 78);
+    border-bottom-color: rgb(143, 94, 47);
+    color: rgb(255, 239, 199);
+}
+
+.progression-button:focus {
+    border-color: rgb(255, 220, 133);
+}
+
+.progression-button:active {
+    background-color: rgb(49, 30, 21);
+    border-top-color: rgb(91, 56, 30);
+    border-left-color: rgb(120, 78, 40);
+    border-right-color: rgb(190, 143, 78);
+    border-bottom-color: rgb(235, 192, 112);
+    color: rgb(241, 211, 157);
+}
+
+.progression-button:disabled {
+    background-color: rgb(48, 42, 37);
+    border-color: rgb(97, 82, 65);
+    color: rgb(152, 139, 120);
+}

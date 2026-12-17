@@ -21,6 +21,9 @@ public class SimulationComponent : MonoBehaviour
     private InventoryPresenter _inventoryPresenter;
     private CharacterSheetPresenter _characterSheetPresenter;
     private UnitViewRegistry _unitViews;
+    private Button _nextWaveButton;
+
+    [SerializeField] [Range(1f, 5f)] private float _simulationSpeed = 1f;
 
     [SerializeField] private CharacterSprites _characterSprites;
     [SerializeField] private CreatureSprites _creatureSprites;
@@ -69,12 +72,38 @@ public class SimulationComponent : MonoBehaviour
     {
         _inventoryPresenter?.Enable();
         _characterSheetPresenter?.Enable();
+        _inventoryPanel.RegisterUIReloadCallback(OnUIReloaded);
     }
 
     private void OnDisable()
     {
         _inventoryPresenter?.Disable();
         _characterSheetPresenter?.Disable();
+        _inventoryPanel.UnregisterUIReloadCallback(OnUIReloaded);
+        if (_nextWaveButton != null)
+            _nextWaveButton.clicked -= StartNextWave;
+        _nextWaveButton = null;
+    }
+
+    private void OnUIReloaded(PanelRenderer renderer, VisualElement root, int version)
+    {
+        if (_nextWaveButton != null)
+            _nextWaveButton.clicked -= StartNextWave;
+        _nextWaveButton = root.Q<Button>("NextWave");
+        if (_nextWaveButton == null)
+        {
+            Debug.LogError("NextWave button was not found in the overlay panel.");
+            return;
+        }
+
+        _nextWaveButton.clicked += StartNextWave;
+        _nextWaveButton.SetEnabled(_simulation.CanStartNextEncounter);
+    }
+
+    private void StartNextWave()
+    {
+        _simulation.StartNextEncounter();
+        _nextWaveButton.SetEnabled(_simulation.CanStartNextEncounter);
     }
 
     private void AddStartingItems()
@@ -105,11 +134,12 @@ public class SimulationComponent : MonoBehaviour
     {
         if (_simulation.Outcome != WaveOutcome.InProgress) return;
 
-        _simulation.Update(Time.deltaTime);
+        _simulation.Update(Time.deltaTime * _simulationSpeed);
         _unitViews.RemoveDeadUnits();
 
         if (_simulation.Outcome != WaveOutcome.InProgress)
         {
+            _nextWaveButton?.SetEnabled(false);
             Debug.Log(_simulation.Outcome == WaveOutcome.Victory ? "All waves defeated!" : "All good units defeated.");
         }
     }
