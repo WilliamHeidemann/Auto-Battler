@@ -7,11 +7,6 @@
             <ui:Label name="CharacterName" class="character-sheet__name"/>
             <ui:Button name="CharacterSheetClose" text="×" tooltip="Close character sheet" class="character-sheet__close"/>
         </ui:VisualElement>
-        <ui:VisualElement class="character-sheet__navigation">
-            <ui:Button name="PreviousCharacter" text="‹" tooltip="Previous character" class="character-sheet__nav-button"/>
-            <ui:Label name="CharacterIndex" class="character-sheet__index"/>
-            <ui:Button name="NextCharacter" text="›" tooltip="Next character" class="character-sheet__nav-button"/>
-        </ui:VisualElement>
         <ui:VisualElement class="character-sheet__divider"/>
         <ui:VisualElement class="character-sheet__body">
             <Presentation.UIToolkit.InventoryElement name="CharacterInventory" slot-count="4" slots-per-row="2" embedded="true" class="character-sheet__inventory">

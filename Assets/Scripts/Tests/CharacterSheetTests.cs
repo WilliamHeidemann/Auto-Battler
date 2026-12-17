@@ -59,6 +59,9 @@ public class CharacterSheetTests
         Assert.That(asset, Is.Not.Null);
         VisualElement sheet = asset.CloneTree();
         Assert.That(sheet.Q<Label>("CharacterName"), Is.Not.Null);
+        Assert.That(sheet.Q<Button>("PreviousCharacter"), Is.Null);
+        Assert.That(sheet.Q<Label>("CharacterIndex"), Is.Null);
+        Assert.That(sheet.Q<Button>("NextCharacter"), Is.Null);
         Assert.That(sheet.Q<VisualElement>("CharacterStats"), Is.Not.Null);
         Assert.That(sheet.Q<VisualElement>("CharacterAbilities"), Is.Not.Null);
         var inventory = sheet.Q<InventoryElement>("CharacterInventory");
@@ -78,26 +81,31 @@ public class CharacterSheetTests
         Assert.That(secondButton.style.backgroundImage.value.sprite, Is.SameAs(_secondPortrait));
         Assert.That(sheets.style.display.value, Is.EqualTo(DisplayStyle.None));
 
-        Invoke("OpenMember", 1);
+        Invoke("ToggleMember", 1);
         Assert.That(sheets.style.display.value, Is.EqualTo(DisplayStyle.Flex));
         Assert.That(SheetElement(0).Q<Label>("CharacterName").text, Is.EqualTo("Second"));
         Assert.That(secondButton.ClassListContains("roster-member--selected"), Is.True);
         Assert.That(firstButton.ClassListContains("roster-member--selected"), Is.False);
 
-        Invoke("OpenMember", 0);
+        Invoke("ToggleMember", 0);
         Assert.That(sheets.childCount, Is.EqualTo(2));
         Assert.That(SheetElement(0).Q<Label>("CharacterName").text, Is.EqualTo("Second"));
         Assert.That(SheetElement(1).Q<Label>("CharacterName").text, Is.EqualTo("First"));
         Assert.That(firstButton.ClassListContains("roster-member--selected"), Is.True);
         Assert.That(secondButton.ClassListContains("roster-member--selected"), Is.True);
 
-        Invoke("OpenMember", 0);
-        Assert.That(sheets.childCount, Is.EqualTo(2));
-        InvokeSheet(1, "Close");
+        Invoke("ToggleMember", 0);
         Assert.That(sheets.childCount, Is.EqualTo(1));
         Assert.That(SheetElement(0).Q<Label>("CharacterName").text, Is.EqualTo("Second"));
         Assert.That(firstButton.ClassListContains("roster-member--selected"), Is.False);
         Assert.That(secondButton.ClassListContains("roster-member--selected"), Is.True);
+        Invoke("ToggleMember", 1);
+        Assert.That(sheets.style.display.value, Is.EqualTo(DisplayStyle.None));
+        Assert.That(secondButton.ClassListContains("roster-member--selected"), Is.False);
+
+        Invoke("ToggleMember", 0);
+        Assert.That(sheets.childCount, Is.EqualTo(1));
+        Assert.That(SheetElement(0).Q<Label>("CharacterName").text, Is.EqualTo("First"));
         InvokeSheet(0, "Close");
         Assert.That(sheets.style.display.value, Is.EqualTo(DisplayStyle.None));
     }
@@ -105,7 +113,7 @@ public class CharacterSheetTests
     [Test]
     public void SheetRendersStatsAndUpdatesInventory()
     {
-        Invoke("OpenMember", 0);
+        Invoke("ToggleMember", 0);
         Assert.That(_root.Q<Label>("CharacterName").text, Is.EqualTo("First"));
         VisualElement stats = _root.Q<VisualElement>("CharacterStats");
         Assert.That(StatValue(stats, "Stamina"), Is.EqualTo("12"));
@@ -125,12 +133,11 @@ public class CharacterSheetTests
     }
 
     [Test]
-    public void SwitchingCharactersRebindsInventoryAndClearsMissingStats()
+    public void CharacterWithMissingStatsAndInventoryRendersIndependently()
     {
-        Invoke("OpenMember", 0);
+        Invoke("ToggleMember", 1);
         var potion = new HealthPotion { Name = "Potion", Rarity = Rarity.Common, AmountToHeal = 5 };
         _first.Inventory.Add(potion);
-        InvokeSheet(0, "Next");
 
         var inventory = _root.Q<InventoryElement>("CharacterInventory");
         Assert.That(_root.Q<Label>("CharacterName").text, Is.EqualTo("Second"));
@@ -146,8 +153,8 @@ public class CharacterSheetTests
     [Test]
     public void OpenSheetsRefreshIndependentlyAndSurviveReload()
     {
-        Invoke("OpenMember", 0);
-        Invoke("OpenMember", 1);
+        Invoke("ToggleMember", 0);
+        Invoke("ToggleMember", 1);
         var firstInventory = SheetElement(0).Q<InventoryElement>("CharacterInventory");
         var secondInventory = SheetElement(1).Q<InventoryElement>("CharacterInventory");
         var potion = new HealthPotion { Name = "Potion", Rarity = Rarity.Common, AmountToHeal = 5 };
@@ -168,17 +175,19 @@ public class CharacterSheetTests
     }
 
     [Test]
-    public void ClosingOneOfTwoSheetsForSameMemberKeepsOtherBound()
+    public void TogglingSheetOffUnbindsInventoryAndKeepsOtherSheetBound()
     {
-        Invoke("OpenMember", 0);
-        Invoke("OpenMember", 1);
-        InvokeSheet(1, "Previous");
-        InvokeSheet(0, "Close");
+        Invoke("ToggleMember", 0);
+        Invoke("ToggleMember", 1);
+        var closedInventory = SheetElement(0).Q<InventoryElement>("CharacterInventory");
+        Invoke("ToggleMember", 0);
 
-        Assert.That(_root.Q<Button>("RosterMember0").ClassListContains("roster-member--selected"), Is.True);
-        Assert.That(_root.Q<Button>("RosterMember1").ClassListContains("roster-member--selected"), Is.False);
+        Assert.That(_root.Q<Button>("RosterMember0").ClassListContains("roster-member--selected"), Is.False);
+        Assert.That(_root.Q<Button>("RosterMember1").ClassListContains("roster-member--selected"), Is.True);
         var potion = new HealthPotion { Name = "Potion", Rarity = Rarity.Common, AmountToHeal = 5 };
         _first.Inventory.Add(potion);
+        Assert.That(closedInventory.GetSlot(0).userData, Is.Null);
+        _second.Inventory.Add(potion);
         Assert.That(SheetElement(0).Q<InventoryElement>("CharacterInventory").GetSlot(0).userData, Is.SameAs(potion));
     }
 

@@ -59,7 +59,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
         {
             int index = i;
             CharacterSheetEntry entry = entries[index];
-            var button = new Button(() => OpenMember(index))
+            var button = new Button(() => ToggleMember(index))
             {
                 name = $"RosterMember{index}",
                 tooltip = $"Open {(string.IsNullOrEmpty(entry.Member.Name) ? "Unnamed" : entry.Member.Name)}"
@@ -91,11 +91,16 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
         _roster = null;
     }
 
-    private void OpenMember(int index)
+    private void ToggleMember(int index)
     {
         Sheet sheet = _openSheets.Find(open => open.Selected == index);
-        if (sheet == null)
-            sheet = AddSheet(index);
+        if (sheet != null)
+        {
+            CloseSheet(sheet);
+            return;
+        }
+
+        sheet = AddSheet(index);
         UpdateRoster();
         if (_sheets.panel != null)
             _sheets.schedule.Execute(() => { if (sheet.Element.parent != null) _sheets?.ScrollTo(sheet.Element); });
@@ -103,7 +108,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
 
     private Sheet AddSheet(int index)
     {
-        var sheet = new Sheet(entries, template, index, CloseSheet, UpdateRoster);
+        var sheet = new Sheet(entries, template, index, CloseSheet);
         _openSheets.Add(sheet);
         _sheets.Add(sheet.Element);
         return sheet;
@@ -131,26 +136,21 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
     {
         private readonly IReadOnlyList<CharacterSheetEntry> _entries;
         private readonly Action<Sheet> _closeSheet;
-        private readonly Action _selectionChanged;
         private readonly VisualElement _portrait;
         private readonly Label _name;
-        private readonly Label _index;
         private readonly VisualElement _stats;
         private readonly VisualElement _abilities;
         private readonly InventoryElement _inventory;
         private readonly Button _close;
-        private readonly Button _previous;
-        private readonly Button _next;
 
         public VisualElement Element { get; }
-        public int Selected { get; private set; }
+        public int Selected { get; }
 
         public Sheet(IReadOnlyList<CharacterSheetEntry> entries, VisualTreeAsset template, int selected,
-            Action<Sheet> closeSheet, Action selectionChanged)
+            Action<Sheet> closeSheet)
         {
             _entries = entries;
             _closeSheet = closeSheet;
-            _selectionChanged = selectionChanged;
             Selected = selected;
             Element = template.CloneTree();
             Element.pickingMode = PickingMode.Ignore;
@@ -159,25 +159,18 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
             VisualElement sheet = Element.Q<VisualElement>("CharacterSheet");
             _portrait = Element.Q<VisualElement>("CharacterPortrait");
             _name = Element.Q<Label>("CharacterName");
-            _index = Element.Q<Label>("CharacterIndex");
             _stats = Element.Q<VisualElement>("CharacterStats");
             _abilities = Element.Q<VisualElement>("CharacterAbilities");
             _inventory = Element.Q<InventoryElement>("CharacterInventory");
             _close = Element.Q<Button>("CharacterSheetClose");
-            _previous = Element.Q<Button>("PreviousCharacter");
-            _next = Element.Q<Button>("NextCharacter");
-            if (sheet == null || _portrait == null || _name == null || _index == null ||
+            if (sheet == null || _portrait == null || _name == null ||
                 _stats == null || _abilities == null || _inventory == null ||
-                _close == null || _previous == null || _next == null)
+                _close == null)
                 throw new InvalidOperationException("Character sheet template is missing required elements.");
 
             sheet.style.display = DisplayStyle.Flex;
             _close.clicked += Close;
-            _previous.clicked += Previous;
-            _next.clicked += Next;
             _inventory.SlotDropped += MoveItem;
-            _previous.SetEnabled(entries.Count > 1);
-            _next.SetEnabled(entries.Count > 1);
             entries[Selected].Member.Inventory.Changed += RefreshInventory;
             Refresh();
         }
@@ -188,25 +181,10 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
             _inventory.CancelDrag();
             _inventory.SlotDropped -= MoveItem;
             _close.clicked -= Close;
-            _previous.clicked -= Previous;
-            _next.clicked -= Next;
             Element.RemoveFromHierarchy();
         }
 
         private void Close() => _closeSheet(this);
-        private void Previous() => Select((Selected + _entries.Count - 1) % _entries.Count);
-        private void Next() => Select((Selected + 1) % _entries.Count);
-
-        private void Select(int index)
-        {
-            _entries[Selected].Member.Inventory.Changed -= RefreshInventory;
-            _inventory.CancelDrag();
-            Selected = index;
-            _entries[Selected].Member.Inventory.Changed += RefreshInventory;
-            Refresh();
-            _selectionChanged();
-        }
-
         private void MoveItem(int from, int to) => _entries[Selected].Member.Inventory.Move(from, to);
         private void RefreshInventory() => InventoryPresenter.RefreshSlots(_inventory, _entries[Selected].Member.Inventory);
 
@@ -214,7 +192,6 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
         {
             CharacterSheetEntry entry = _entries[Selected];
             _name.text = string.IsNullOrEmpty(entry.Member.Name) ? "Unnamed" : entry.Member.Name;
-            _index.text = $"{Selected + 1} / {_entries.Count}";
             _portrait.style.backgroundImage = entry.Portrait != null
                 ? new StyleBackground(entry.Portrait) : StyleKeyword.Null;
 
