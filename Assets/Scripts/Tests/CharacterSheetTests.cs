@@ -10,6 +10,7 @@ using NUnit.Framework;
 using Presentation.UIToolkit;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
 public class CharacterSheetTests
@@ -64,9 +65,88 @@ public class CharacterSheetTests
         Assert.That(sheet.Q<Button>("NextCharacter"), Is.Null);
         Assert.That(sheet.Q<VisualElement>("CharacterStats"), Is.Not.Null);
         Assert.That(sheet.Q<VisualElement>("CharacterAbilities"), Is.Not.Null);
-        var inventory = sheet.Q<InventoryElement>("CharacterInventory");
+        var inventory = InventoryIn(sheet);
         Assert.That(inventory.SlotCount, Is.EqualTo(4));
+        Assert.That(inventory.SlotsPerRow, Is.EqualTo(2));
         Assert.That(inventory.GetSlot(3), Is.Not.Null);
+        Assert.That(sheet.Q<Label>("GoldAmount"), Is.Null);
+        Assert.That(sheet.Q<Button>("BagButton"), Is.Null);
+        Assert.That(sheet.Q<VisualElement>("InventoryWidget"), Is.Null);
+        Assert.That(sheet.Q<VisualElement>("InventoryPanel"), Is.Null);
+    }
+
+    [Test]
+    public void SharedInventoryTemplateWorksWithoutPlayerControls()
+    {
+        var asset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI Toolkit/Inventory/InventorySlots.uxml");
+        Assert.That(asset, Is.Not.Null);
+        VisualElement root = asset.CloneTree();
+        var inventory = root.Q<InventoryElement>();
+        inventory.SlotCount = 6;
+        inventory.SlotsPerRow = 3;
+        Assert.That(inventory.GetSlot(5), Is.Not.Null);
+        Assert.That(root.Q<VisualElement>("SlotGrid").childCount, Is.EqualTo(6));
+        Assert.That(root.Q<VisualElement>("SlotGrid").style.width.value.value, Is.EqualTo(216));
+        Assert.That(root.Q<Label>("GoldAmount"), Is.Null);
+        Assert.That(root.Q<Button>("BagButton"), Is.Null);
+
+        inventory.SlotCount = 2;
+        Assert.That(root.Q<VisualElement>("SlotGrid").childCount, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void PlayerInventoryWrapsSharedSlotsWithPlayerControls()
+    {
+        var playerInventory = _root.Q<PlayerInventoryElement>("PlayerInventoryRoot");
+        Assert.That(playerInventory, Is.Not.Null);
+        var inventory = playerInventory.Q<VisualElement>("InventoryRoot").Q<InventoryElement>();
+        Assert.That(inventory.GetSlot(14), Is.Not.Null);
+        Assert.That(playerInventory.Q<Label>("GoldAmount"), Is.Not.Null);
+        Assert.That(playerInventory.Q<Button>("BagButton"), Is.Not.Null);
+        Assert.That(inventory.Q<Label>("GoldAmount"), Is.Null);
+        Assert.That(inventory.Q<Button>("BagButton"), Is.Null);
+    }
+
+    [UnityTest]
+    public IEnumerator PlayerControlsSurviveReattachmentAndDoNotAffectCharacterSlots()
+    {
+        Invoke("ToggleMember", 0);
+        var playerInventory = _root.Q<PlayerInventoryElement>();
+        playerInventory.Gold = 42;
+        playerInventory.IsOpen = false;
+        var window = ScriptableObject.CreateInstance<EditorWindow>();
+        try
+        {
+            window.position = new Rect(100, 100, 800, 600);
+            window.Show();
+            _root.style.flexGrow = 1;
+            window.rootVisualElement.Add(_root);
+            yield return null;
+
+            var panel = playerInventory.Q<VisualElement>("InventoryPanel");
+            var button = playerInventory.Q<Button>("BagButton");
+            Assert.That(playerInventory.Q<Label>("GoldAmount").text, Is.EqualTo("42"));
+            Assert.That(panel.style.visibility.value, Is.EqualTo(Visibility.Hidden));
+            Assert.That(button.resolvedStyle.visibility, Is.EqualTo(Visibility.Visible));
+            Assert.That(InventoryIn(_root).resolvedStyle.visibility, Is.EqualTo(Visibility.Visible));
+
+            _root.RemoveFromHierarchy();
+            window.rootVisualElement.Add(_root);
+            yield return null;
+
+            Submit(button);
+            Assert.That(playerInventory.IsOpen, Is.True);
+            Assert.That(panel.style.visibility.value, Is.EqualTo(Visibility.Visible));
+            playerInventory.Gold = 17;
+            Assert.That(playerInventory.Q<Label>("GoldAmount").text, Is.EqualTo("17"));
+            Submit(button);
+            Assert.That(playerInventory.IsOpen, Is.False);
+        }
+        finally
+        {
+            _root.RemoveFromHierarchy();
+            window.Close();
+        }
     }
 
     [Test]
@@ -121,7 +201,7 @@ public class CharacterSheetTests
         Assert.That(StatValue(stats, "Intellect"), Is.EqualTo("3"));
         Assert.That(_root.Q<VisualElement>("CharacterAbilities").childCount, Is.EqualTo(3));
 
-        var inventory = _root.Q<InventoryElement>("CharacterInventory");
+        var inventory = InventoryIn(_root);
         Assert.That(inventory.SlotCount, Is.EqualTo(4));
         var potion = new HealthPotion { Name = "Potion", Rarity = Rarity.Common, AmountToHeal = 5 };
         _first.Inventory.Add(potion);
@@ -139,7 +219,7 @@ public class CharacterSheetTests
         var potion = new HealthPotion { Name = "Potion", Rarity = Rarity.Common, AmountToHeal = 5 };
         _first.Inventory.Add(potion);
 
-        var inventory = _root.Q<InventoryElement>("CharacterInventory");
+        var inventory = InventoryIn(_root);
         Assert.That(_root.Q<Label>("CharacterName").text, Is.EqualTo("Second"));
         Assert.That(inventory.GetSlot(0).userData, Is.Null);
         Assert.That(StatValue(_root.Q<VisualElement>("CharacterStats"), "Stamina"), Is.EqualTo("—"));
@@ -155,8 +235,8 @@ public class CharacterSheetTests
     {
         Invoke("ToggleMember", 0);
         Invoke("ToggleMember", 1);
-        var firstInventory = SheetElement(0).Q<InventoryElement>("CharacterInventory");
-        var secondInventory = SheetElement(1).Q<InventoryElement>("CharacterInventory");
+        var firstInventory = InventoryIn(SheetElement(0));
+        var secondInventory = InventoryIn(SheetElement(1));
         var potion = new HealthPotion { Name = "Potion", Rarity = Rarity.Common, AmountToHeal = 5 };
         _first.Inventory.Add(potion);
         Assert.That(firstInventory.GetSlot(0).userData, Is.SameAs(potion));
@@ -168,10 +248,10 @@ public class CharacterSheetTests
         Assert.That(_root.Q<ScrollView>("CharacterSheets").childCount, Is.EqualTo(2));
         Assert.That(SheetElement(0).Q<Label>("CharacterName").text, Is.EqualTo("First"));
         Assert.That(SheetElement(1).Q<Label>("CharacterName").text, Is.EqualTo("Second"));
-        Assert.That(SheetElement(0).Q<InventoryElement>("CharacterInventory").GetSlot(0).userData, Is.SameAs(potion));
+        Assert.That(InventoryIn(SheetElement(0)).GetSlot(0).userData, Is.SameAs(potion));
         _first.Inventory.Remove(potion);
         Assert.That(firstInventory.GetSlot(0).userData, Is.SameAs(potion));
-        Assert.That(SheetElement(0).Q<InventoryElement>("CharacterInventory").GetSlot(0).userData, Is.Null);
+        Assert.That(InventoryIn(SheetElement(0)).GetSlot(0).userData, Is.Null);
     }
 
     [Test]
@@ -179,7 +259,7 @@ public class CharacterSheetTests
     {
         Invoke("ToggleMember", 0);
         Invoke("ToggleMember", 1);
-        var closedInventory = SheetElement(0).Q<InventoryElement>("CharacterInventory");
+        var closedInventory = InventoryIn(SheetElement(0));
         Invoke("ToggleMember", 0);
 
         Assert.That(_root.Q<Button>("RosterMember0").ClassListContains("roster-member--selected"), Is.False);
@@ -188,10 +268,20 @@ public class CharacterSheetTests
         _first.Inventory.Add(potion);
         Assert.That(closedInventory.GetSlot(0).userData, Is.Null);
         _second.Inventory.Add(potion);
-        Assert.That(SheetElement(0).Q<InventoryElement>("CharacterInventory").GetSlot(0).userData, Is.SameAs(potion));
+        Assert.That(InventoryIn(SheetElement(0)).GetSlot(0).userData, Is.SameAs(potion));
     }
 
     private VisualElement SheetElement(int index) => _root.Q<ScrollView>("CharacterSheets")[index];
+
+    private static InventoryElement InventoryIn(VisualElement root) =>
+        root.Q<VisualElement>("CharacterInventory").Q<InventoryElement>();
+
+    private static void Submit(Button button)
+    {
+        using var submit = NavigationSubmitEvent.GetPooled();
+        submit.target = button;
+        button.SendEvent(submit);
+    }
 
     private void InvokeSheet(int index, string method)
     {

@@ -161,7 +161,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
             _name = Element.Q<Label>("CharacterName");
             _stats = Element.Q<VisualElement>("CharacterStats");
             _abilities = Element.Q<VisualElement>("CharacterAbilities");
-            _inventory = Element.Q<InventoryElement>("CharacterInventory");
+            _inventory = Element.Q<VisualElement>("CharacterInventory")?.Q<InventoryElement>();
             _close = Element.Q<Button>("CharacterSheetClose");
             if (sheet == null || _portrait == null || _name == null ||
                 _stats == null || _abilities == null || _inventory == null ||

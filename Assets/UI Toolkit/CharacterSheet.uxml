@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <Style src="project://database/Assets/UI%20Toolkit/Inventory/Inventory.uss?fileID=7433441132597879392&amp;guid=742f05b1d80b4f1498ab171e4f82d82b&amp;type=3#Inventory"/>
+    <ui:Template name="InventorySlots" src="Inventory/InventorySlots.uxml"/>
     <Style src="CharacterSheet.uss"/>
     <ui:VisualElement name="CharacterSheet" class="character-sheet">
         <ui:VisualElement class="character-sheet__header">
@@ -9,15 +9,9 @@
         </ui:VisualElement>
         <ui:VisualElement class="character-sheet__divider"/>
         <ui:VisualElement class="character-sheet__body">
-            <Presentation.UIToolkit.InventoryElement name="CharacterInventory" slot-count="4" slots-per-row="2" embedded="true" class="character-sheet__inventory">
-                <ui:VisualElement name="InventoryWidget" class="inventory-widget">
-                    <ui:VisualElement name="InventoryPanel" class="inventory-panel">
-                        <ui:VisualElement name="SlotGrid" class="inventory-grid"/>
-                        <ui:Label name="GoldAmount" class="character-sheet__hidden"/>
-                    </ui:VisualElement>
-                    <ui:Button name="BagButton" class="character-sheet__hidden"/>
-                </ui:VisualElement>
-            </Presentation.UIToolkit.InventoryElement>
+            <ui:Instance name="CharacterInventory" template="InventorySlots" class="character-sheet__inventory">
+                <ui:AttributeOverrides element-name="InventorySlots" slot-count="4" slots-per-row="2"/>
+            </ui:Instance>
             <ui:VisualElement name="CharacterStats" class="character-sheet__stats"/>
         </ui:VisualElement>
         <ui:VisualElement class="character-sheet__divider"/>

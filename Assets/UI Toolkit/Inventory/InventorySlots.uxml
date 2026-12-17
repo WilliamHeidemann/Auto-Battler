@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="InventorySlots.uss"/>
+    <Presentation.UIToolkit.InventoryElement name="InventorySlots" slot-count="15" slots-per-row="5">
+        <ui:VisualElement name="SlotGrid" class="inventory-grid"/>
+    </Presentation.UIToolkit.InventoryElement>
+</ui:UXML>

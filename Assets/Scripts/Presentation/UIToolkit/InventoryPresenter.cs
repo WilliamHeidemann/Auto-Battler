@@ -25,7 +25,7 @@ public class InventoryPresenter(Inventory inventory, PanelRenderer panel)
     private void OnUIReloaded(PanelRenderer renderer, VisualElement root, int version)
     {
         UnbindElement();
-        _element = root.Q<InventoryElement>("InventoryRoot");
+        _element = root.Q<VisualElement>("InventoryRoot")?.Q<InventoryElement>();
         if (_element == null)
         {
             Debug.LogError("InventoryRoot was not found in the inventory panel.");

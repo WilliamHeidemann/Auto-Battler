@@ -64,20 +64,6 @@
     flex-shrink: 0;
 }
 
-.character-sheet__inventory .inventory-widget {
-    position: relative;
-    padding: 0;
-}
-
-.character-sheet__inventory .inventory-panel {
-    padding: 0;
-    border-width: 0;
-}
-
-.character-sheet__hidden {
-    display: none;
-}
-
 .character-sheet__stats {
     flex-grow: 1;
     margin-left: 12px;

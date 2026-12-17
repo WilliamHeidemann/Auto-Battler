@@ -1,10 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" authoring-id="-2049450536">
+    <ui:Template name="InventorySlots" src="InventorySlots.uxml"/>
     <Style src="project://database/Assets/UI%20Toolkit/Inventory/Inventory.uss?fileID=7433441132597879392&amp;guid=742f05b1d80b4f1498ab171e4f82d82b&amp;type=3#Inventory"/>
-    <Presentation.UIToolkit.InventoryElement name="InventoryRoot" slot-count="15" slots-per-row="5" gold="0" is-open="true" picking-mode="Ignore" class="inventory-root">
+    <Presentation.UIToolkit.PlayerInventoryElement name="PlayerInventoryRoot" gold="0" is-open="true" picking-mode="Ignore" class="inventory-root">
         <ui:VisualElement name="InventoryWidget" picking-mode="Ignore" class="inventory-widget">
             <ui:VisualElement name="InventoryPanel" class="inventory-panel">
                 <ui:VisualElement class="inventory-panel__inner">
-                    <ui:VisualElement name="SlotGrid" class="inventory-grid"/>
+                    <ui:Instance name="InventoryRoot" template="InventorySlots"/>
                     <ui:VisualElement class="inventory-gold">
                         <ui:VisualElement class="inventory-gold__coin">
                             <ui:Label text="◆" class="inventory-gold__coin-mark"/>
@@ -22,5 +23,5 @@
                 </ui:VisualElement>
             </ui:Button>
         </ui:VisualElement>
-    </Presentation.UIToolkit.InventoryElement>
+    </Presentation.UIToolkit.PlayerInventoryElement>
 </ui:UXML>

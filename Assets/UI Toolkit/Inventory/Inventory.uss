@@ -31,36 +31,6 @@
     border-color: rgb(92, 67, 43);
 }
 
-.inventory-grid {
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding: 0;
-    background-color: rgb(26, 21, 18);
-}
-
-.inventory-slot {
-    width: 64px;
-    height: 64px;
-    margin: 4px;
-    flex-shrink: 0;
-    background-color: rgb(34, 28, 23);
-    border-width: 3px;
-    border-top-color: rgb(151, 111, 66);
-    border-left-color: rgb(129, 94, 57);
-    border-right-color: rgb(81, 57, 37);
-    border-bottom-color: rgb(74, 52, 35);
-}
-
-.inventory-slot:hover {
-    background-color: rgb(52, 42, 32);
-    border-color: rgb(192, 151, 91);
-}
-
-.inventory-drag-preview {
-    position: absolute;
-    opacity: 0.85;
-}
-
 .inventory-gold {
     align-self: flex-start;
     flex-direction: row;

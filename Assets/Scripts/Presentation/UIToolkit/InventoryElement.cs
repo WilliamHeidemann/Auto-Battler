@@ -7,19 +7,12 @@ namespace Presentation.UIToolkit;
 [UxmlElement]
 public partial class InventoryElement : VisualElement
 {
-    // Keep in sync with the slot width and horizontal margins in Inventory.uss.
+    // Keep in sync with the slot width and horizontal margins in InventorySlots.uss.
     private const int SlotStride = 72;
-    private const float MaxScreenDimensionFraction = 0.5f;
-    private const float MaxWidgetSize = 420f;
 
     private int _slotCount = 15;
     private int _slotsPerRow = 5;
-    private int _gold;
-    private bool _isOpen = true;
-    private VisualElement _widget;
-    private VisualElement _panel;
     private VisualElement _grid;
-    private Label _goldAmount;
     private VisualElement _draggedSlot;
     private VisualElement _dragPreview;
     private int _dragPointerId;
@@ -27,9 +20,6 @@ public partial class InventoryElement : VisualElement
     private Vector2 _dragOffset;
 
     public event Action<int, int> SlotDropped;
-
-    [UxmlAttribute]
-    public bool Embedded { get; set; }
 
     [UxmlAttribute]
     public int SlotCount
@@ -61,38 +51,11 @@ public partial class InventoryElement : VisualElement
         }
     }
 
-    [UxmlAttribute]
-    public int Gold
-    {
-        get => _gold;
-        set
-        {
-            _gold = value;
-            if (_goldAmount != null)
-                _goldAmount.text = value.ToString();
-        }
-    }
-
-    [UxmlAttribute]
-    public bool IsOpen
-    {
-        get => _isOpen;
-        set
-        {
-            _isOpen = value;
-            if (!value)
-                CancelDrag();
-            if (_panel != null)
-                _panel.style.visibility = value ? Visibility.Visible : Visibility.Hidden;
-        }
-    }
-
     public InventoryElement()
     {
         pickingMode = PickingMode.Ignore;
         RegisterCallback<AttachToPanelEvent>(OnAttachToPanel);
         RegisterCallback<DetachFromPanelEvent>(evt => CancelDrag());
-        RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
     }
 
     public VisualElement GetSlot(int index)
@@ -114,20 +77,11 @@ public partial class InventoryElement : VisualElement
         if (_grid != null)
             return;
 
-        VisualElement widget = this.Q<VisualElement>("InventoryWidget");
-        VisualElement inventoryPanel = this.Q<VisualElement>("InventoryPanel");
         VisualElement grid = this.Q<VisualElement>("SlotGrid");
-        Label goldAmount = this.Q<Label>("GoldAmount");
-        Button bagButton = this.Q<Button>("BagButton");
-        if (widget == null || inventoryPanel == null || grid == null || goldAmount == null || bagButton == null)
-            throw new InvalidOperationException("Inventory requires the elements defined in Inventory.uxml.");
+        if (grid == null)
+            throw new InvalidOperationException("Inventory requires the slot grid defined in InventorySlots.uxml.");
 
-        _widget = widget;
-        _panel = inventoryPanel;
         _grid = grid;
-        _goldAmount = goldAmount;
-        bagButton.clicked += Toggle;
-        _widget.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
         _grid.RegisterCallback<PointerDownEvent>(OnPointerDown);
         _grid.RegisterCallback<PointerMoveEvent>(OnPointerMove);
         _grid.RegisterCallback<PointerUpEvent>(OnPointerUp);
@@ -136,20 +90,6 @@ public partial class InventoryElement : VisualElement
 
         UpdateSlots();
         UpdateGridWidth();
-        Gold = _gold;
-        IsOpen = _isOpen;
-    }
-
-    private void OnGeometryChanged(GeometryChangedEvent evt)
-    {
-        if (Embedded || _widget == null || !(layout.width > 0) || !(layout.height > 0) ||
-            !(_widget.layout.width > 0) || !(_widget.layout.height > 0))
-            return;
-
-        float widthLimit = Mathf.Min(layout.width * MaxScreenDimensionFraction, MaxWidgetSize);
-        float heightLimit = Mathf.Min(layout.height * MaxScreenDimensionFraction, MaxWidgetSize);
-        float scale = Mathf.Min(1f, widthLimit / _widget.layout.width, heightLimit / _widget.layout.height);
-        _widget.style.scale = new Scale(new Vector3(scale, scale, 1f));
     }
 
     private void UpdateSlots()
@@ -169,11 +109,6 @@ public partial class InventoryElement : VisualElement
     private void UpdateGridWidth()
     {
         _grid.style.width = _slotsPerRow * SlotStride;
-    }
-
-    private void Toggle()
-    {
-        IsOpen = !IsOpen;
     }
 
     private int SlotAt(Vector2 position)
