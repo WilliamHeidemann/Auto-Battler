@@ -28,7 +28,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
 {
     private readonly List<Sheet> _openSheets = new();
     private readonly List<int> _savedSelections = new();
-    private ScrollView _sheets;
+    private VisualElement _sheets;
     private VisualElement _roster;
 
     public void Enable() => panel.RegisterUIReloadCallback(OnUIReloaded);
@@ -42,7 +42,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
     private void OnUIReloaded(PanelRenderer renderer, VisualElement root, int version)
     {
         Unbind();
-        _sheets = root.Q<ScrollView>("CharacterSheets");
+        _sheets = root.Q<VisualElement>("CharacterSheets");
         _roster = root.Q<VisualElement>("RosterMembers");
         if (_sheets == null || _roster == null || template == null)
         {
@@ -52,8 +52,6 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
             return;
         }
 
-        _sheets.contentViewport.pickingMode = PickingMode.Ignore;
-        _sheets.contentContainer.pickingMode = PickingMode.Ignore;
         _roster.Clear();
         for (int i = 0; i < entries.Count; i++)
         {
@@ -100,10 +98,8 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
             return;
         }
 
-        sheet = AddSheet(index);
+        AddSheet(index);
         UpdateRoster();
-        if (_sheets.panel != null)
-            _sheets.schedule.Execute(() => { if (sheet.Element.parent != null) _sheets?.ScrollTo(sheet.Element); });
     }
 
     private Sheet AddSheet(int index)

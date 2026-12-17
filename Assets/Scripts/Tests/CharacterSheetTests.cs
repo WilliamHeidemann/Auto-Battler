@@ -153,7 +153,7 @@ public class CharacterSheetTests
     public void RosterMembersOpenIndependentSheets()
     {
         var roster = _root.Q<VisualElement>("RosterMembers");
-        var sheets = _root.Q<ScrollView>("CharacterSheets");
+        var sheets = _root.Q<VisualElement>("CharacterSheets");
         var firstButton = _root.Q<Button>("RosterMember0");
         var secondButton = _root.Q<Button>("RosterMember1");
         Assert.That(roster.childCount, Is.EqualTo(2));
@@ -245,7 +245,7 @@ public class CharacterSheetTests
         var asset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI Toolkit/Overlay UI.uxml");
         _root = asset.CloneTree();
         Invoke("OnUIReloaded", null, _root, 1);
-        Assert.That(_root.Q<ScrollView>("CharacterSheets").childCount, Is.EqualTo(2));
+        Assert.That(_root.Q<VisualElement>("CharacterSheets").childCount, Is.EqualTo(2));
         Assert.That(SheetElement(0).Q<Label>("CharacterName").text, Is.EqualTo("First"));
         Assert.That(SheetElement(1).Q<Label>("CharacterName").text, Is.EqualTo("Second"));
         Assert.That(InventoryIn(SheetElement(0)).GetSlot(0).userData, Is.SameAs(potion));
@@ -271,7 +271,7 @@ public class CharacterSheetTests
         Assert.That(InventoryIn(SheetElement(0)).GetSlot(0).userData, Is.SameAs(potion));
     }
 
-    private VisualElement SheetElement(int index) => _root.Q<ScrollView>("CharacterSheets")[index];
+    private VisualElement SheetElement(int index) => _root.Q<VisualElement>("CharacterSheets")[index];
 
     private static InventoryElement InventoryIn(VisualElement root) =>
         root.Q<VisualElement>("CharacterInventory").Q<InventoryElement>();
