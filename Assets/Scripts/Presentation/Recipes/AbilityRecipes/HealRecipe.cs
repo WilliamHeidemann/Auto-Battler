@@ -5,10 +5,9 @@ using UnityEngine;
 namespace Presentation.Recipes.AbilityRecipes;
 
 [CreateAssetMenu(fileName = "Heal Recipe", menuName = "Heal Recipe", order = 0)]
-public class HealRecipe : ScriptableObject
+public class HealRecipe : AbilityRecipe
 {
-    public Sprite Sprite;
     public int HealAmount;
     public float CastTime;
-    public Heal Create() => new(new Cast(CastTime), HealAmount);
+    public override IAbility Create() => new Heal(new Cast(CastTime), HealAmount);
 }

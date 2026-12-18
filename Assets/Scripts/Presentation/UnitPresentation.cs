@@ -25,6 +25,9 @@ namespace Presentation
         {
             _spriteRenderer.sprite = sprite;
             _spriteRenderer.flipX = alignment == Alignment.Evil;
+            Bounds bounds = _spriteRenderer.bounds;
+            Transform panel = _healthBarPanelRenderer.transform;
+            panel.position = new Vector3(bounds.center.x, bounds.max.y + 0.3f, panel.position.z);
         }
 
         private void OnEnable()

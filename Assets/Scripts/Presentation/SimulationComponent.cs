@@ -36,6 +36,8 @@ public class SimulationComponent : MonoBehaviour
     [SerializeField] private WeaponRecipe _creatureWeapon;
     [SerializeField] private HealRecipe _healRecipe;
     [SerializeField] private BoltRecipe _fireboltRecipe;
+    [SerializeField] private AbilityRecipe _abilityRecipe;
+    
     [SerializeField] private UnitPresentation _unitPresentation;
     [SerializeField] private Encounter[] _encounters;
 
@@ -200,8 +202,7 @@ public class SimulationComponent : MonoBehaviour
 
         _simulation.Update(Time.deltaTime * _simulationSpeed);
         Unit lastDeadEnemy = _unitViews.RemoveDeadUnits();
-        if (!_lootTableSpawnedForWave && lastDeadEnemy != null &&
-            !_simulation.Units.Any(unit => unit.Alignment == Alignment.Evil))
+        if (!_lootTableSpawnedForWave && lastDeadEnemy != null && _simulation.Units.All(unit => unit.Alignment != Alignment.Evil))
         {
             SpawnLootTable(lastDeadEnemy.Position);
             _nextWaveButton?.SetEnabled(_simulation.CanStartNextEncounter);
