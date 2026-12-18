@@ -200,7 +200,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
                 row.AddToClassList("character-sheet__stat");
                 var label = new Label(ReadableName(property.Name));
                 label.AddToClassList("character-sheet__stat-name");
-                var value = new Label(entry.Character.Unit.Stats == null ? "—" : property.GetValue(entry.Character.Unit.Stats).ToString());
+                var value = new Label(entry.Character.Unit.BaseStats == null ? "—" : property.GetValue(entry.Character.Unit.BaseStats).ToString());
                 value.AddToClassList("character-sheet__stat-value");
                 row.Add(label);
                 row.Add(value);

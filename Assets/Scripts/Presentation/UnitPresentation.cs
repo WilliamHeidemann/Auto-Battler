@@ -75,6 +75,10 @@ namespace Presentation
             {
                 _cooldownRadial.Progress = cooldownAbility.Cooldown.Ratio;
             }
+            else if (Unit.Inventory.HasWeapon(out Weapon weapon) && weapon.WeaponType != WeaponType.Staff)
+            {
+                _cooldownRadial.Progress = weapon.Cooldown.Ratio;
+            }
         }
     }
 }

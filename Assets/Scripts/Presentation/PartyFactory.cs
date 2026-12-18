@@ -25,11 +25,11 @@ public class PartyFactory(
 {
     private static readonly Class[] StartingClasses =
     [
-        Class.Healer,
+        // Class.Healer,
         Class.Warrior,
-        Class.Spellcaster,
-        Class.Hunter,
-        Class.Rogue
+        // Class.Spellcaster,
+        // Class.Hunter,
+        // Class.Rogue
     ];
 
     public List<PartyMemberSetup> Create(Roster roster)
@@ -50,7 +50,13 @@ public class PartyFactory(
             Unit unit = new(
                 alignment: Alignment.Good,
                 position: new Vector2(Random.Range(-10f, -4f), Random.Range(-4f, 3f)),
-                targetStrategy);
+                targetStrategy,
+                new Stats
+                {
+                    Stamina = 10,
+                    AttackPower = 5,
+                    SpellPower = 5
+                });
 
             unit.Inventory.Content.Add(weapon);
 

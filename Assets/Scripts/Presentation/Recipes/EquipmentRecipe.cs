@@ -19,8 +19,8 @@ public class EquipmentRecipe : ItemRecipe
         Stats = new Stats
         {
             Stamina = _stamina,
-            Strength = _strength,
-            Intellect = _intellect
+            AttackPower = _strength,
+            SpellPower = _intellect
         }
     };
 }
