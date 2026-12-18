@@ -54,11 +54,11 @@ public class PartyFactory(
 
             unit.Inventory.Content.Add(weapon);
 
-            unit.Ability = characterClass switch
+            unit.Ability1 = characterClass switch
             {
                 Class.Healer => healRecipe.Create(),
                 Class.Spellcaster => fireboltRecipe.Create(),
-                _ => unit.Ability
+                _ => unit.Ability1
             };
 
             Sprite portrait = characterSprites.Get(characterClass);

@@ -216,10 +216,10 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
                 slot.AddToClassList("character-sheet__ability");
                 var label = new Label();
                 label.AddToClassList("character-sheet__ability-label");
-                if (i == 0 && entry.Character.Unit.Ability != null)
+                if (i == 0 && entry.Character.Unit.Ability1 != null)
                 {
                     if (entry.AbilityIcon != null) slot.style.backgroundImage = new StyleBackground(entry.AbilityIcon);
-                    label.text = ReadableName(entry.Character.Unit.Ability.GetType().Name);
+                    label.text = ReadableName(entry.Character.Unit.Ability1.GetType().Name);
                     slot.tooltip = label.text;
                 }
                 container.Add(slot);

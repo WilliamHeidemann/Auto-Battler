@@ -3,9 +3,10 @@ using Domain.Models;
 
 namespace Domain.Combat.Abilities;
 
-public class Firebolt(Cast cast, int baseDamage) : ICastAbility
+public class Firebolt(Cast cast, int baseDamage, Priority priority) : ICastAbility
 {
     public Cast Cast { get; } = cast;
+    public Priority Priority { get; } = priority;
     public float Range { get; } = 5f;
 
     public bool IsReady(Unit self, Unit target, out IReadyAbility ability)

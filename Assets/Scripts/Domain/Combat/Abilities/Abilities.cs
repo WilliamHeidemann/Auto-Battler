@@ -5,6 +5,7 @@ namespace Domain.Combat.Abilities;
 
 public interface IAbility
 {
+    Priority Priority { get; }
     float Range { get; }
     bool IsReady(Unit self, Unit target, out IReadyAbility ability);
     void Update(float deltaTime);

@@ -3,9 +3,10 @@ using Domain.Models;
 
 namespace Domain.Combat.Abilities;
 
-public class Heal(Cast cast, int baseHealAmount) : ICastAbility
+public class Heal(Cast cast, int baseHealAmount, Priority priority) : ICastAbility
 {
     public Cast Cast { get; } = cast;
+    public Priority Priority { get; } = priority;
     public float Range { get; } = 5f;
     
     public bool IsReady(Unit self, Unit target, out IReadyAbility ability)

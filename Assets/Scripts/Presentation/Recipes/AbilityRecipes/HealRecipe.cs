@@ -9,5 +9,5 @@ public class HealRecipe : AbilityRecipe
 {
     public int HealAmount;
     public float CastTime;
-    public override IAbility Create() => new Heal(new Cast(CastTime), HealAmount);
+    public override IAbility Create() => new Heal(new Cast(CastTime), HealAmount, Priority);
 }

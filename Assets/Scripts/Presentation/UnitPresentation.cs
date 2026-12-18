@@ -62,7 +62,7 @@ namespace Presentation
 
             bool isCasting = false;
             float castRatio = 0f;
-            if (Unit.Ability is ICastAbility castAbility && castAbility.Cast.IsCasting)
+            if (Unit.Ability1 is ICastAbility castAbility && castAbility.Cast.IsCasting)
             {
                 isCasting = true;
                 castRatio = Mathf.Clamp01(castAbility.Cast.Ratio);
@@ -71,7 +71,7 @@ namespace Presentation
             _castingBar.EnableInClassList("battle-bar--hidden", !isCasting);
             _castingBarFill.style.width = Length.Percent(castRatio * 100f);
 
-            if (Unit.Ability is ICooldownAbility cooldownAbility)
+            if (Unit.Ability1 is ICooldownAbility cooldownAbility)
             {
                 _cooldownRadial.Progress = cooldownAbility.Cooldown.Ratio;
             }

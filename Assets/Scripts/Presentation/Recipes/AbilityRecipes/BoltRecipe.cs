@@ -9,5 +9,5 @@ public class BoltRecipe : AbilityRecipe
 {
     public int Damage;
     public float CastTime;
-    public override IAbility Create() => new Firebolt(new Cast(CastTime), Damage);
+    public override IAbility Create() => new Firebolt(new Cast(CastTime), Damage, Priority);
 }

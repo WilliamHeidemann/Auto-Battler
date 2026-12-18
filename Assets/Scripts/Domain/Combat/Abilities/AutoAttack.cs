@@ -5,6 +5,8 @@ namespace Domain.Combat.Abilities;
 
 public class AutoAttack
 {
+    public const Priority Priority = Helpers.Priority.Low;
+    
     public bool IsReady(Unit self, Unit target, out IReadyAbility ability)
     {
         ability = null;

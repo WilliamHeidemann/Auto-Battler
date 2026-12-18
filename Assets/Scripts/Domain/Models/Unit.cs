@@ -4,6 +4,7 @@ using Domain.Combat;
 using Domain.Combat.Abilities;
 using Domain.Combat.Helpers;
 using Domain.Combat.TargetStrategies;
+using Domain.Core;
 using Domain.Models.Enums;
 using Domain.Models.InventoryModels;
 using JetBrains.Annotations;
@@ -22,7 +23,9 @@ public class Unit(
     public Vector2 Position { get; private set; } = position;
     public float MoveSpeed { get; } = 3f + Random.Range(-1f, 1f);
     public AutoAttack AutoAttack { get; } = new();
-    public IAbility Ability { get; set; } = null;
+    [CanBeNull] public IAbility Ability1 { get; set; }
+    [CanBeNull] public IAbility Ability2 { get; set; }
+    [CanBeNull] public IAbility Ability3 { get; set; }
     public ITargetStrategy TargetStrategy { get; } = targetStrategy;
     public UnitInventory Inventory { get; } = new();
 
@@ -48,9 +51,11 @@ public class Unit(
 
     public void Update(Context context)
     {
-        if (Ability != null)
+        IAbility ability = DecideAbility(context);
+        
+        if (ability != null)
         {
-            Ability.Update(context.DeltaTime);
+            ability.Update(context.DeltaTime);
 
             Unit target = TargetStrategy.Find(this, context);
 
@@ -59,18 +64,18 @@ public class Unit(
                 return;
             }
 
-            if (!InRange(target, Ability.Range))
+            if (!InRange(target, ability.Range))
             {
-                Move(target.Position, Ability.Range, context.DeltaTime);
+                Move(target.Position, ability.Range, context.DeltaTime);
             }
 
-            if (Ability.IsReady(this, target, out IReadyAbility readyAbility))
+            if (ability.IsReady(this, target, out IReadyAbility readyAbility))
             {
                 readyAbility.Activate();
-                Ability.Reset();
+                ability.Reset();
             }
         }
-        else if (Inventory.HasWeapon(out Weapon weapon))
+        else if (Inventory.HasWeapon(out Weapon weapon) && weapon.WeaponType != WeaponType.Staff)
         {
             Unit target = TargetStrategy.Find(this, context);
 
@@ -86,6 +91,18 @@ public class Unit(
             
             TryAutoAttack(context);
         } 
+    }
+
+    [CanBeNull]
+    private IAbility DecideAbility(Context context)
+    {
+        List<IAbility> abilities = [];
+        if (Ability1 != null) abilities.Add(Ability1);
+        if (Ability2 != null) abilities.Add(Ability2);
+        if (Ability3 != null) abilities.Add(Ability3);
+        if (abilities.Count == 0) return null;
+
+        return abilities.ToList().RandomElement();
     }
 
     private void TryAutoAttack(Context context)
