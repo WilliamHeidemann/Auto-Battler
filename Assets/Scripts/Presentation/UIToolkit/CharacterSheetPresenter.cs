@@ -169,7 +169,7 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
 
             sheet.style.display = DisplayStyle.Flex;
             _close.clicked += Close;
-            _dragCoordinator.Bind(_inventory, entries[Selected].Character.Unit.Inventory.Content, false);
+            _dragCoordinator.Bind(_inventory, entries[Selected].Character.Unit.Inventory.Content);
             entries[Selected].Character.Unit.Inventory.Content.Changed += RefreshInventory;
             Refresh();
         }

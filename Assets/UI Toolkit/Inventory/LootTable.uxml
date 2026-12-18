@@ -6,7 +6,7 @@
         <ui:VisualElement name="LootTableWidget" class="loot-table-widget">
             <ui:VisualElement name="LootTablePanel" class="inventory-panel" style="display: none;">
                 <ui:VisualElement class="inventory-panel__inner">
-                    <ui:Instance name="LootTableSlots" template="InventorySlots">
+                    <ui:Instance name="InventoryRoot" template="InventorySlots">
                         <AttributeOverrides element-name="InventorySlots" slot-count="4" slots-per-row="4"/>
                     </ui:Instance>
                 </ui:VisualElement>

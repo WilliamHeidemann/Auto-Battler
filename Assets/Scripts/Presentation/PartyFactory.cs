@@ -25,7 +25,7 @@ public class PartyFactory(
 {
     private static readonly Class[] StartingClasses =
     [
-        // Class.Healer,
+        Class.Healer,
         Class.Warrior,
         // Class.Spellcaster,
         // Class.Hunter,

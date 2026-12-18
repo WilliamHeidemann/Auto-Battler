@@ -32,7 +32,7 @@ public class InventoryPresenter(Inventory inventory, PanelRenderer panel, Invent
             Debug.LogError("InventoryRoot was not found in the inventory panel.");
             return;
         }
-        dragCoordinator.Bind(_element, inventory, true);
+        dragCoordinator.Bind(_element, inventory);
         Refresh();
     }
 
@@ -75,11 +75,11 @@ public class InventoryPresenter(Inventory inventory, PanelRenderer panel, Invent
 
 public class InventoryDragCoordinator
 {
-    private readonly Dictionary<InventoryElement, (Inventory Inventory, bool IsPlayer)> _bindings = new();
+    private readonly Dictionary<InventoryElement, Inventory> _bindings = new();
 
-    public void Bind(InventoryElement element, Inventory inventory, bool isPlayer)
+    public void Bind(InventoryElement element, Inventory inventory)
     {
-        _bindings.Add(element, (inventory, isPlayer));
+        _bindings.Add(element, inventory);
         element.SlotDropped += OnSlotDropped;
     }
 
@@ -92,12 +92,11 @@ public class InventoryDragCoordinator
 
     private void OnSlotDropped(InventoryElement source, int from, InventoryElement destination, int to, object item)
     {
-        if (!_bindings.TryGetValue(source, out var sourceBinding) ||
-            !_bindings.TryGetValue(destination, out var destinationBinding) ||
-            (source != destination && sourceBinding.IsPlayer == destinationBinding.IsPlayer) ||
+        if (!_bindings.TryGetValue(source, out var sourceInventory) ||
+            !_bindings.TryGetValue(destination, out var destinationInventory) ||
             item is not Item expectedItem)
             return;
 
-        sourceBinding.Inventory.TransferTo(from, destinationBinding.Inventory, to, expectedItem);
+        sourceInventory.TransferTo(from, destinationInventory, to, expectedItem);
     }
 }

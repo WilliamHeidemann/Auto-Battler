@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Domain.Combat;
+using Domain.Core;
 using Domain.Models;
 using Domain.Models.Enums;
 using Domain.Models.InventoryModels;
@@ -46,6 +47,8 @@ public class SimulationComponent : MonoBehaviour
     [SerializeField] private VisualTreeAsset _characterSheetTemplate;
     [SerializeField] private ConsumableRecipe[] _startingConsumables;
     [SerializeField] private EquipmentRecipe[] _startingEquipment;
+    private InventoryDragCoordinator _dragCoordinator;
+    private InventoryPresenter _lootPresenter;
 
     private void Awake()
     {
@@ -69,10 +72,10 @@ public class SimulationComponent : MonoBehaviour
         List<CharacterSheetEntry> characterSheetEntries = party
             .Select(member => new CharacterSheetEntry(member.Character, member.Portrait, member.AbilityIcon))
             .ToList();
-        var dragCoordinator = new InventoryDragCoordinator();
-        _inventoryPresenter = new InventoryPresenter(_inventory, _inventoryPanel, dragCoordinator);
+        _dragCoordinator = new InventoryDragCoordinator();
+        _inventoryPresenter = new InventoryPresenter(_inventory, _inventoryPanel, _dragCoordinator);
         _characterSheetPresenter = new CharacterSheetPresenter(characterSheetEntries, _inventoryPanel,
-            _characterSheetTemplate, dragCoordinator);
+            _characterSheetTemplate, _dragCoordinator);
         AddStartingItems();
     }
 
@@ -130,6 +133,12 @@ public class SimulationComponent : MonoBehaviour
             _lootTablePanelPrefab,
             new Vector3(position.x, position.y, 0f),
             Quaternion.identity);
+
+        Inventory lootInventory = new(4);
+        _lootPresenter = new(lootInventory, _lootTablePanel, _dragCoordinator);
+        _lootPresenter.Enable();
+        lootInventory.Add(_weaponContainer.WeaponRecipes.RandomElement().Create());
+        
         _lootTablePanel.gameObject.SetActive(false);
         _lootTablePanel.RegisterUIReloadCallback(OnLootTableUIReloaded);
         _lootTablePanel.gameObject.SetActive(true);
@@ -161,6 +170,8 @@ public class SimulationComponent : MonoBehaviour
 
     private void ClearLootTable()
     {
+        _lootPresenter?.Disable();
+        
         if (_lootTableButton != null)
             _lootTableButton.clicked -= ToggleLootTable;
         _lootTableButton = null;
