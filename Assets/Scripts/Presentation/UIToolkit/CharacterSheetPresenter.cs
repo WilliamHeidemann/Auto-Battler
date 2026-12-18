@@ -17,7 +17,7 @@ public class CharacterSheetEntry
     public CharacterSheetEntry(Character character, Sprite portrait, Sprite abilityIcon)
     {
         Character = character ?? throw new ArgumentNullException(nameof(character));
-        if (character.Unit == null || character.Inventory == null || character.Inventory.Capacity != 4)
+        if (character.Unit == null || character.Unit.Inventory == null || character.Unit.Inventory.Content.Capacity != 4)
             throw new ArgumentException("A character sheet requires a unit and a four-slot inventory.", nameof(character));
         Portrait = portrait;
         AbilityIcon = abilityIcon;
@@ -169,21 +169,21 @@ public class CharacterSheetPresenter(IReadOnlyList<CharacterSheetEntry> entries,
 
             sheet.style.display = DisplayStyle.Flex;
             _close.clicked += Close;
-            _dragCoordinator.Bind(_inventory, entries[Selected].Character.Inventory, false);
-            entries[Selected].Character.Inventory.Changed += RefreshInventory;
+            _dragCoordinator.Bind(_inventory, entries[Selected].Character.Unit.Inventory.Content, false);
+            entries[Selected].Character.Unit.Inventory.Content.Changed += RefreshInventory;
             Refresh();
         }
 
         public void Dispose()
         {
-            _entries[Selected].Character.Inventory.Changed -= RefreshInventory;
+            _entries[Selected].Character.Unit.Inventory.Content.Changed -= RefreshInventory;
             _dragCoordinator.Unbind(_inventory);
             _close.clicked -= Close;
             Element.RemoveFromHierarchy();
         }
 
         private void Close() => _closeSheet(this);
-        private void RefreshInventory() => InventoryPresenter.RefreshSlots(_inventory, _entries[Selected].Character.Inventory);
+        private void RefreshInventory() => InventoryPresenter.RefreshSlots(_inventory, _entries[Selected].Character.Unit.Inventory.Content);
 
         private void Refresh()
         {

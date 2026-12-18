@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Presentation.Containers;
 
-[CreateAssetMenu(fileName = "Creature Sprites", menuName = "Creature Sprites", order = 0)]
+[CreateAssetMenu(fileName = "Creature Sprites", menuName = "Container/Creature Sprites", order = 0)]
 public class CreatureSprites : ScriptableObject
 {
     [SerializeField] private Dictionary<CreatureType, Sprite[]> _sprites;

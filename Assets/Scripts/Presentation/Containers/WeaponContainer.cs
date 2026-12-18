@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Presentation.Containers;
 
-[CreateAssetMenu(fileName = "Weapon Container", menuName = "Weapon Container", order = 0)]
+[CreateAssetMenu(fileName = "Weapon Container", menuName = "Container/Weapon Container", order = 0)]
 public class WeaponContainer : ScriptableObject
 {
     [SerializeField] private List<WeaponRecipe> _weaponRecipes;

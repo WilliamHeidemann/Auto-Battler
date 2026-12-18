@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Presentation.Containers;
 
-[CreateAssetMenu(fileName = "Sprites Container", menuName = "Sprites Container", order = 0)]
+[CreateAssetMenu(fileName = "Sprites Container", menuName = "Container/Sprites Container", order = 0)]
 public class SpritesContainer : ScriptableObject
 {
     [SerializeField] private Sprite[] _rings;

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Presentation.Recipes.AbilityRecipes;
 
-[CreateAssetMenu(fileName = "Heal Recipe", menuName = "Heal Recipe", order = 0)]
+[CreateAssetMenu(fileName = "Heal Recipe", menuName = "Ability/Heal Recipe", order = 0)]
 public class HealRecipe : AbilityRecipe
 {
     public int HealAmount;

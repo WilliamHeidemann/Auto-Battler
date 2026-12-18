@@ -2,9 +2,8 @@
 
 namespace Domain.Models;
 
-public class Character(Unit unit, Inventory inventory)
+public class Character(Unit unit)
 {
     public readonly Unit Unit = unit;
-    public readonly Inventory Inventory = inventory;
     public string Name { get; init; }
 }

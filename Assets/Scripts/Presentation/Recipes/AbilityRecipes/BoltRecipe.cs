@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Presentation.Recipes.AbilityRecipes;
 
-[CreateAssetMenu(fileName = "New Bolt Recipe", menuName = "Bolt Recipe", order = 0)]
+[CreateAssetMenu(fileName = "New Bolt Recipe", menuName = "Ability/Bolt Recipe", order = 0)]
 public class BoltRecipe : AbilityRecipe
 {
     public int Damage;

@@ -5,6 +5,7 @@ using Domain.Combat.Abilities;
 using Domain.Combat.Helpers;
 using Domain.Combat.TargetStrategies;
 using Domain.Models.Enums;
+using Domain.Models.InventoryModels;
 using JetBrains.Annotations;
 using UnityEngine;
 
@@ -13,16 +14,17 @@ namespace Domain.Models;
 public class Unit(
     Alignment alignment,
     Vector2 position,
-    IAbility ability,
     ITargetStrategy targetStrategy)
 {
     public Health Health { get; } = new(100);
-    public Stats Stats { get; init; }
+    public Stats Stats { get; } = new();
     public Alignment Alignment { get; } = alignment;
     public Vector2 Position { get; private set; } = position;
     public float MoveSpeed { get; } = 3f + Random.Range(-1f, 1f);
-    public IAbility Ability { get; } = ability;
+    public AutoAttack AutoAttack { get; } = new();
+    public IAbility Ability { get; set; } = null;
     public ITargetStrategy TargetStrategy { get; } = targetStrategy;
+    public UnitInventory Inventory { get; } = new();
 
     public void ChangePosition(Vector2 delta) => Position += delta;
     public void ChangeHealth(int delta) => Health.ChangeHealth(delta);
@@ -32,10 +34,10 @@ public class Unit(
     public Vector2 DistanceTo(Unit other) => other.Position - Position;
     public bool InRange(Unit target, float range) => DistanceTo(target).magnitude <= range;
 
-    public void Move(Vector2 target, float deltaTime)
+    public void Move(Vector2 target, float threshold, float deltaTime)
     {
         Vector2 delta = target - Position;
-        if (delta.magnitude < Ability.Range)
+        if (delta.magnitude < threshold)
         {
             return;
         }
@@ -46,24 +48,56 @@ public class Unit(
 
     public void Update(Context context)
     {
-        Ability.Update(context.DeltaTime);
-
-        Unit target = TargetStrategy.Find(this, context);
-
-        if (target == null)
+        if (Ability != null)
         {
-            return;
+            Ability.Update(context.DeltaTime);
+
+            Unit target = TargetStrategy.Find(this, context);
+
+            if (target == null)
+            {
+                return;
+            }
+
+            if (!InRange(target, Ability.Range))
+            {
+                Move(target.Position, Ability.Range, context.DeltaTime);
+            }
+
+            if (Ability.IsReady(this, target, out IReadyAbility readyAbility))
+            {
+                readyAbility.Activate();
+                Ability.Reset();
+            }
         }
-        
-        if (!InRange(target, Ability.Range))
+        else if (Inventory.HasWeapon(out Weapon weapon))
         {
-            Move(target.Position, context.DeltaTime);
-        }
+            Unit target = TargetStrategy.Find(this, context);
+
+            if (target == null)
+            {
+                return;
+            }
             
-        if (Ability.IsReady(this, target, out IReadyAbility readyAbility))
+            if (!InRange(target, weapon.Range))
+            {
+                Move(target.Position, weapon.Range, context.DeltaTime);
+            }
+            
+            TryAutoAttack(context);
+        } 
+    }
+
+    private void TryAutoAttack(Context context)
+    {
+        if (Inventory.HasWeapon(out Weapon weapon))
         {
-            readyAbility.Activate();
-            Ability.Reset();
+            weapon.Cooldown.Update(context.DeltaTime);
+            if (AutoAttack.IsReady(this, TargetStrategy.Find(this, context), out IReadyAbility hit))
+            {
+                hit.Activate();
+                weapon.Cooldown.Reset();
+            }
         }
     }
 }

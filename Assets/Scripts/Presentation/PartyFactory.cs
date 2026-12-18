@@ -44,19 +44,22 @@ public class PartyFactory(
             };
 
             WeaponRecipe weaponRecipe = weaponContainer.Get(ClassWeapons.Get(characterClass)).ToList().RandomElement();
+
             Weapon weapon = weaponRecipe.Create();
-            IAbility ability = characterClass switch
-            {
-                Class.Healer => healRecipe.Create(),
-                Class.Spellcaster => fireboltRecipe.Create(),
-                _ => new WeaponHit(weapon)
-            };
 
             Unit unit = new(
                 alignment: Alignment.Good,
                 position: new Vector2(Random.Range(-10f, -4f), Random.Range(-4f, 3f)),
-                ability,
                 targetStrategy);
+
+            unit.Inventory.Content.Add(weapon);
+
+            unit.Ability = characterClass switch
+            {
+                Class.Healer => healRecipe.Create(),
+                Class.Spellcaster => fireboltRecipe.Create(),
+                _ => unit.Ability
+            };
 
             Sprite portrait = characterSprites.Get(characterClass);
             Sprite abilityIcon = characterClass switch
@@ -65,7 +68,7 @@ public class PartyFactory(
                 Class.Spellcaster => fireboltRecipe.Sprite,
                 _ => weaponRecipe.Icon
             };
-            var member = new Character(unit, new Inventory(4)) { Name = characterClass.ToString() };
+            var member = new Character(unit) { Name = characterClass.ToString() };
             roster.Characters.Add(member);
             members.Add(new PartyMemberSetup(member, portrait, abilityIcon, weaponRecipe.Icon));
         }

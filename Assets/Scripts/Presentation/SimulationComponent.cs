@@ -36,7 +36,7 @@ public class SimulationComponent : MonoBehaviour
     [SerializeField] private WeaponRecipe _creatureWeapon;
     [SerializeField] private HealRecipe _healRecipe;
     [SerializeField] private BoltRecipe _fireboltRecipe;
-    [SerializeField] private AbilityRecipe _abilityRecipe;
+    [SerializeField] private AbilityContainer _abilityContainer;
     
     [SerializeField] private UnitPresentation _unitPresentation;
     [SerializeField] private Encounter[] _encounters;
