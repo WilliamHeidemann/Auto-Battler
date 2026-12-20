@@ -15,5 +15,5 @@ MonoBehaviour:
   _sprite: {fileID: 1615940661, guid: 9eab406bf9a9d444d83fc59a5b53c7ea, type: 3}
   _rarity: 0
   _stamina: 0
-  _strength: 0
-  _intellect: 2
+  _attackPower: 0
+  _spellPower: 2

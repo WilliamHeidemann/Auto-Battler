@@ -8,8 +8,8 @@ namespace Presentation.Recipes;
 public class EquipmentRecipe : ItemRecipe
 {
     [SerializeField] private int _stamina;
-    [SerializeField] private int _strength;
-    [SerializeField] private int _intellect;
+    [SerializeField] private int _attackPower;
+    [SerializeField] private int _spellPower;
 
     public Equipment Create() => new()
     {
@@ -19,8 +19,8 @@ public class EquipmentRecipe : ItemRecipe
         Stats = new Stats
         {
             Stamina = _stamina,
-            AttackPower = _strength,
-            SpellPower = _intellect
+            AttackPower = _attackPower,
+            SpellPower = _spellPower
         }
     };
 }
