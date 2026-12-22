@@ -6,9 +6,9 @@ namespace Domain.Combat.TargetStrategies;
 
 public class FindLowestHealthAlly : ITargetStrategy
 {
-    public Unit Find(Unit self, Context context)
+    public Unit Find(Unit self, Simulation simulation)
     {
-        List<Unit> allies = context.Units.Where(u => u.Alignment == self.Alignment && u.Health.IsAlive).ToList();
+        List<Unit> allies = simulation.Units.Where(u => u.Alignment == self.Alignment && u.Health.IsAlive).ToList();
         
         if (allies.All(a => a.Health.HasFullHealth))
         {

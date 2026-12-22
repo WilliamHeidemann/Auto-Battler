@@ -1,21 +1,26 @@
-﻿using Domain.Core;
+﻿using System.Collections.Generic;
+using Domain.Core;
 using Domain.Models;
 
 namespace Domain.Combat;
 
-public class Simulation(Context context)
+public class Simulation(List<Unit> units)
 {
-    public bool IsOver => context.Units.AllEqual(u => u.Alignment);
-    
+    public float Time { get; private set; }
+    public float DeltaTime { get; private set; }
+    public List<Unit> Units { get; } = units;
+
+    public bool IsOver => Units.AllEqual(u => u.Alignment);
+
     public void Update(float deltaTime)
     {
-        context.Time += deltaTime;
-        context.DeltaTime = deltaTime;
-        foreach (Unit unit in context.Units)
+        Time += deltaTime;
+        DeltaTime = deltaTime;
+        foreach (Unit unit in Units)
         {
-            unit.Update(context);
+            unit.Update(this);
         }
 
-        context.Units.RemoveAll(unit => unit.Health.IsDead);
+        Units.RemoveAll(unit => unit.Health.IsDead);
     }
 }

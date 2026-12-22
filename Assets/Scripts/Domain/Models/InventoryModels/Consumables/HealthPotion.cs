@@ -6,7 +6,7 @@ public class HealthPotion : Consumable
 {
     public required int AmountToHeal { get; init; }
     
-    public override void Consume(Unit consumer, Context context)
+    public override void Consume(Unit consumer, Simulation simulation)
     {
         consumer.ChangeHealth(AmountToHeal);
     }

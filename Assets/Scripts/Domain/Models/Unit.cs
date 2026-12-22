@@ -62,15 +62,15 @@ public class Unit
         ChangePosition(toMove);
     }
 
-    public void Update(Context context)
+    public void Update(Simulation simulation)
     {
-        IAbility ability = DecideAbility(context);
+        IAbility ability = DecideAbility(simulation);
         
         if (ability != null)
         {
-            ability.Update(context.DeltaTime);
+            ability.Update(simulation.DeltaTime);
 
-            Unit target = TargetStrategy.Find(this, context);
+            Unit target = TargetStrategy.Find(this, simulation);
 
             if (target == null)
             {
@@ -79,7 +79,7 @@ public class Unit
 
             if (!InRange(target, ability.Range))
             {
-                Move(target.Position, ability.Range, context.DeltaTime);
+                Move(target.Position, ability.Range, simulation.DeltaTime);
             }
 
             if (ability.IsReady(this, target, out IReadyAbility readyAbility))
@@ -90,7 +90,7 @@ public class Unit
         }
         else if (Inventory.HasWeapon(out Weapon weapon) && weapon.WeaponType != WeaponType.Staff)
         {
-            Unit target = TargetStrategy.Find(this, context);
+            Unit target = TargetStrategy.Find(this, simulation);
 
             if (target == null)
             {
@@ -99,15 +99,15 @@ public class Unit
             
             if (!InRange(target, weapon.Range))
             {
-                Move(target.Position, weapon.Range, context.DeltaTime);
+                Move(target.Position, weapon.Range, simulation.DeltaTime);
             }
             
-            TryAutoAttack(context);
+            TryAutoAttack(simulation);
         } 
     }
 
     [CanBeNull]
-    private IAbility DecideAbility(Context context)
+    private IAbility DecideAbility(Simulation simulation)
     {
         List<IAbility> abilities = [];
         if (Ability1 != null) abilities.Add(Ability1);
@@ -118,12 +118,12 @@ public class Unit
         return abilities.ToList().RandomElement();
     }
 
-    private void TryAutoAttack(Context context)
+    private void TryAutoAttack(Simulation simulation)
     {
         if (Inventory.HasWeapon(out Weapon weapon))
         {
-            weapon.Cooldown.Update(context.DeltaTime);
-            if (AutoAttack.IsReady(this, TargetStrategy.Find(this, context), out IReadyAbility hit))
+            weapon.Cooldown.Update(simulation.DeltaTime);
+            if (AutoAttack.IsReady(this, TargetStrategy.Find(this, simulation), out IReadyAbility hit))
             {
                 hit.Activate();
                 weapon.Cooldown.Reset();

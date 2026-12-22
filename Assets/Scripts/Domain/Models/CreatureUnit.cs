@@ -7,8 +7,9 @@ namespace Domain.Models;
 
 public static class CreatureUnit
 {
-    public static Unit Create(Vector2 position, Weapon weapon)
+    public static Unit Create(Weapon weapon)
     {
+        Vector2 position = new(Random.Range(4f, 10f), Random.Range(-4f, 2f));
         Unit unit = new(Alignment.Evil, position, new FindNearestEnemy(),
             new Stats
             {

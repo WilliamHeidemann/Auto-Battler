@@ -199,9 +199,7 @@ public class SimulationComponent : MonoBehaviour
 
     private Unit CreateCreature(CreatureType creatureType)
     {
-        return CreatureUnit.Create(
-            new Vector2(Random.Range(4f, 10f), Random.Range(-4f, 2f)),
-            _creatureWeapon.Create());
+        return CreatureUnit.Create(_creatureWeapon.Create());
     }
 
     private void OnCreatureSpawned(CreatureType creatureType, Unit unit) =>

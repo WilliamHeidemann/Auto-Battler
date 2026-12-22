@@ -20,12 +20,11 @@ public class WaveSimulation
     private readonly CreatureType[][] _encounters;
     private readonly Func<CreatureType, Unit> _createCreature;
     private readonly Action<CreatureType, Unit> _onCreatureSpawned;
-    private Context _context;
     private Simulation _simulation;
 
     public WaveOutcome Outcome { get; private set; }
     public int EncounterNumber { get; private set; }
-    public IReadOnlyList<Unit> Units => _context.Units;
+    public IReadOnlyList<Unit> Units => _simulation.Units;
     public bool CanStartNextEncounter =>
         Outcome == WaveOutcome.InProgress && EncounterNumber < EncounterCount && _simulation.IsOver;
 
@@ -40,8 +39,7 @@ public class WaveSimulation
         EncounterCount = encounters.Count;
         _encounters = encounters.ToArray();
 
-        _context = new Context(goodUnits.ToList());
-        _simulation = new Simulation(_context);
+        _simulation = new Simulation(goodUnits.ToList());
         StartNextEncounter();
     }
 
@@ -52,7 +50,7 @@ public class WaveSimulation
         _simulation.Update(deltaTime);
         if (!_simulation.IsOver) return;
 
-        List<Unit> survivors = _context.Units.Where(unit => unit.Alignment == Alignment.Good).ToList();
+        List<Unit> survivors = _simulation.Units.Where(unit => unit.Alignment == Alignment.Good).ToList();
         if (survivors.Count == 0)
         {
             Outcome = WaveOutcome.Defeat;
@@ -70,7 +68,7 @@ public class WaveSimulation
         foreach (CreatureType creatureType in _encounters[EncounterNumber])
         {
             Unit creature = _createCreature(creatureType);
-            _context.Units.Add(creature);
+            _simulation.Units.Add(creature);
             _onCreatureSpawned?.Invoke(creatureType, creature);
         }
 
