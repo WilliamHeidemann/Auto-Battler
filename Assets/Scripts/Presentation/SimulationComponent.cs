@@ -15,6 +15,8 @@ namespace Presentation;
 
 public class SimulationComponent : MonoBehaviour
 {
+    private const float LootButtonHalfSize = 32f;
+
     private DungeonRunner _runner;
     private readonly Inventory _inventory = new(15);
     private readonly Roster _roster = new();
@@ -23,10 +25,12 @@ public class SimulationComponent : MonoBehaviour
     private CharacterSheetPresenter _characterSheetPresenter;
     private UnitViewRegistry _unitViews;
     private Button _nextWaveButton;
-    private PanelRenderer _lootTablePanel;
+    private VisualElement _lootTableRoot;
     private Button _lootTableButton;
     private VisualElement _lootTableSlots;
+    private InventoryElement _lootTableInventory;
     private bool _lootTableExpanded;
+    private bool _missingLootCameraLogged;
     private bool _canStartNextEncounter;
     private Inventory _lootInventory;
     private Vector2 _lootPosition;
@@ -45,12 +49,10 @@ public class SimulationComponent : MonoBehaviour
     [SerializeField] private Encounter[] _encounters;
 
     [SerializeField] private PanelRenderer _inventoryPanel;
-    [SerializeField] private PanelRenderer _lootTablePanelPrefab;
     [SerializeField] private VisualTreeAsset _characterSheetTemplate;
     [SerializeField] private ConsumableRecipe[] _startingConsumables;
     [SerializeField] private EquipmentRecipe[] _startingEquipment;
     private InventoryDragCoordinator _dragCoordinator;
-    private InventoryPresenter _lootPresenter;
 
     private void Awake()
     {
@@ -91,8 +93,6 @@ public class SimulationComponent : MonoBehaviour
         _inventoryPresenter?.Enable();
         _characterSheetPresenter?.Enable();
         _inventoryPanel.RegisterUIReloadCallback(OnUIReloaded);
-        if (_lootInventory != null)
-            SpawnLootTable(_lootInventory, _lootPosition);
     }
 
     private void OnDisable()
@@ -103,7 +103,11 @@ public class SimulationComponent : MonoBehaviour
         if (_nextWaveButton != null)
             _nextWaveButton.clicked -= StartNextWave;
         _nextWaveButton = null;
-        DestroyLootTableView();
+        UnbindLootTable();
+        _lootTableRoot = null;
+        _lootTableButton = null;
+        _lootTableSlots = null;
+        _lootTableInventory = null;
     }
 
     private void OnDestroy()
@@ -118,6 +122,23 @@ public class SimulationComponent : MonoBehaviour
 
     private void OnUIReloaded(PanelRenderer renderer, VisualElement root, int version)
     {
+        UnbindLootTable();
+        _lootTableRoot = root.Q<VisualElement>("LootTableRoot");
+        _lootTableButton = _lootTableRoot?.Q<Button>("LootTableButton");
+        _lootTableSlots = _lootTableRoot?.Q<VisualElement>("LootTablePanel");
+        _lootTableInventory = _lootTableRoot?.Q<VisualElement>("InventoryRoot")?.Q<InventoryElement>();
+        if (_lootTableRoot == null || _lootTableButton == null ||
+            _lootTableSlots == null || _lootTableInventory == null)
+        {
+            Debug.LogError("Loot table elements were not found in the overlay panel.");
+        }
+        else
+        {
+            _lootTableRoot.style.display = DisplayStyle.None;
+            if (_lootInventory != null)
+                BindLootTable();
+        }
+
         if (_nextWaveButton != null)
             _nextWaveButton.clicked -= StartNextWave;
         _nextWaveButton = root.Q<Button>("NextWave");
@@ -136,71 +157,85 @@ public class SimulationComponent : MonoBehaviour
         _runner.StartNextEncounter();
     }
 
-    private void SpawnLootTable(Inventory lootInventory, Vector2 position)
+    private void BindLootTable()
     {
-        if (_lootTablePanelPrefab == null)
-        {
-            Debug.LogError("Loot table panel prefab is not assigned.");
+        if (_lootTableRoot == null || _lootTableButton == null ||
+            _lootTableSlots == null || _lootTableInventory == null)
             return;
-        }
 
-        _lootTablePanel = Instantiate(
-            _lootTablePanelPrefab,
-            new Vector3(position.x, position.y, 0f),
-            Quaternion.identity);
-
-        _lootPresenter = new(lootInventory, _lootTablePanel, _dragCoordinator);
-        _lootPresenter.Enable();
-        
-        _lootTablePanel.gameObject.SetActive(false);
-        _lootTablePanel.RegisterUIReloadCallback(OnLootTableUIReloaded);
-        _lootTablePanel.gameObject.SetActive(true);
+        _dragCoordinator.Bind(_lootTableInventory, _lootInventory);
+        _lootInventory.Changed += RefreshLootTable;
+        _lootTableButton.clicked += ToggleLootTable;
+        _lootTableSlots.style.display = _lootTableExpanded ? DisplayStyle.Flex : DisplayStyle.None;
+        _lootTableRoot.style.display = DisplayStyle.Flex;
+        RefreshLootTable();
+        PositionLootTable();
     }
 
-    private void OnLootTableUIReloaded(PanelRenderer renderer, VisualElement root, int version)
+    private void RefreshLootTable()
     {
-        if (_lootTableButton != null)
-            _lootTableButton.clicked -= ToggleLootTable;
-
-        _lootTableButton = root.Q<Button>("LootTableButton");
-        _lootTableSlots = root.Q<VisualElement>("LootTablePanel");
-        if (_lootTableButton == null || _lootTableSlots == null)
-        {
-            Debug.LogError("Loot table button or slots panel were not found.");
-            return;
-        }
-
-        _lootTableExpanded = false;
-        _lootTableSlots.style.display = DisplayStyle.None;
-        _lootTableButton.clicked += ToggleLootTable;
+        InventoryPresenter.RefreshSlots(_lootTableInventory, _lootInventory);
     }
 
     private void ToggleLootTable()
     {
         _lootTableExpanded = !_lootTableExpanded;
+        if (!_lootTableExpanded)
+            _lootTableInventory.CancelDrag();
         _lootTableSlots.style.display = _lootTableExpanded ? DisplayStyle.Flex : DisplayStyle.None;
     }
 
     private void ClearLootTable()
     {
-        DestroyLootTableView();
+        UnbindLootTable();
         _lootInventory = null;
+        _lootTableExpanded = false;
     }
 
-    private void DestroyLootTableView()
+    private void UnbindLootTable()
     {
-        _lootPresenter?.Disable();
-        _lootPresenter = null;
-        
+        if (_lootInventory != null && _lootTableInventory != null)
+        {
+            _lootInventory.Changed -= RefreshLootTable;
+            _dragCoordinator.Unbind(_lootTableInventory);
+        }
         if (_lootTableButton != null)
             _lootTableButton.clicked -= ToggleLootTable;
-        _lootTableButton = null;
-        _lootTableSlots = null;
+        if (_lootTableRoot != null)
+            _lootTableRoot.style.display = DisplayStyle.None;
+    }
 
-        if (_lootTablePanel == null) return;
-        _lootTablePanel.UnregisterUIReloadCallback(OnLootTableUIReloaded);
-        Destroy(_lootTablePanel.gameObject);
-        _lootTablePanel = null;
+    private void PositionLootTable()
+    {
+        if (_lootInventory == null || _lootTableInventory == null || _lootTableRoot?.panel == null)
+            return;
+
+        Camera camera = Camera.main;
+        if (camera == null)
+        {
+            if (!_missingLootCameraLogged)
+                Debug.LogError("A main camera is required to position the loot table.");
+            _missingLootCameraLogged = true;
+            _lootTableInventory.CancelDrag();
+            _lootTableRoot.style.visibility = Visibility.Hidden;
+            return;
+        }
+
+        _missingLootCameraLogged = false;
+        Vector3 screen = camera.WorldToScreenPoint(new Vector3(_lootPosition.x, _lootPosition.y, 0f));
+        if (screen.z <= 0f)
+        {
+            _lootTableInventory.CancelDrag();
+            _lootTableRoot.style.visibility = Visibility.Hidden;
+            return;
+        }
+
+        Vector2 panelPosition = RuntimePanelUtils.ScreenToPanel(_lootTableRoot.panel,
+            new Vector2(screen.x, Screen.height - screen.y));
+        Vector2 localPosition = _lootTableRoot.parent.WorldToLocal(panelPosition);
+        _lootTableRoot.style.left = localPosition.x - LootButtonHalfSize;
+        _lootTableRoot.style.top = localPosition.y - LootButtonHalfSize;
+        _lootTableRoot.style.visibility = Visibility.Visible;
     }
 
     private void AddStartingItems()
@@ -250,7 +285,7 @@ public class SimulationComponent : MonoBehaviour
         _canStartNextEncounter = reward.HasNextEncounter;
         _nextWaveButton?.SetEnabled(_canStartNextEncounter);
         if (isActiveAndEnabled)
-            SpawnLootTable(_lootInventory, _lootPosition);
+            BindLootTable();
     }
 
     private void OnEncounterLost()
@@ -263,4 +298,6 @@ public class SimulationComponent : MonoBehaviour
     private void OnDungeonWon() => Debug.Log("All waves defeated!");
 
     private void Update() => _runner.Update(Time.deltaTime * _simulationSpeed);
+
+    private void LateUpdate() => PositionLootTable();
 }

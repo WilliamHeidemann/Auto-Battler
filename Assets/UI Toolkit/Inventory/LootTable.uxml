@@ -2,8 +2,8 @@
     <ui:Template name="InventorySlots" src="project://database/Assets/UI%20Toolkit/Inventory/InventorySlots.uxml?fileID=9197481963319205126&amp;guid=d13c075b5f8943bfbc7b033808b28872&amp;type=3#InventorySlots"/>
     <Style src="project://database/Assets/UI%20Toolkit/Inventory/Inventory.uss?fileID=7433441132597879392&amp;guid=742f05b1d80b4f1498ab171e4f82d82b&amp;type=3#Inventory"/>
     <Style src="project://database/Assets/UI%20Toolkit/Inventory/LootTable.uss?fileID=7433441132597879392&amp;guid=20f00880024944e8a808f4451b852ee3&amp;type=3#LootTable"/>
-    <ui:VisualElement name="LootTableRoot" class="loot-table-root">
-        <ui:VisualElement name="LootTableWidget" class="loot-table-widget">
+    <ui:VisualElement name="LootTableRoot" picking-mode="Ignore" class="loot-table-root" style="display: none;">
+        <ui:VisualElement name="LootTableWidget" picking-mode="Ignore" class="loot-table-widget">
             <ui:VisualElement name="LootTablePanel" class="inventory-panel" style="display: none;">
                 <ui:VisualElement class="inventory-panel__inner">
                     <ui:Instance name="InventoryRoot" template="InventorySlots">

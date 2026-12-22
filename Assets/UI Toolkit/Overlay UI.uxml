@@ -1,6 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" authoring-id="2123958746">
     <ui:Template name="Inventory" src="project://database/Assets/UI%20Toolkit/Inventory/Inventory.uxml?fileID=9197481963319205126&amp;guid=42d56430bb7845ec9223bba3cbdf388f&amp;type=3#Inventory"/>
     <ui:Template name="RosterButtons" src="project://database/Assets/UI%20Toolkit/RosterButtons.uxml?fileID=9197481963319205126&amp;guid=667fb3d76e374c55be123d35bc863a56&amp;type=3#RosterButtons"/>
+    <ui:Template name="LootTable" src="project://database/Assets/UI%20Toolkit/Inventory/LootTable.uxml?fileID=9197481963319205126&amp;guid=a4a37d1c948547a89088315966d9845e&amp;type=3#LootTable"/>
     <Style src="project://database/Assets/UI%20Toolkit/ProgressionButton.uss?fileID=7433441132597879392&amp;guid=180384f95ea94cdb8a8aed015be38626&amp;type=3#ProgressionButton"/>
     <ui:Instance template="Inventory" picking-mode="Ignore" style="flex-grow: 1;"/>
     <ui:VisualElement picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: row; align-items: center;">
@@ -8,4 +9,5 @@
         <ui:VisualElement name="CharacterSheets" picking-mode="Ignore" style="flex-direction: row; flex-grow: 1; flex-shrink: 1; max-height: 100%;"/>
     </ui:VisualElement>
     <ui:Button name="NextWave" text="Next Wave" class="progression-button" style="width: 200px; align-self: center; bottom: 35px;"/>
+    <ui:Instance template="LootTable" picking-mode="Ignore"/>
 </ui:UXML>

@@ -1,19 +1,15 @@
 .loot-table-root {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
+    width: 64px;
+    height: 64px;
 }
 
 .loot-table-widget {
     position: absolute;
     left: 0;
     right: 0;
-    top: 0;
     bottom: 0;
     align-items: center;
-    justify-content: center;
 }
 
 .loot-table-button {
