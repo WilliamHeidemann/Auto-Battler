@@ -1,17 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using Domain.Models.InventoryModels.Consumables;
 
 namespace Domain.Models.InventoryModels;
 
 public class Inventory
 {
-    private readonly List<Equipment> _equipment = [];
+    private readonly List<Equipment.Equipment> _equipment = [];
     private readonly List<Consumable> _consumables = [];
     private readonly List<Item> _slots;
 
     public int Capacity { get; }
-    public ReadOnlyCollection<Equipment> Equipment { get; }
+    public ReadOnlyCollection<Equipment.Equipment> Equipment { get; }
     public ReadOnlyCollection<Consumable> Consumables { get; }
     public ReadOnlyCollection<Item> Slots { get; }
     public event Action Changed;
@@ -25,9 +26,9 @@ public class Inventory
         Slots = _slots.AsReadOnly();
     }
 
-    public bool Add(Equipment equipment) => Add(_equipment, equipment);
+    public bool Add(Equipment.Equipment equipment) => Add(_equipment, equipment);
     public bool Add(Consumable consumable) => Add(_consumables, consumable);
-    public bool Remove(Equipment equipment) => Remove(_equipment, equipment);
+    public bool Remove(Equipment.Equipment equipment) => Remove(_equipment, equipment);
     public bool Remove(Consumable consumable) => Remove(_consumables, consumable);
 
     public bool Move(int from, int to)
@@ -69,7 +70,7 @@ public class Inventory
     {
         switch (item)
         {
-            case Equipment equipment:
+            case Equipment.Equipment equipment:
                 _equipment.Add(equipment);
                 break;
             case Consumable consumable:
@@ -84,7 +85,7 @@ public class Inventory
     {
         switch (item)
         {
-            case Equipment equipment:
+            case Equipment.Equipment equipment:
                 _equipment.Remove(equipment);
                 break;
             case Consumable consumable:

@@ -7,5 +7,5 @@ public abstract class Item
 {
     public required string Name { get; init; }
     public required Rarity Rarity { get; init; }
-    public Sprite Sprite { get; init; }
+    public required Sprite Sprite { get; init; }
 }

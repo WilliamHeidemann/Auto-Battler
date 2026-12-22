@@ -1,4 +1,4 @@
-﻿namespace Domain.Models.InventoryModels;
+﻿namespace Domain.Models.InventoryModels.Equipment;
 
 public class Equipment : Item
 {

@@ -1,6 +1,7 @@
 ﻿using Domain.Combat.Helpers;
 using Domain.Models.Enums;
 using Domain.Models.InventoryModels;
+using Domain.Models.InventoryModels.Equipment;
 
 namespace Domain.Models;
 

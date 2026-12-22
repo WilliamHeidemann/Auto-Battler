@@ -1,6 +1,6 @@
 ﻿using Domain.Combat;
 
-namespace Domain.Models.InventoryModels;
+namespace Domain.Models.InventoryModels.Consumables;
 
 public class HealthPotion : Consumable
 {

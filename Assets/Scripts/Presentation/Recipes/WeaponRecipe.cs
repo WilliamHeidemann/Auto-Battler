@@ -1,4 +1,5 @@
-﻿using Domain.Models;
+﻿using System;
+using Domain.Models;
 using Domain.Models.Enums;
 using UnityEngine;
 
@@ -17,7 +18,8 @@ public class WeaponRecipe : ScriptableObject
     public Weapon Create() => new(_timeBetweenAttacks, _damage, _range, _weaponType)
     {
         Name = name,
-        Rarity = _rarity
+        Rarity = _rarity,
+        Sprite = _icon
     };
 
     public Sprite Icon => _icon;

@@ -1,5 +1,6 @@
 using Domain.Models;
 using Domain.Models.InventoryModels;
+using Domain.Models.InventoryModels.Equipment;
 using UnityEngine;
 
 namespace Presentation.Recipes;

@@ -1,6 +1,6 @@
 ﻿using Domain.Combat;
 
-namespace Domain.Models.InventoryModels;
+namespace Domain.Models.InventoryModels.Consumables;
 
 public abstract class Consumable : Item
 {
