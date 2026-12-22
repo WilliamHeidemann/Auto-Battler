@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
 using Domain.Models;
-using Domain.Models.Enums;
 using UnityEngine;
 
 namespace Presentation;
@@ -19,16 +17,10 @@ public class UnitViewRegistry(UnitPresentation unitPresentation)
         _presentations.Add(unit, presentation);
     }
 
-    public Unit RemoveDeadUnits()
+    public void Remove(Unit unit)
     {
-        List<Unit> deadUnits = _presentations.Keys.Where(unit => unit.Health.IsDead).ToList();
-        Unit lastDeadEnemy = deadUnits.LastOrDefault(unit => unit.Alignment == Alignment.Evil);
-        foreach (Unit dead in deadUnits)
-        {
-            Object.Destroy(_presentations[dead].gameObject);
-            _presentations.Remove(dead);
-        }
-
-        return lastDeadEnemy;
+        if (!_presentations.TryGetValue(unit, out UnitPresentation presentation)) return;
+        Object.Destroy(presentation.gameObject);
+        _presentations.Remove(unit);
     }
 }

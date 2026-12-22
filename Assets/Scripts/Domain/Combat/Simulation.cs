@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Domain.Core;
 using Domain.Models;
 
@@ -10,17 +11,15 @@ public class Simulation(List<Unit> units)
     public float DeltaTime { get; private set; }
     public List<Unit> Units { get; } = units;
 
-    public bool IsOver => Units.AllEqual(u => u.Alignment);
+    public bool IsOver => Units.Where(unit => unit.Health.IsAlive).AllEqual(u => u.Alignment);
 
     public void Update(float deltaTime)
     {
         Time += deltaTime;
         DeltaTime = deltaTime;
-        foreach (Unit unit in Units)
+        foreach (Unit unit in Units.Where(unit => unit.Health.IsAlive))
         {
             unit.Update(this);
         }
-
-        Units.RemoveAll(unit => unit.Health.IsDead);
     }
 }
